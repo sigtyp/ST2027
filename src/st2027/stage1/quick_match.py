@@ -70,6 +70,21 @@ def _sub_gt_fuzzy_ned(pred: str, gold: str) -> float:
     return best
 
 
+def _unexplained_text(pred: str, golds: Sequence[str], fuzzy_threshold: float) -> str:
+    """``pred`` with the best-matching window of each gold line in ``golds`` cut out."""
+    for gold in golds:
+        if not gold or len(pred) < len(gold):
+            continue
+        best, best_start = float("inf"), -1
+        for start in range(len(pred) - len(gold) + 1):
+            ned = grapheme_ned(gold, pred[start : start + len(gold)])
+            if ned < best:
+                best, best_start = ned, start
+        if best < fuzzy_threshold:
+            pred = f"{pred[:best_start]} {pred[best_start + len(gold):]}".strip()
+    return pred
+
+
 def _judge_pred_merge(
     gold_line: str,
     pred_lines: Sequence[str],
@@ -322,19 +337,79 @@ def fuzzy_match_unmatched(
     unmatched_gold: Sequence[int],
     norm_gold: Sequence[str],
     norm_pred: Sequence[str],
+    matches: MatchDict,
     *,
     fuzzy_threshold: float = FUZZY_SUBSET_NED,
 ) -> Dict[LineIndex, List[int]]:
-    """Map unmatched pred lines to gold lines via fuzzy subset search."""
-    matching: Dict[LineIndex, List[int]] = {}
-    for pred_idx, pred_text in enumerate(norm_pred):
-        hits: List[int] = []
-        for gt_idx in unmatched_gold:
+    """Assign each unmatched gold line to a pred line that contains it.
+
+    This picks up gold lines that a pred line joined together. When only one
+    pred line contains the gold line, it goes there. When several do, pred
+    lines whose text is already accounted for by the gold lines matched to them
+    are dropped first (``KIS`` occurs inside ``KISEN …``, which is matched to
+    its own gold line). If several remain (a short line repeated on the page,
+    such as ``Ef., Böñ.``), the gold line goes to the pred line holding its
+    nearest gold neighbour, where neighbours are the gold lines matched to that
+    pred line and the other unmatched gold lines it contains. Ties fall back to
+    the lower substring NED, then pred order.
+    """
+    candidates: Dict[int, List[tuple[int, float]]] = {}
+    for gt_idx in unmatched_gold:
+        hits = []
+        for pred_idx, pred_text in enumerate(norm_pred):
             dist = _sub_gt_fuzzy_ned(pred_text, norm_gold[gt_idx])
             if dist < fuzzy_threshold:
-                hits.append(gt_idx)
+                hits.append((pred_idx, dist))
         if hits:
-            matching[pred_idx] = hits
+            candidates[gt_idx] = hits
+
+    neighbours: Dict[int, set[int]] = defaultdict(set)
+    for gt_idx, info in matches.items():
+        for pred_idx in info["pred_indices"]:  # type: ignore[union-attr]
+            neighbours[pred_idx].add(gt_idx)
+    for gt_idx, hits in candidates.items():
+        for pred_idx, _ in hits:
+            neighbours[pred_idx].add(gt_idx)
+
+    held: Dict[int, List[int]] = defaultdict(list)
+    for gt_idx, info in matches.items():
+        for pred_idx in info["pred_indices"]:  # type: ignore[union-attr]
+            held[pred_idx].append(gt_idx)
+    unexplained: Dict[int, str] = {}
+
+    no_neighbour = len(norm_gold) + 1
+    matching: Dict[LineIndex, List[int]] = {}
+    for gt_idx in sorted(candidates):
+        hits = candidates[gt_idx]
+        if len(hits) > 1:
+            for pred_idx, _ in hits:
+                if pred_idx not in unexplained:
+                    unexplained[pred_idx] = _unexplained_text(
+                        norm_pred[pred_idx],
+                        [norm_gold[g] for g in held[pred_idx]],
+                        fuzzy_threshold,
+                    )
+            open_hits = [
+                hit
+                for hit in hits
+                if _sub_gt_fuzzy_ned(unexplained[hit[0]], norm_gold[gt_idx]) < fuzzy_threshold
+            ]
+            hits = open_hits or hits
+        if len(hits) == 1:
+            pred_idx = hits[0][0]
+        else:
+            pred_idx = min(
+                hits,
+                key=lambda hit: (
+                    min(
+                        (abs(gt_idx - g) for g in neighbours[hit[0]] if g != gt_idx),
+                        default=no_neighbour,
+                    ),
+                    hit[1],
+                    hit[0],
+                ),
+            )[0]
+        matching.setdefault(pred_idx, []).append(gt_idx)
     return matching
 
 
@@ -390,7 +465,7 @@ def recalculate_edit_distances(
             norm_pred[idx] for idx in pred_key if isinstance(idx, int)
         )
         if len(gt_indices) > 1:
-            gold_text = "".join(norm_gold[i] for i in gt_indices)
+            gold_text = " ".join(norm_gold[i] for i in gt_indices)
         else:
             gold_text = norm_gold[gt_indices[0]]
         info["edit_distance"] = grapheme_ned(pred_text, gold_text)
@@ -593,7 +668,7 @@ def quick_match_lines(
     matches, unmatched_gold, _unmatched_pred = process_matches(
         matched_cols, row_ind, cost_list, norm_gold
     )
-    fuzzy = fuzzy_match_unmatched(unmatched_gold, norm_gold, norm_pred)
+    fuzzy = fuzzy_match_unmatched(unmatched_gold, norm_gold, norm_pred, matches)
     final = merge_matches(matches, fuzzy)
     recalculate_edit_distances(final, norm_gold, norm_pred)
     converted = convert_final_matches(final, norm_gold, norm_pred)

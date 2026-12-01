@@ -5,6 +5,7 @@ from __future__ import annotations
 from dataclasses import dataclass, field
 from typing import Dict, List
 
+from st2027.order import OrderMetrics
 from st2027.stage1.metrics import CharacterQualityMetrics
 
 
@@ -33,15 +34,6 @@ class PrfCounts:
 
 
 @dataclass
-class ReadOrderMetrics:
-    """OmniDocBench-style read order over gold and predicted records."""
-
-    read_order_edit: float = 0.0
-    edit_distance: int = 0
-    max_length: int = 0
-
-
-@dataclass
 class MdfPageMetrics:
     """Evaluation output for one gold/pred MDF page pair."""
 
@@ -49,7 +41,9 @@ class MdfPageMetrics:
     n_pred_records: int = 0
     record: PrfCounts = field(default_factory=PrfCounts)
     marker: PrfCounts = field(default_factory=PrfCounts)
-    read_order: ReadOrderMetrics = field(default_factory=ReadOrderMetrics)
+    # Entry order on the page, and field order inside each paired entry (pooled).
+    read_order: OrderMetrics = field(default_factory=OrderMetrics)
+    field_order: OrderMetrics = field(default_factory=OrderMetrics)
     field_value_quality: CharacterQualityMetrics = field(
         default_factory=CharacterQualityMetrics
     )

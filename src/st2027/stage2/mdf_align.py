@@ -73,12 +73,23 @@ def align_records(
     *,
     threshold: float = 0.6,
 ) -> RecordAlignmentResult:
-    """Greedy one-to-one record matching by value fingerprint."""
+    """Greedy one-to-one record matching by value fingerprint.
+
+    Similarity is the higher of the written-order and the sorted fingerprint
+    ratios. The sorted one pairs entries whose fields are written in another
+    order; the written-order one keeps pairing entries whose fields are
+    segmented differently (one field holding a list the gold splits into
+    several), where sorting scatters the text.
+    """
+    gold_fps = [(r.fingerprint(), r.sorted_fingerprint()) for r in gold]
+    pred_fps = [(r.fingerprint(), r.sorted_fingerprint()) for r in pred]
     candidates: List[Tuple[float, int, int]] = []
-    for gold_idx, gold_record in enumerate(gold):
-        gold_fp = gold_record.fingerprint()
-        for pred_idx, pred_record in enumerate(pred):
-            sim = value_similarity(gold_fp, pred_record.fingerprint())
+    for gold_idx, (gold_fp, gold_sorted) in enumerate(gold_fps):
+        for pred_idx, (pred_fp, pred_sorted) in enumerate(pred_fps):
+            sim = max(
+                value_similarity(gold_fp, pred_fp),
+                value_similarity(gold_sorted, pred_sorted),
+            )
             if sim >= threshold:
                 candidates.append((sim, gold_idx, pred_idx))
 

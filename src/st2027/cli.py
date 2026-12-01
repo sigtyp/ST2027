@@ -49,9 +49,9 @@ SCORERS: Dict[Track, _Scorer] = {"stage1": _STAGE1, "stage2": _STAGE2, "combined
 
 # Metrics shown in the terminal summary (all metrics go to the CSV/JSON files).
 HEADLINE: Dict[Track, tuple[str, ...]] = {
-    "stage1": ("GCER", "WER", "TextEdit", "Markup_F1", "ReadOrderEdit"),
-    "stage2": ("Entry_F1", "MDF_Fields_F1", "ReadOrderEdit", "Field_Value_GCER"),
-    "combined": ("Entry_F1", "MDF_Fields_F1", "ReadOrderEdit", "Field_Value_GCER"),
+    "stage1": ("GCER", "WER", "TextEdit", "Markup_F1", "ReadOrderError"),
+    "stage2": ("Entry_F1", "MDF_Fields_F1", "ReadOrderError", "FieldOrderError"),
+    "combined": ("Entry_F1", "MDF_Fields_F1", "ReadOrderError", "FieldOrderError"),
 }
 
 

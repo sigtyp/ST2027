@@ -1,4 +1,4 @@
-"""Stage 2 MDF evaluation: entry detection, field-marker F1, read order."""
+"""Stage 2 MDF evaluation: entry detection, field-marker F1, entry and field order."""
 
 from __future__ import annotations
 
@@ -6,11 +6,10 @@ from collections import Counter, defaultdict
 from pathlib import Path
 from typing import DefaultDict, List, Sequence
 
-import Levenshtein
-
+from st2027.order import OrderMetrics, order_breaks, pooled
 from st2027.stage2.mdf_align import align_lines, align_records
 from st2027.stage2.mdf_parser import normalize_field_value, parse_mdf
-from st2027.stage2.metrics import MdfPageMetrics, PrfCounts, ReadOrderMetrics
+from st2027.stage2.metrics import MdfPageMetrics, PrfCounts
 from st2027.text_quality import aggregate_text_quality, merge_character_quality
 
 RECORD_THRESHOLD = 0.6
@@ -38,27 +37,6 @@ def markers_equivalent(gold: str, pred: str) -> bool:
     return bool(gold_group & pred_group)
 
 
-def compute_read_order_metrics(
-    matched_gold_indices: Sequence[int],
-    matched_pred_indices: Sequence[int],
-    n_gold: int,
-    n_pred: int,
-) -> ReadOrderMetrics:
-    """Compute ReadOrderEdit, including unmatched predictions as insertions."""
-    pred_to_gold = dict(zip(matched_pred_indices, matched_gold_indices))
-    gt = list(range(n_gold))
-    pred_order = [
-        pred_to_gold.get(pred_idx, n_gold + pred_idx) for pred_idx in range(n_pred)
-    ]
-    dist = Levenshtein.distance(gt, pred_order)
-    maxlen = max(n_gold, n_pred, 1)
-    return ReadOrderMetrics(
-        read_order_edit=dist / maxlen,
-        edit_distance=dist,
-        max_length=maxlen,
-    )
-
-
 def evaluate_mdf_text(pred_text: str, gold_text: str) -> MdfPageMetrics:
     """Evaluate one predicted MDF page against its gold MDF page."""
     gold_records = parse_mdf(gold_text)
@@ -72,6 +50,7 @@ def evaluate_mdf_text(pred_text: str, gold_text: str) -> MdfPageMetrics:
     all_value_pairs: List[tuple[str, str]] = []
     headword_pairs: List[tuple[str, str]] = []
     gloss_pairs: List[tuple[str, str]] = []
+    field_orders: List[OrderMetrics] = []
 
     for match in record_alignment.matched:
         gold_record = gold_records[match.gold_index]
@@ -79,6 +58,19 @@ def evaluate_mdf_text(pred_text: str, gold_text: str) -> MdfPageMetrics:
         line_alignment = align_lines(
             gold_record.lines, pred_record.lines, threshold=LINE_THRESHOLD
         )
+
+        if line_alignment.matched:
+            # Field order counts only aligned fields; missing ones are already
+            # penalized by MDF Fields F1.
+            field_orders.append(
+                order_breaks(
+                    [
+                        m.gold_index
+                        for m in sorted(line_alignment.matched, key=lambda m: m.pred_index)
+                    ],
+                    len(gold_record.lines),
+                )
+            )
 
         for line_match in line_alignment.matched:
             gold_line = gold_record.lines[line_match.gold_index]
@@ -105,11 +97,9 @@ def evaluate_mdf_text(pred_text: str, gold_text: str) -> MdfPageMetrics:
     for pred_record_idx in record_alignment.extra_pred:
         marker_counts.fp += len(pred_records[pred_record_idx].lines)
 
-    read_order = compute_read_order_metrics(
-        [m.gold_index for m in record_alignment.matched],
-        [m.pred_index for m in record_alignment.matched],
+    read_order = order_breaks(
+        [m.gold_index for m in sorted(record_alignment.matched, key=lambda m: m.pred_index)],
         len(gold_records),
-        len(pred_records),
     )
 
     return MdfPageMetrics(
@@ -122,6 +112,7 @@ def evaluate_mdf_text(pred_text: str, gold_text: str) -> MdfPageMetrics:
         ),
         marker=marker_counts,
         read_order=read_order,
+        field_order=pooled(field_orders),
         field_value_quality=aggregate_text_quality(all_value_pairs),
         headword_quality=aggregate_text_quality(headword_pairs),
         gloss_quality=aggregate_text_quality(gloss_pairs),
@@ -149,7 +140,8 @@ def page_scores(m: MdfPageMetrics) -> dict:
         "MDF_Fields_F1": m.mdf_fields_f1,
         "MDF_Fields_P": m.marker.precision,
         "MDF_Fields_R": m.marker.recall,
-        "ReadOrderEdit": m.read_order.read_order_edit,
+        "ReadOrderError": m.read_order.error,
+        "FieldOrderError": m.field_order.error,
         "Field_Value_GCER": m.field_value_quality.gcer,
         "Field_Value_WER": m.field_value_quality.wer,
         "Headword_GCER": m.headword_quality.gcer,
@@ -158,11 +150,12 @@ def page_scores(m: MdfPageMetrics) -> dict:
 
 
 def aggregate_scores(results: Sequence[MdfPageMetrics]) -> dict:
-    """Pool page results the way the MUDIDI paper does.
+    """Pool page results.
 
     Entry and field counts are summed before computing F1 (micro average);
-    character metrics are pooled over all aligned field values; ReadOrderEdit
-    is the mean over pages.
+    character metrics are pooled over all aligned field values; ReadOrderError
+    is the mean over pages; FieldOrderError pools the breaks of all paired
+    entries.
     """
     record = PrfCounts(
         tp=sum(m.record.tp for m in results),
@@ -177,10 +170,8 @@ def aggregate_scores(results: Sequence[MdfPageMetrics]) -> dict:
     field_q = merge_character_quality([m.field_value_quality for m in results])
     headword_q = merge_character_quality([m.headword_quality for m in results])
     gloss_q = merge_character_quality([m.gloss_quality for m in results])
-    ro_edit = (
-        sum(m.read_order.read_order_edit for m in results) / len(results)
-        if results
-        else 0.0
+    read_order = (
+        sum(m.read_order.error for m in results) / len(results) if results else 0.0
     )
     return {
         "Entry_F1": record.f1,
@@ -189,7 +180,8 @@ def aggregate_scores(results: Sequence[MdfPageMetrics]) -> dict:
         "MDF_Fields_F1": marker.f1,
         "MDF_Fields_P": marker.precision,
         "MDF_Fields_R": marker.recall,
-        "ReadOrderEdit": ro_edit,
+        "ReadOrderError": read_order,
+        "FieldOrderError": pooled([m.field_order for m in results]).error,
         "Field_Value_GCER": field_q.gcer,
         "Field_Value_WER": field_q.wer,
         "Headword_GCER": headword_q.gcer,
@@ -204,6 +196,8 @@ def page_details(m: MdfPageMetrics) -> dict:
         "n_pred_entries": m.n_pred_records,
         "entry_counts": {"tp": m.record.tp, "fp": m.record.fp, "fn": m.record.fn},
         "field_counts": {"tp": m.marker.tp, "fp": m.marker.fp, "fn": m.marker.fn},
+        "entry_order": {"breaks": m.read_order.breaks, "steps": m.read_order.steps},
+        "field_order": {"breaks": m.field_order.breaks, "steps": m.field_order.steps},
         "marker_confusion": m.marker_confusion,
         "missing_headwords": m.missing_headwords,
         "extra_headwords": m.extra_headwords,

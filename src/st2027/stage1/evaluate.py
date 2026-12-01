@@ -51,15 +51,15 @@ def page_scores(m: Stage1Metrics) -> dict:
         "Markup_F1": mq.typography.f1,
         "Bold_F1": mq.bold.f1,
         "Italic_F1": mq.italic.f1,
-        "ReadOrderEdit": m.read_order.read_order_edit,
+        "ReadOrderError": m.read_order.error,
     }
 
 
 def aggregate_scores(results: Sequence[Stage1Metrics]) -> dict:
-    """Pool page results the way the MUDIDI paper does.
+    """Pool page results.
 
     GCER and WER divide pooled edits by pooled gold graphemes/words; TextEdit is
-    the span-weighted mean; markup F1 uses pooled TP/FP/FN; ReadOrderEdit is the
+    the span-weighted mean; markup F1 uses pooled TP/FP/FN; ReadOrderError is the
     mean over pages.
     """
     cqs = [m.character_quality for m in results]
@@ -93,8 +93,8 @@ def aggregate_scores(results: Sequence[Stage1Metrics]) -> dict:
         "Markup_F1": typography.f1,
         "Bold_F1": bold.f1,
         "Italic_F1": italic.f1,
-        "ReadOrderEdit": (
-            sum(m.read_order.read_order_edit for m in results) / len(results)
+        "ReadOrderError": (
+            sum(m.read_order.error for m in results) / len(results)
             if results
             else 0.0
         ),
@@ -122,4 +122,5 @@ def page_details(m: Stage1Metrics) -> dict:
             }
             for tag, counts in (("bold", mq.bold), ("italic", mq.italic))
         },
+        "read_order": {"breaks": m.read_order.breaks, "steps": m.read_order.steps},
     }

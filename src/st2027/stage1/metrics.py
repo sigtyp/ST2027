@@ -4,10 +4,12 @@ Stage1Metrics: dataclass for all Stage 1 OCR evaluation results.
 Three evaluation dimensions (flat eval reports all three):
 1. Character recognition quality  (TextEdit, GCER, WER on aligned spans)
 2. Markup/typography preservation (bold/italic precision, recall, F1)
-3. Structure preservation (ReadOrderEdit) — OmniDocBench-style over gold line indices
+3. Reading order (ReadOrderError) — break rate over matched gold line indices
 """
 
 from dataclasses import dataclass, field
+
+from st2027.order import OrderMetrics
 
 
 @dataclass
@@ -77,15 +79,6 @@ class MarkupQualityMetrics:
 
 
 @dataclass
-class ReadOrderMetrics:
-    """Structure / reading-order preservation."""
-
-    read_order_edit: float = 0.0
-    edit_distance: int = 0
-    max_length: int = 0
-
-
-@dataclass
 class Stage1Metrics:
     """Top-level container for all Stage 1 evaluation results."""
 
@@ -96,4 +89,4 @@ class Stage1Metrics:
     markup_quality: MarkupQualityMetrics = field(
         default_factory=MarkupQualityMetrics
     )
-    read_order: ReadOrderMetrics = field(default_factory=ReadOrderMetrics)
+    read_order: OrderMetrics = field(default_factory=OrderMetrics)

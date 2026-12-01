@@ -37,7 +37,7 @@ class FieldLine:
 
 @dataclass
 class MdfRecord:
-    """One blank-line-delimited lexicon block."""
+    """One lexicon entry: the fields from one ``\\lx`` (or one block) to the next."""
 
     index: int
     lines: List[FieldLine] = field(default_factory=list)
@@ -49,10 +49,16 @@ class MdfRecord:
                 return line.value
         return ""
 
+    def _values(self) -> List[str]:
+        return [normalize_field_value(line.value) for line in self.lines if line.value.strip()]
+
     def fingerprint(self) -> str:
-        """Concatenate normalized field values in block order (markers excluded)."""
-        parts = [normalize_field_value(line.value) for line in self.lines if line.value.strip()]
-        return " ".join(parts)
+        """Normalized field values in written order, joined by spaces (markers excluded)."""
+        return " ".join(self._values())
+
+    def sorted_fingerprint(self) -> str:
+        """The same values sorted, so the comparison ignores field order."""
+        return " ".join(sorted(self._values()))
 
 
 def normalize_field_value(value: str) -> str:

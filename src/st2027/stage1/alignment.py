@@ -19,10 +19,15 @@ Row = Dict[str, str]
 
 @dataclass(frozen=True)
 class RowSpan:
-    """One or more flat lines treated as one alignment unit."""
+    """One or more flat lines treated as one alignment unit.
+
+    ``indices`` are the line positions in the unit, in file order. They need not
+    be adjacent, so ``start_index``/``end_index`` do not imply the lines between.
+    """
 
     span_id: str
     rows: List[Row]
+    indices: List[int]
     start_index: int
     end_index: int
     text: str
@@ -30,7 +35,7 @@ class RowSpan:
 
     @property
     def row_count(self) -> int:
-        return self.end_index - self.start_index + 1
+        return len(self.indices)
 
 
 @dataclass(frozen=True)
@@ -92,6 +97,7 @@ def _make_span(
     return RowSpan(
         span_id=f"{prefix}{start}_{end}",
         rows=selected,
+        indices=list(indices),
         start_index=start,
         end_index=end,
         text=_span_text(selected, tagged=False),

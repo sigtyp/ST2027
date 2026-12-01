@@ -34,9 +34,9 @@ You may submit to Subtask 1, Subtask 2, the Combined task, or any combination.
 
 | Track | Input | Output | Primary metrics |
 |---|---|---|---|
-| Subtask 1: transcription (OCR) | page PDF (+ introductory pages, alphabet) | one flat text file per page | GCER, WER, Markup F1, ReadOrderEdit |
-| Subtask 2: dictionary parsing | gold Stage 1 transcription of the page | one MDF file per page | Entry F1, MDF Fields F1, ReadOrderEdit |
-| Combined task | page PDF (+ introductory pages, alphabet) | one MDF file per page | Entry F1, MDF Fields F1, ReadOrderEdit |
+| Subtask 1: transcription (OCR) | page PDF (+ introductory pages, alphabet) | one flat text file per page | GCER, WER, Markup F1, ReadOrderError |
+| Subtask 2: dictionary parsing | gold Stage 1 transcription of the page | one MDF file per page | Entry F1, MDF Fields F1, ReadOrderError |
+| Combined task | page PDF (+ introductory pages, alphabet) | one MDF file per page | Entry F1, MDF Fields F1, ReadOrderError |
 
 Systems are evaluated per dictionary, on a three-page sample of each. Data
 contributors then vote for the system they want to use to digitize their full
@@ -80,8 +80,9 @@ test data will have the same layout, with MDF gold for all three pages.
 ### Stage 1: flat transcription
 
 One UTF-8 plain-text file per page. **One printed line per text line.**
-Line breaks are part of the evaluation: lines are aligned to gold lines, and
-ReadOrderEdit is computed over them.
+Lines are aligned to gold lines, so keep the printed line breaks; joining or
+splitting lines costs little, but the closer the lines are to the print, the
+more reliable the alignment.
 
 * **Reading order.** Header lines (running heads, page numbers) first, then the
   body, then footer lines. In a multi-column layout, the body is column-major:
@@ -212,11 +213,14 @@ st2027-eval stage1 \
   --pred my_submission/Efik-English/stage1/page_13.txt
 ```
 
-The evaluator reproduces the MUDIDI paper's scoring. On 270 Stage 1 prediction
-pages from the paper's experiments, its scores are identical to the original
-evaluation code. Stage 2 differs in one respect: a `\lx` line always starts a
-new entry, even without a blank line before it (the paper split entries at
-blank lines only). This changes 7 of the paper's 166 Stage 2 prediction pages.
+The evaluator builds on the MUDIDI paper's scoring and is more tolerant of
+layout differences that do not change the content: joined or split lines,
+columns or entries in a different order, fields in a different order within an
+entry, and MDF entries without blank lines between them. Reading order is
+scored as the share of places where the reading jumps (`ReadOrderError`), and
+Stage 2 adds a separate `FieldOrderError` for field order within entries. Scores
+therefore differ somewhat from the paper's tables; the changes are listed in
+[METRICS.md](METRICS.md#differences-from-the-mudidi-paper).
 [METRICS.md](METRICS.md) defines each metric, its normalization, and how
 pages are pooled into dictionary and overall scores.
 
