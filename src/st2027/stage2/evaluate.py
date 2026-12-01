@@ -135,8 +135,8 @@ def evaluate_mdf_text(pred_text: str, gold_text: str) -> MdfPageMetrics:
 
 def evaluate_mdf_page(pred_path: Path | None, gold_path: Path) -> MdfPageMetrics:
     """Evaluate one MDF file; a missing prediction is scored as an empty page."""
-    gold_text = gold_path.read_text(encoding="utf-8")
-    pred_text = pred_path.read_text(encoding="utf-8") if pred_path else ""
+    gold_text = gold_path.read_text(encoding="utf-8-sig")
+    pred_text = pred_path.read_text(encoding="utf-8-sig") if pred_path else ""
     return evaluate_mdf_text(pred_text, gold_text)
 
 

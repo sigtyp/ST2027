@@ -212,9 +212,11 @@ st2027-eval stage1 \
   --pred my_submission/Efik-English/stage1/page_13.txt
 ```
 
-The evaluator reproduces the scores of the MUDIDI paper: on 436 prediction
-pages from the paper's experiments it gives the same per-page scores as the
-original evaluation code, and the same aggregates as the paper's tables.
+The evaluator reproduces the MUDIDI paper's scoring. On 270 Stage 1 prediction
+pages from the paper's experiments, its scores are identical to the original
+evaluation code. Stage 2 differs in one respect: a `\lx` line always starts a
+new entry, even without a blank line before it (the paper split entries at
+blank lines only). This changes 7 of the paper's 166 Stage 2 prediction pages.
 [METRICS.md](METRICS.md) defines each metric, its normalization, and how
 pages are pooled into dictionary and overall scores.
 

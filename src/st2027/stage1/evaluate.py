@@ -14,7 +14,7 @@ from st2027.stage1.read_order import compute_read_order
 
 def load_flat_lines(path: Path) -> List[str]:
     """Read a flat transcription file into lines."""
-    text = path.read_text(encoding="utf-8")
+    text = path.read_text(encoding="utf-8-sig")
     return text.splitlines() if text else []
 
 

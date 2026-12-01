@@ -1,8 +1,9 @@
 # Evaluation metrics
 
 This file defines every score that `st2027-eval` reports. The implementation is
-in `src/st2027/` and gives the same numbers as the evaluation code used for the
-MUDIDI paper ([Setiawan et al., 2026](https://arxiv.org/pdf/2606.09435)).
+in `src/st2027/` and follows the evaluation code used for the MUDIDI paper
+([Setiawan et al., 2026](https://arxiv.org/pdf/2606.09435)). It differs in one
+place, MDF parsing (see [Parsing](#parsing)).
 
 | Track | Metric | Range | Better | Primary |
 |---|---|---|---|---|
@@ -129,8 +130,11 @@ Stage 1 transcription for Subtask 2, the page PDF for the Combined task).
 
 ### Parsing
 
-* An entry (record) is a block of lines separated from the next block by one or
-  more blank lines.
+* An entry (record) ends at a blank line and also before every `\lx` line, so
+  entries written one after another without a blank line are still separate
+  entries, as in Toolbox. A `\lx` line therefore always starts a new entry.
+  (The MUDIDI paper split entries at blank lines only.)
+* A byte-order mark at the start of a file (Stage 1 or Stage 2) is ignored.
 * A field is a line `\marker value`, where the marker is ASCII letters, digits,
   `_`, or `-`, followed by whitespace. A field with an empty value is ignored.
 * A non-blank line that does not start with `\` continues the previous field

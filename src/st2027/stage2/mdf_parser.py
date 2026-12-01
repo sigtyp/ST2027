@@ -8,6 +8,7 @@ from dataclasses import dataclass, field
 from typing import List
 
 MDF_LINE_RE = re.compile(r"^\\([a-zA-Z0-9_-]+)\s+(.*)$")
+RECORD_MARKER = "lx"
 
 # Visually identical characters folded to one code point before comparison
 # (Latin -> Cyrillic), so script confusions between look-alikes are not scored.
@@ -64,7 +65,11 @@ def normalize_field_value(value: str) -> str:
 
 
 def parse_mdf(text: str) -> List[MdfRecord]:
-    """Parse MDF text into records separated by blank lines.
+    """Parse MDF text into records.
+
+    A record ends at a blank line and also before every ``\\lx`` line, so
+    entries written without blank lines between them (valid in Toolbox, where
+    the record marker delimits records) are still separated.
 
     A non-blank line without a leading ``\\marker`` continues the field above
     it, as in Toolbox standard format, and is joined to that field's value with
@@ -105,6 +110,9 @@ def parse_mdf(text: str) -> List[MdfRecord]:
                 )
                 line_index += 1
             continue
+        if match.group(1) == RECORD_MARKER and block_lines:
+            records.append(MdfRecord(index=len(records), lines=block_lines))
+            block_lines = []
         block_lines.append(
             FieldLine(marker=match.group(1), value=match.group(2), line_index=line_index)
         )
