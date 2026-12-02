@@ -19,13 +19,15 @@ class PrfCounts:
 
     @property
     def precision(self) -> float:
+        # Nothing predicted means nothing predicted wrongly: 1, not 0.
         denom = self.tp + self.fp
-        return self.tp / denom if denom else 0.0
+        return self.tp / denom if denom else 1.0
 
     @property
     def recall(self) -> float:
+        # Nothing to find means nothing missed: 1, not 0.
         denom = self.tp + self.fn
-        return self.tp / denom if denom else 0.0
+        return self.tp / denom if denom else 1.0
 
     @property
     def f1(self) -> float:

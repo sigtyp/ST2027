@@ -22,13 +22,15 @@ class TagMetrics:
 
     @property
     def precision(self) -> float:
+        # Nothing predicted means nothing predicted wrongly: 1, not 0.
         denom = self.true_positives + self.false_positives
-        return self.true_positives / denom if denom else 0.0
+        return self.true_positives / denom if denom else 1.0
 
     @property
     def recall(self) -> float:
+        # Nothing to find means nothing missed: 1, not 0.
         denom = self.true_positives + self.false_negatives
-        return self.true_positives / denom if denom else 0.0
+        return self.true_positives / denom if denom else 1.0
 
     @property
     def f1(self) -> float:
