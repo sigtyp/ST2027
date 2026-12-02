@@ -61,8 +61,13 @@ def normalize_line_text(text: str) -> str:
 
 
 def normalize_line_for_markup(text: str) -> str:
-    """Prepare a tagged line for ``parse_tagged_lines`` (tags preserved)."""
-    return normalize_line_text(text)
+    """Prepare a tagged line for ``parse_tagged_lines`` (tags preserved).
+
+    Only NFC and whitespace normalization: removing the space before
+    punctuation would glue ``рыча́ть (<i>о`` into one word on one line but not
+    when the line breaks before ``(``, making markup depend on line breaks.
+    """
+    return normalize_whitespace(normalize_unicode(text))
 
 
 def normalize_word_for_markup_align(word: str) -> str:
@@ -90,10 +95,9 @@ TaggedWord = Tuple[str, FrozenSet[str]]
 def _word_tags(chars: List[Tuple[str, FrozenSet[str]]]) -> FrozenSet[str]:
     """Tags covering more than half of a word's letters and digits.
 
-    Punctuation is ignored (``<b>DÏM'-E</b>,`` is a bold word), unless the word
-    has no letters or digits, in which case all its characters count.
+    Punctuation is ignored, so ``<b>DÏM'-E</b>,`` is a bold word.
     """
-    scored = [tags for ch, tags in chars if ch.isalnum()] or [tags for _, tags in chars]
+    scored = [tags for ch, tags in chars if ch.isalnum()]
     counts: dict[str, int] = {}
     for tags in scored:
         for tag in tags:
@@ -111,8 +115,10 @@ def parse_tagged_lines(lines: Sequence[str]) -> List[List[TaggedWord]]:
     unmatched closing tags are ignored.
 
     Words are split on whitespace only, never at tag boundaries, so
-    ``<b>DÏ</b><b>M'-E</b>`` is one word. A word carries a tag when the tag
-    covers more than half of its letters and digits (see ``_word_tags``).
+    ``<b>DÏ</b><b>M'-E</b>`` is one word. Tokens without letters or digits
+    (``(``, ``,``, ``—``) are not words: their formatting carries no content and
+    whether they stand apart depends on spacing. A word carries a tag when the
+    tag covers more than half of its letters and digits (see ``_word_tags``).
     """
     tokens: List[Tuple[int, str]] = []  # (line number, token)
     for line_no, line in enumerate(lines):
@@ -139,9 +145,9 @@ def parse_tagged_lines(lines: Sequence[str]) -> List[List[TaggedWord]]:
     current_line = 0
 
     def flush() -> None:
-        if word:
+        if any(ch.isalnum() for ch, _ in word):
             result[current_line].append(("".join(ch for ch, _ in word), _word_tags(word)))
-            word.clear()
+        word.clear()
 
     def end_line(line_no: int) -> None:
         flush()

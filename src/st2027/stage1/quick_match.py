@@ -343,15 +343,16 @@ def fuzzy_match_unmatched(
 ) -> Dict[LineIndex, List[int]]:
     """Assign each unmatched gold line to a pred line that contains it.
 
-    This picks up gold lines that a pred line joined together. When only one
-    pred line contains the gold line, it goes there. When several do, pred
-    lines whose text is already accounted for by the gold lines matched to them
-    are dropped first (``KIS`` occurs inside ``KISEN …``, which is matched to
-    its own gold line). If several remain (a short line repeated on the page,
-    such as ``Ef., Böñ.``), the gold line goes to the pred line holding its
-    nearest gold neighbour, where neighbours are the gold lines matched to that
-    pred line and the other unmatched gold lines it contains. Ties fall back to
-    the lower substring NED, then pred order.
+    This picks up gold lines that a pred line joined together. Only the part of
+    a pred line not yet accounted for by the gold lines assigned to it is
+    searched, so a gold line is never attached to a pred line that already
+    explains other text (``KIS`` occurs inside ``KISEN …``, which is matched to
+    its own gold line; a missing short line is not pinned to a line that merely
+    contains the same words). If several pred lines remain (a short line
+    repeated on the page, such as ``Ef., Böñ.``), the gold line goes to the pred
+    line holding its nearest gold neighbour, where neighbours are the gold lines
+    matched to that pred line and the other unmatched gold lines it contains.
+    Ties fall back to the lower substring NED, then pred order.
     """
     candidates: Dict[int, List[tuple[int, float]]] = {}
     for gt_idx in unmatched_gold:
@@ -380,21 +381,21 @@ def fuzzy_match_unmatched(
     no_neighbour = len(norm_gold) + 1
     matching: Dict[LineIndex, List[int]] = {}
     for gt_idx in sorted(candidates):
-        hits = candidates[gt_idx]
-        if len(hits) > 1:
-            for pred_idx, _ in hits:
-                if pred_idx not in unexplained:
-                    unexplained[pred_idx] = _unexplained_text(
-                        norm_pred[pred_idx],
-                        [norm_gold[g] for g in held[pred_idx]],
-                        fuzzy_threshold,
-                    )
-            open_hits = [
-                hit
-                for hit in hits
-                if _sub_gt_fuzzy_ned(unexplained[hit[0]], norm_gold[gt_idx]) < fuzzy_threshold
-            ]
-            hits = open_hits or hits
+        gold_text = norm_gold[gt_idx]
+        for pred_idx, _ in candidates[gt_idx]:
+            if pred_idx not in unexplained:
+                unexplained[pred_idx] = _unexplained_text(
+                    norm_pred[pred_idx], [norm_gold[g] for g in held[pred_idx]], fuzzy_threshold
+                )
+        # Only pred lines whose remaining text still contains the gold line: a
+        # line already accounted for by its own gold lines cannot take another.
+        hits = [
+            hit
+            for hit in candidates[gt_idx]
+            if _sub_gt_fuzzy_ned(unexplained[hit[0]], gold_text) < fuzzy_threshold
+        ]
+        if not hits:
+            continue
         if len(hits) == 1:
             pred_idx = hits[0][0]
         else:
@@ -410,6 +411,7 @@ def fuzzy_match_unmatched(
                 ),
             )[0]
         matching.setdefault(pred_idx, []).append(gt_idx)
+        unexplained[pred_idx] = _unexplained_text(unexplained[pred_idx], [gold_text], fuzzy_threshold)
     return matching
 
 
