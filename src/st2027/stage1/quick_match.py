@@ -4,11 +4,15 @@ from __future__ import annotations
 
 import copy
 from collections import defaultdict
+from functools import lru_cache
 from typing import Dict, List, Sequence, Tuple
 
+import grapheme
 import Levenshtein
 
 from st2027.stage1.tag_parser import casefold_letters_for_eval
+
+Graphemes = Tuple[str, ...]
 
 LineIndex = int
 PredKey = Tuple[int, ...]
@@ -21,16 +25,18 @@ MERGE_FUZZY_THRESHOLD = 0.6
 MAX_ADJACENT_PRED_MERGE = 160
 
 
+@lru_cache(maxsize=1 << 16)
+def _graphemes(text: str) -> Graphemes:
+    """Casefolded grapheme clusters of ``text`` (segmented once, then cached)."""
+    return tuple(grapheme.graphemes(casefold_letters_for_eval(text)))
+
+
 def grapheme_ned(pred: str, gold: str) -> float:
     """Normalised edit distance on casefolded grapheme clusters."""
-    import grapheme
-
-    pred_g = list(grapheme.graphemes(casefold_letters_for_eval(pred)))
-    gold_g = list(grapheme.graphemes(casefold_letters_for_eval(gold)))
+    pred_g, gold_g = _graphemes(pred), _graphemes(gold)
     if not pred_g and not gold_g:
         return 0.0
-    max_len = max(len(pred_g), len(gold_g), 1)
-    return Levenshtein.distance(pred_g, gold_g) / max_len
+    return Levenshtein.distance(pred_g, gold_g) / max(len(pred_g), len(gold_g), 1)
 
 
 def build_cost_matrix(
@@ -44,44 +50,45 @@ def build_cost_matrix(
     ]
 
 
+def _best_window(hay: Graphemes, needle: Graphemes) -> Tuple[float, int]:
+    """Lowest NED of a ``len(needle)``-grapheme window of ``hay``, and its start.
+
+    Windows are measured in grapheme clusters, the unit the NED counts; the
+    segmentation is done once per line rather than once per window.
+    """
+    size = len(needle)
+    if size == 0 or len(hay) < size:
+        return 1.0, -1
+    best, best_start = float("inf"), -1
+    for start in range(len(hay) - size + 1):
+        dist = Levenshtein.distance(hay[start : start + size], needle)
+        if dist < best:
+            best, best_start = dist, start
+            if dist == 0:
+                break
+    return best / size, best_start
+
+
 def _sub_pred_fuzzy_ned(gold: str, pred: str) -> float | None:
     """Minimum window NED when ``gold`` contains a window matching ``pred``."""
-    gold_len = len(gold)
-    pred_len = len(pred)
-    if pred_len <= 0 or gold_len < pred_len:
+    gold_g, pred_g = _graphemes(gold), _graphemes(pred)
+    if not pred_g or len(gold_g) < len(pred_g):
         return None
-    best = float("inf")
-    for start in range(gold_len - pred_len + 1):
-        window = gold[start : start + pred_len]
-        best = min(best, grapheme_ned(pred, window))
-    return best
+    return _best_window(gold_g, pred_g)[0]
 
 
 def _sub_gt_fuzzy_ned(pred: str, gold: str) -> float:
     """Minimum window NED when ``pred`` contains a window matching ``gold``."""
-    pred_len = len(pred)
-    gold_len = len(gold)
-    if gold_len <= 0 or pred_len < gold_len:
-        return 1.0
-    best = float("inf")
-    for start in range(pred_len - gold_len + 1):
-        window = pred[start : start + gold_len]
-        best = min(best, grapheme_ned(gold, window))
-    return best
+    return _best_window(_graphemes(pred), _graphemes(gold))[0]
 
 
-def _unexplained_text(pred: str, golds: Sequence[str], fuzzy_threshold: float) -> str:
+def _unexplained(pred: Graphemes, golds: Sequence[str], fuzzy_threshold: float) -> Graphemes:
     """``pred`` with the best-matching window of each gold line in ``golds`` cut out."""
     for gold in golds:
-        if not gold or len(pred) < len(gold):
-            continue
-        best, best_start = float("inf"), -1
-        for start in range(len(pred) - len(gold) + 1):
-            ned = grapheme_ned(gold, pred[start : start + len(gold)])
-            if ned < best:
-                best, best_start = ned, start
-        if best < fuzzy_threshold:
-            pred = f"{pred[:best_start]} {pred[best_start + len(gold):]}".strip()
+        gold_g = _graphemes(gold)
+        ned, start = _best_window(pred, gold_g)
+        if start >= 0 and ned < fuzzy_threshold:
+            pred = pred[:start] + pred[start + len(gold_g) :]
     return pred
 
 
@@ -376,7 +383,7 @@ def fuzzy_match_unmatched(
     for gt_idx, info in matches.items():
         for pred_idx in info["pred_indices"]:  # type: ignore[union-attr]
             held[pred_idx].append(gt_idx)
-    unexplained: Dict[int, str] = {}
+    unexplained: Dict[int, Graphemes] = {}
 
     no_neighbour = len(norm_gold) + 1
     matching: Dict[LineIndex, List[int]] = {}
@@ -384,15 +391,17 @@ def fuzzy_match_unmatched(
         gold_text = norm_gold[gt_idx]
         for pred_idx, _ in candidates[gt_idx]:
             if pred_idx not in unexplained:
-                unexplained[pred_idx] = _unexplained_text(
-                    norm_pred[pred_idx], [norm_gold[g] for g in held[pred_idx]], fuzzy_threshold
+                unexplained[pred_idx] = _unexplained(
+                    _graphemes(norm_pred[pred_idx]),
+                    [norm_gold[g] for g in held[pred_idx]],
+                    fuzzy_threshold,
                 )
         # Only pred lines whose remaining text still contains the gold line: a
         # line already accounted for by its own gold lines cannot take another.
         hits = [
             hit
             for hit in candidates[gt_idx]
-            if _sub_gt_fuzzy_ned(unexplained[hit[0]], gold_text) < fuzzy_threshold
+            if _best_window(unexplained[hit[0]], _graphemes(gold_text))[0] < fuzzy_threshold
         ]
         if not hits:
             continue
@@ -411,7 +420,7 @@ def fuzzy_match_unmatched(
                 ),
             )[0]
         matching.setdefault(pred_idx, []).append(gt_idx)
-        unexplained[pred_idx] = _unexplained_text(unexplained[pred_idx], [gold_text], fuzzy_threshold)
+        unexplained[pred_idx] = _unexplained(unexplained[pred_idx], [gold_text], fuzzy_threshold)
     return matching
 
 
