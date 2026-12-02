@@ -7,7 +7,8 @@ import unicodedata
 from dataclasses import dataclass, field
 from typing import List
 
-MDF_LINE_RE = re.compile(r"^\\([a-zA-Z0-9_-]+)\s+(.*)$")
+# A field line: backslash, marker (any non-space characters), optional value.
+MDF_LINE_RE = re.compile(r"^\\(\S+)(?:\s+(.*))?$")
 RECORD_MARKER = "lx"
 
 # Look-alike Latin/Cyrillic letters folded to one code point before comparison,
@@ -84,6 +85,11 @@ def parse_mdf(text: str) -> List[MdfRecord]:
     a space. One that opens a record (a page continuing a field begun on the
     previous page) is kept as a field with an empty marker.
 
+    Any ``\\`` followed by non-space characters is a marker, so a malformed
+    marker (``\\??? text``) is kept and scored as a field rather than dropped.
+    A marker on its own line takes its value from the continuation lines that
+    follow; a field that ends up with no value is ignored.
+
     Args:
         text: Raw MDF file contents.
 
@@ -103,8 +109,6 @@ def parse_mdf(text: str) -> List[MdfRecord]:
             continue
         match = MDF_LINE_RE.match(stripped)
         if not match:
-            if stripped.startswith("\\"):
-                continue
             if block_lines:
                 previous = block_lines[-1]
                 block_lines[-1] = FieldLine(
@@ -122,10 +126,15 @@ def parse_mdf(text: str) -> List[MdfRecord]:
             records.append(MdfRecord(index=len(records), lines=block_lines))
             block_lines = []
         block_lines.append(
-            FieldLine(marker=match.group(1), value=match.group(2), line_index=line_index)
+            FieldLine(marker=match.group(1), value=match.group(2) or "", line_index=line_index)
         )
         line_index += 1
 
     if block_lines:
         records.append(MdfRecord(index=len(records), lines=block_lines))
-    return records
+    for record in records:
+        record.lines = [line for line in record.lines if line.value.strip()]
+    return [
+        MdfRecord(index=i, lines=record.lines)
+        for i, record in enumerate(r for r in records if r.lines)
+    ]
