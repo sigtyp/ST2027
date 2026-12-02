@@ -122,8 +122,9 @@ $$\text{WER} = \frac{S + D + I}{\text{gold words}}$$
 ### TextEdit
 
 Mean of the per-unit grapheme NED,
-$\text{Levenshtein}(p, g) / \max(|p|, |g|)$. Missing and extra lines count as 1.0.
-With a `page` alignment the page is one unit.
+$\text{Levenshtein}(p, g) / \max(|p|, |g|)$, computed on the same final texts as
+GCER. Missing and extra lines count as 1.0. With a `page` alignment the page is
+one unit.
 
 ### Markup F1 (bold / italic)
 
@@ -135,9 +136,11 @@ Each document (gold and prediction) is parsed once, so formatting carries
 across line breaks: `<i>He makes his` / `voice big</i>` covers both lines, the
 same as closing and reopening the tag. A tag that is never closed ends at the
 end of its own line, so a forgotten `</b>` does not run on. Words are split on
-whitespace only, never at tags, so `<b>DÏ</b><b>M'-E</b>` is one bold word. A
-word carries a tag when the tag covers more than half of its letters and
-digits (punctuation is ignored, so `<b>DÏM'-E</b>,` is a bold word).
+whitespace only, never at tags, so `<b>DÏ</b><b>M'-E</b>` is one bold word, and
+only NFC and whitespace are normalized, so a word's boundaries do not depend
+on where lines break. Tokens without letters or digits (`(`, `,`, `—`) are not
+words. A word carries a tag when the tag covers more than half of its letters
+and digits (punctuation is ignored, so `<b>DÏM'-E</b>,` is a bold word).
 
 Within each unit of the content alignment, words are aligned with
 `difflib.SequenceMatcher` on a lowercase, punctuation-free key; replaced words
@@ -152,7 +155,9 @@ each aligned word:
 
 `Bold_F1` and `Italic_F1` use that tag's counts; `Markup_F1` uses the pooled
 bold + italic counts. Words in missing gold lines count as FN; words in extra
-predicted lines count as FP.
+predicted lines count as FP. Precision with no predicted tags and recall with no
+gold tags are 1, so a page without bold or italic scores Markup F1 = 1 when the
+prediction adds none either (the same convention applies to all F1 scores).
 
 ### ReadOrderError
 
@@ -197,10 +202,13 @@ Stage 1 transcription for Subtask 2, the page PDF for the Combined task).
   entries, as in Toolbox. A `\lx` line therefore always starts a new entry.
   (The MUDIDI paper split entries at blank lines only.)
 * A byte-order mark at the start of a file (Stage 1 or Stage 2) is ignored.
-* A field is a line `\marker value`, where the marker is ASCII letters, digits,
-  `_`, or `-`, followed by whitespace. A field with an empty value is ignored.
+* A field is a line `\marker value`: a backslash, the marker (any non-space
+  characters), whitespace, and the value. A malformed marker (`\??? text`) is
+  therefore kept and scored as a field, not dropped.
 * A non-blank line that does not start with `\` continues the previous field
-  and is joined to its value with a space.
+  and is joined to its value with a space. A marker on its own line takes its
+  value from the continuation lines that follow. A field with no value is
+  ignored.
 
 ### Value normalization
 
@@ -314,14 +322,17 @@ perfectly against themselves under both versions.
 |---|---|
 | Reading order is a break rate, not a Levenshtein distance | Moving a whole column costs about as much as one misplaced line, not as much as a scrambled page. Applies to Stage 1 lines and Stage 2 entries; Stage 2 no longer counts extra entries in the order score (Entry F1 does). |
 | Stage 1 read order uses the gold lines a unit actually contains | The paper's code counted every line between the first and last gold line of a unit, counting lines twice when a unit held non-adjacent lines. |
-| A leftover gold line contained in several predicted lines goes to the right one | The paper's code took the first predicted line containing it, so joined lines could pair a repeated short line (`Ef., Böñ.`) or a header fragment with the wrong line. |
-| Gold lines in a merged unit are joined with spaces when computing TextEdit | The paper's code joined them without a space. |
+| A leftover gold line attaches only to a predicted line with text not yet accounted for, preferring the one holding its neighbour | The paper's code took the first predicted line containing it, so joined lines could pair a repeated short line (`Ef., Böñ.`) or a header fragment with the wrong line, and a truncated page showed order errors. |
+| TextEdit is computed from the same final texts as GCER | The paper's code used a value from before normalization, so identical texts could show TextEdit > 0. |
 | A `\lx` line always starts a new MDF entry; a leading byte-order mark is ignored | Valid MDF without blank lines between entries scored 0 in the paper's code. |
 | Entries are paired on the higher of the written-order and sorted similarity | Correct entries with a different field order were sometimes not paired at all. Each pair's similarity is at least what the paper's code computed. |
 | New `FieldOrderError` | Field order is now scored on its own instead of through entry pairing. |
 | Stage 1 content metrics use the best of line, whole-page, and reordered whole-page alignments | A page re-wrapped at another width scored GCER 0.41–0.75 in the paper's code; it now scores 0, also when columns are swapped as well. |
 | Neighbouring line units with shifted breaks are merged | A line break one word off no longer costs those words twice. |
 | Every unmatched predicted line is counted | The paper's code dropped predicted lines left over after pairing unmatched lines, so appended junk could cost nothing. |
-| Markup is parsed per document, words split on whitespace only | Tags spanning a line break and adjacent same-style fragments inside a word (`<b>DÏ</b><b>M'-E</b>`) no longer lose markup credit. |
+| Markup is parsed per document, words split on whitespace only, punctuation-only tokens ignored | Tags spanning a line break, adjacent same-style fragments inside a word (`<b>DÏ</b><b>M'-E</b>`), and a line break before `(` no longer change markup credit. |
 | MDF values are lowercased before homoglyph folding | `APO`/`apo` and `PREP`/`prep` compared unequal in the paper's code. |
 | Equal-value MDF fields pair by marker first | Swapping `\hm 2` and `\sn 2` cost MDF Fields F1 in the paper's code; it now costs FieldOrderError. |
+| Precision and recall are 1 when there is nothing to count | A page without bold or italic scored Markup F1 = 0 against a perfect prediction. |
+| Any `\` + non-space characters is an MDF marker; a marker-only line takes its wrapped value | A malformed line such as `\??? text` was silently dropped, and a marker on its own line lost its value. |
+| Lines that cannot be placed in the gold text do not count for reading order | Padding a reversed page with empty lines could lower its order error. |
