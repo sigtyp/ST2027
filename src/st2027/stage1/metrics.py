@@ -90,3 +90,5 @@ class Stage1Metrics:
         default_factory=MarkupQualityMetrics
     )
     read_order: OrderMetrics = field(default_factory=OrderMetrics)
+    # Alignment the content metrics came from: "lines", "page", or "page_reordered".
+    content_alignment: str = "lines"

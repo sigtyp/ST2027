@@ -51,7 +51,9 @@ def _align_words(
     pred_stripped = [normalize_word_for_markup_align(w) for w, _ in pred_words]
     gold_stripped = [normalize_word_for_markup_align(w) for w, _ in gold_words]
 
-    matcher = SequenceMatcher(None, pred_stripped, gold_stripped)
+    # autojunk would ignore frequent words in sequences over 200 items (whole
+    # pages), dropping their markup from the alignment.
+    matcher = SequenceMatcher(None, pred_stripped, gold_stripped, autojunk=False)
     pairs: List[Tuple[TaggedWord | None, TaggedWord | None]] = []
 
     for op, pi1, pi2, gi1, gi2 in matcher.get_opcodes():

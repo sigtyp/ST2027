@@ -13,7 +13,7 @@ metrics), so they do not create breaks.
 from __future__ import annotations
 
 from dataclasses import dataclass
-from typing import Sequence
+from typing import Any, Sequence
 
 
 @dataclass
@@ -28,12 +28,13 @@ class OrderMetrics:
         return self.breaks / self.steps if self.steps else 0.0
 
 
-def order_breaks(predicted_gold_positions: Sequence[int], n_gold: int) -> OrderMetrics:
+def order_breaks(predicted_gold_positions: Sequence[Any], n_gold: int) -> OrderMetrics:
     """Count breaks in ``predicted_gold_positions``.
 
     Args:
-        predicted_gold_positions: Gold index of each matched unit, in the order
-            the prediction gives them. Each gold index appears at most once.
+        predicted_gold_positions: Gold position of each matched unit, in the
+            order the prediction gives them: distinct, sortable values such as
+            gold indices or ``(character offset, tie-break)`` tuples.
         n_gold: Number of gold units. When the gold is non-empty but nothing was
             matched, no order was recovered and the error is 1.
     """

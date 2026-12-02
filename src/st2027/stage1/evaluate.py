@@ -5,7 +5,7 @@ from __future__ import annotations
 from pathlib import Path
 from typing import Dict, List, Sequence
 
-from st2027.stage1.alignment import align_lines_quick_match
+from st2027.stage1.alignment import align_lines_quick_match, page_alignments
 from st2027.stage1.character_quality import compute_character_quality
 from st2027.stage1.markup_quality import compute_markup_quality
 from st2027.stage1.metrics import Stage1Metrics, TagMetrics
@@ -26,12 +26,27 @@ def _lines_to_rows(lines: Sequence[str]) -> List[Dict[str, str]]:
 
 
 def evaluate_flat_lines(pred_lines: Sequence[str], gold_lines: Sequence[str]) -> Stage1Metrics:
-    """Score predicted flat lines against gold flat lines."""
-    alignment = align_lines_quick_match(_lines_to_rows(pred_lines), _lines_to_rows(gold_lines))
+    """Score predicted flat lines against gold flat lines.
+
+    Content metrics (TextEdit, GCER, WER, markup) use whichever alignment gives
+    the fewest grapheme edits: the line alignment, the whole page in predicted
+    order, or the whole page with lines sorted by their position in the gold
+    text (see ``page_alignments``). ReadOrderError comes from the same
+    alignment.
+    """
+    line_alignment = align_lines_quick_match(_lines_to_rows(pred_lines), _lines_to_rows(gold_lines))
+    best_name, best = "lines", line_alignment
+    best_quality = compute_character_quality(line_alignment)
+    best_order = compute_read_order(line_alignment)
+    for name, alternative, order in page_alignments(line_alignment):
+        quality = compute_character_quality(alternative)
+        if quality.total_grapheme_edits < best_quality.total_grapheme_edits:
+            best_name, best, best_quality, best_order = name, alternative, quality, order
     return Stage1Metrics(
-        character_quality=compute_character_quality(alignment),
-        markup_quality=compute_markup_quality(alignment),
-        read_order=compute_read_order(alignment),
+        character_quality=best_quality,
+        markup_quality=compute_markup_quality(best),
+        read_order=best_order,
+        content_alignment=best_name,
     )
 
 
@@ -123,4 +138,5 @@ def page_details(m: Stage1Metrics) -> dict:
             for tag, counts in (("bold", mq.bold), ("italic", mq.italic))
         },
         "read_order": {"breaks": m.read_order.breaks, "steps": m.read_order.steps},
+        "content_alignment": m.content_alignment,
     }
