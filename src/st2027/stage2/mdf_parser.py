@@ -10,20 +10,22 @@ from typing import List
 MDF_LINE_RE = re.compile(r"^\\([a-zA-Z0-9_-]+)\s+(.*)$")
 RECORD_MARKER = "lx"
 
-# Visually identical characters folded to one code point before comparison
-# (Latin -> Cyrillic), so script confusions between look-alikes are not scored.
+# Look-alike Latin/Cyrillic letters folded to one code point before comparison,
+# so script confusions between them are not scored. Text is lowercased first,
+# so the map holds lowercase forms and covers both cases (B/В, P/Р, Ə/Ә).
 HOMOGLYPH_MAP: dict[str, str] = {
-    "B": "В",  # Latin B (U+0042) -> Cyrillic Ve (U+0412)
+    "b": "в",  # Latin b (U+0062) -> Cyrillic ve (U+0432); uppercase B/В look alike
     "p": "р",  # Latin p (U+0070) -> Cyrillic er (U+0440)
     "ə": "ә",  # Latin schwa (U+0259) -> Cyrillic schwa (U+04D9)
 }
 
 
 def normalize_text(text: str) -> str:
-    """Fold homoglyphs, strip, lowercase, and map commas to semicolons."""
+    """Lowercase, fold homoglyphs, strip, and map commas to semicolons."""
+    text = text.strip().lower()
     for latin_char, cyrillic_char in HOMOGLYPH_MAP.items():
         text = text.replace(latin_char, cyrillic_char)
-    return text.strip().lower().replace(",", ";")
+    return text.replace(",", ";")
 
 
 @dataclass(frozen=True)
