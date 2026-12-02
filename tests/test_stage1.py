@@ -143,3 +143,28 @@ def test_missing_markup_is_penalized():
     pred = [line.replace("<b>", "").replace("</b>", "") for line in PAGE]
     s = scores(pred)
     assert s["Bold_F1"] == 0 and s["GCER"] == 0
+
+
+def test_moving_a_line_break_before_punctuation_keeps_markup():
+    gold = ["<b>ЭЙӇЭК</b> 1) гудеть; 2) кричать; рычать (<i>о животных</i>)"]
+    pred = ["<b>ЭЙӇЭК</b> 1) гудеть; 2) кричать; рычать", "(<i>о животных</i>)"]
+    s = scores(pred, gold)
+    assert s["Markup_F1"] == 1 and s["Italic_F1"] == 1
+
+
+def test_page_without_markup_scores_markup_as_perfect():
+    plain = [line.replace("<b>", "").replace("</b>", "").replace("<i>", "").replace("</i>", "") for line in PAGE]
+    assert scores(plain, plain)["Markup_F1"] == 1
+
+
+def test_missing_second_half_costs_content_not_order():
+    half = PAGE[: len(PAGE) // 2]
+    s = scores(half)
+    assert s["GCER"] > 0.3
+    assert s["ReadOrderError"] == 0
+
+
+def test_text_edit_agrees_with_gcer_for_joined_lines():
+    joined = [" ".join(PAGE[i : i + 2]) for i in range(0, len(PAGE), 2)]
+    s = scores(joined)
+    assert s["GCER"] == 0 and s["TextEdit"] == 0

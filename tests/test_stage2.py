@@ -76,3 +76,18 @@ def test_reordered_fields_still_pair_and_cost_only_field_order():
 def test_wrong_marker_is_penalized():
     s = scores(GOLD.replace("\\ps v. n.", "\\ge v. n."))
     assert s["Entry_F1"] == 1 and s["MDF_Fields_F1"] < 1
+
+
+def test_malformed_marker_lines_are_scored_not_dropped():
+    s = scores(GOLD + "\n\\??? fabricated fabricated\n")
+    assert s["Entry_F1"] < 1 or s["MDF_Fields_F1"] < 1
+
+
+def test_marker_on_its_own_line_takes_the_wrapped_value():
+    pred = GOLD.replace("\\ge To burn", "\\ge\nTo burn")
+    assert scores(pred)["MDF_Fields_F1"] == 1
+
+
+def test_empty_page_against_empty_gold_is_perfect():
+    s = scores("", "")
+    assert s["Entry_F1"] == 1 and s["MDF_Fields_F1"] == 1
