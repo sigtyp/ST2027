@@ -214,9 +214,10 @@ st2027-eval stage1 \
 ```
 
 The evaluator builds on the MUDIDI paper's scoring and is more tolerant of
-layout differences that do not change the content: joined or split lines,
-columns or entries in a different order, fields in a different order within an
-entry, and MDF entries without blank lines between them. Reading order is
+layout differences that do not change the content: joined, split or re-wrapped
+lines, columns or entries in a different order, formatting tags that span line
+breaks, fields in a different order within an entry, letter case in MDF values,
+and MDF entries without blank lines between them. Reading order is
 scored as the share of places where the reading jumps (`ReadOrderError`), and
 Stage 2 adds a separate `FieldOrderError` for field order within entries. Scores
 therefore differ somewhat from the paper's tables; the changes are listed in

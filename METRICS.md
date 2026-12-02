@@ -32,8 +32,9 @@ use. Those are assessed by the organizers and are not computed by this script.
 ## Subtask 1: transcription (OCR)
 
 Input: one predicted flat transcription per page. Reference:
-`*_stage1_GOLD_flat.txt`. Every line of the file is one unit, so line breaks
-matter.
+`*_stage1_GOLD_flat.txt`. Every line of the file is one unit for the line
+alignment, but content scores do not depend on where lines break (see
+[Content alignment](#content-alignment)).
 
 ### Normalization
 
@@ -67,13 +68,37 @@ lines contain it, those whose text is already accounted for by their own
 matched gold lines are skipped (`KIS` occurs inside `KISEN …`), and among the
 rest the gold line goes to the one holding its nearest gold neighbour, so a
 short line that occurs twice on a page (`Ef., Böñ.`) goes to the right
-predicted line. The result is a list of units:
+predicted line.
+
+Finally, two neighbouring units are merged when their gold lines are
+consecutive, their predicted lines are consecutive, and the joined texts match
+with fewer edits and a normalized error no higher than either unit's. This
+handles a line break that falls one or two words earlier or later than in the
+gold. Every predicted line not paired with gold is kept as an extra line. The
+result is a list of units:
 
 * a matched pair (one or more gold lines with one or more predicted lines),
 * a missing gold line (nothing predicted for it), or
 * an extra predicted line (no gold counterpart).
 
-TextEdit, GCER, WER, and markup F1 are computed over these units.
+### Content alignment
+
+Content metrics (TextEdit, GCER, WER, markup F1) are computed on whichever of
+three alignments of the predicted text to the gold text has the fewest
+grapheme edits:
+
+1. `lines`: the line units above;
+2. `page`: all predicted text against all gold text, in predicted order,
+   independent of where lines break (a page re-wrapped at another width);
+3. `page_reordered`: the same, with predicted lines sorted by where they occur
+   in the gold text (fuzzy substring match with `rapidfuzz`), independent of
+   moved blocks such as a swapped column, also when re-wrapped.
+
+Each is a valid way of matching the predicted text to the gold text, so each
+edit count is an upper bound of the true number of text errors and the
+minimum cannot fall below it. Equal edit counts go to the alignment with the
+lower order error. The JSON report records the alignment used
+(`content_alignment`).
 
 ### GCER
 
@@ -98,6 +123,7 @@ $$\text{WER} = \frac{S + D + I}{\text{gold words}}$$
 
 Mean of the per-unit grapheme NED,
 $\text{Levenshtein}(p, g) / \max(|p|, |g|)$. Missing and extra lines count as 1.0.
+With a `page` alignment the page is one unit.
 
 ### Markup F1 (bold / italic)
 
@@ -105,9 +131,18 @@ Only `<b>` and `<i>` are scored. Tags may nest (`<b><i>x</i></b>` makes `x` both
 bold and italic). Other tags (`<sup>`, `<sub>`, `<span>`, `<t1>`, …) are allowed
 but neither rewarded nor penalized.
 
-Within each matched unit, words are aligned with `difflib.SequenceMatcher`
-on a lowercase, punctuation-free key; replaced words are paired only if their
-character similarity is at least 0.5. For each tag and each aligned word:
+Each document (gold and prediction) is parsed once, so formatting carries
+across line breaks: `<i>He makes his` / `voice big</i>` covers both lines, the
+same as closing and reopening the tag. A tag that is never closed ends at the
+end of its own line, so a forgotten `</b>` does not run on. Words are split on
+whitespace only, never at tags, so `<b>DÏ</b><b>M'-E</b>` is one bold word. A
+word carries a tag when the tag covers more than half of its letters and
+digits (punctuation is ignored, so `<b>DÏM'-E</b>,` is a bold word).
+
+Within each unit of the content alignment, words are aligned with
+`difflib.SequenceMatcher` on a lowercase, punctuation-free key; replaced words
+are paired only if their character similarity is at least 0.5. For each tag and
+each aligned word:
 
 | gold has tag | prediction has tag | count |
 |---|---|---|
@@ -121,13 +156,20 @@ predicted lines count as FP.
 
 ### ReadOrderError
 
-Measures whether lines come out in the reference reading order (see the
+Measures whether the text comes out in the reference reading order (see the
 reading-order convention in the [README](README.md#stage-1-flat-transcription)).
-Matched units are sorted by the position of their first predicted line, and the
-gold lines each unit contains are read off in that order. A **break** is a step
-from one gold line to a gold line that is not the next matched one:
+It is taken from the alignment the content metrics used:
 
-$$\text{ReadOrderError} = \frac{\text{breaks}}{\text{matched gold lines} - 1}$$
+* `lines`: matched units are sorted by the position of their first predicted
+  line, and the gold lines each unit contains are read off in that order;
+* `page_reordered`: the order in which the predicted lines occur in the gold
+  text;
+* `page`: 0, because the predicted text was compared in its own order, so any
+  disorder is already counted as text errors.
+
+A **break** is a step to a unit that is not the next one in the gold:
+
+$$\text{ReadOrderError} = \frac{\text{breaks}}{\text{matched units} - 1}$$
 
 The score counts the places where the reading jumps, not how far it jumps.
 For a page with a 2-line header and two 46-line columns:
@@ -139,8 +181,8 @@ For a page with a 2-line header and two 46-line columns:
 | header moved to the end | 0.011 |
 | lines in random order | ≈ 1 |
 
-Gold lines with no match and extra predicted lines are skipped; they are
-penalized by GCER, WER, and TextEdit. If nothing is matched, the score is 1.
+Unmatched gold and predicted lines are skipped; they are penalized by GCER,
+WER, and TextEdit. If nothing is matched, the score is 1.
 
 ## Subtask 2 and Combined task: MDF parsing
 
@@ -164,8 +206,9 @@ Stage 1 transcription for Subtask 2, the page PDF for the Combined task).
 
 Field values are NFC-normalized, lowercased, stripped of `<b>`/`<i>` tags, and
 whitespace-collapsed. Commas become semicolons, so `a, b` and `a; b` are equal.
-Three look-alike characters are folded to Cyrillic (`B`→`В`, `p`→`р`, `ə`→`ә`) so
-that Latin/Cyrillic homoglyph confusions are not scored.
+After lowercasing, three Latin letters are folded to their Cyrillic look-alikes
+(`b`→`в`, `p`→`р`, `ə`→`ә`, covering `B`/`В`, `P`/`Р`, `Ə`/`Ә`), so
+Latin/Cyrillic homoglyph confusions and case differences are not scored.
 
 ### Entry alignment and Entry F1
 
@@ -191,7 +234,9 @@ markers chosen and the order of the fields.
 ### Field alignment and MDF Fields F1
 
 Within each matched entry pair, field lines are paired greedily by value
-similarity (ratio ≥ 0.7, one-to-one). Then:
+similarity (ratio ≥ 0.7, one-to-one). When several pairs are equally similar
+(identical values such as `\hm 2` and `\sn 2`), pairs with the same marker are
+taken first, so reordered fields keep their markers. Then:
 
 | case | count |
 |---|---|
@@ -274,3 +319,9 @@ perfectly against themselves under both versions.
 | A `\lx` line always starts a new MDF entry; a leading byte-order mark is ignored | Valid MDF without blank lines between entries scored 0 in the paper's code. |
 | Entries are paired on the higher of the written-order and sorted similarity | Correct entries with a different field order were sometimes not paired at all. Each pair's similarity is at least what the paper's code computed. |
 | New `FieldOrderError` | Field order is now scored on its own instead of through entry pairing. |
+| Stage 1 content metrics use the best of line, whole-page, and reordered whole-page alignments | A page re-wrapped at another width scored GCER 0.41–0.75 in the paper's code; it now scores 0, also when columns are swapped as well. |
+| Neighbouring line units with shifted breaks are merged | A line break one word off no longer costs those words twice. |
+| Every unmatched predicted line is counted | The paper's code dropped predicted lines left over after pairing unmatched lines, so appended junk could cost nothing. |
+| Markup is parsed per document, words split on whitespace only | Tags spanning a line break and adjacent same-style fragments inside a word (`<b>DÏ</b><b>M'-E</b>`) no longer lose markup credit. |
+| MDF values are lowercased before homoglyph folding | `APO`/`apo` and `PREP`/`prep` compared unequal in the paper's code. |
+| Equal-value MDF fields pair by marker first | Swapping `\hm 2` and `\sn 2` cost MDF Fields F1 in the paper's code; it now costs FieldOrderError. |
