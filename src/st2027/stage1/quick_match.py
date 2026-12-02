@@ -499,37 +499,40 @@ def convert_final_matches(
     unmatched_gold = sorted(set(range(len(norm_gold))) - matched_gold)
     unmatched_pred = sorted(set(range(len(norm_pred))) - matched_pred)
 
-    if unmatched_pred:
-        if unmatched_gold:
-            sub_matrix = build_cost_matrix(
-                [norm_gold[i] for i in unmatched_gold],
-                [norm_pred[i] for i in unmatched_pred],
-            )
-            import numpy as np
-            from scipy.optimize import linear_sum_assignment
+    leftover_pred = list(unmatched_pred)
+    if unmatched_pred and unmatched_gold:
+        sub_matrix = build_cost_matrix(
+            [norm_gold[i] for i in unmatched_gold],
+            [norm_pred[i] for i in unmatched_pred],
+        )
+        import numpy as np
+        from scipy.optimize import linear_sum_assignment
 
-            row_ind, col_ind = linear_sum_assignment(np.array(sub_matrix))
-            for row, col in zip(row_ind, col_ind):
-                converted.append(
-                    {
-                        "gt_idx": unmatched_gold[row],
-                        "pred_idx": [unmatched_pred[col]],
-                        "edit": 1.0,
-                        "norm_gt": norm_gold[unmatched_gold[row]],
-                        "norm_pred": norm_pred[unmatched_pred[col]],
-                    }
-                )
-                matched_gold.add(unmatched_gold[row])
-        else:
+        row_ind, col_ind = linear_sum_assignment(np.array(sub_matrix))
+        for row, col in zip(row_ind, col_ind):
             converted.append(
                 {
-                    "gt_idx": None,
-                    "pred_idx": unmatched_pred,
+                    "gt_idx": unmatched_gold[row],
+                    "pred_idx": [unmatched_pred[col]],
                     "edit": 1.0,
-                    "norm_gt": "",
-                    "norm_pred": " ".join(norm_pred[i] for i in unmatched_pred),
+                    "norm_gt": norm_gold[unmatched_gold[row]],
+                    "norm_pred": norm_pred[unmatched_pred[col]],
                 }
             )
+            matched_gold.add(unmatched_gold[row])
+        paired = {unmatched_pred[col] for col in col_ind}
+        leftover_pred = [i for i in unmatched_pred if i not in paired]
+    # Every predicted line not paired above is extra text, one unit per line.
+    for pred_idx in leftover_pred:
+        converted.append(
+            {
+                "gt_idx": None,
+                "pred_idx": [pred_idx],
+                "edit": 1.0,
+                "norm_gt": "",
+                "norm_pred": norm_pred[pred_idx],
+            }
+        )
     for gt_idx in sorted(set(range(len(norm_gold))) - matched_gold):
         converted.append(
             {
