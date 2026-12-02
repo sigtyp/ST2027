@@ -3,16 +3,16 @@ Utilities for parsing inline HTML tags (<b>, <i>, etc.) in dictionary text.
 
 Provides:
 - strip_tags()                    : remove all HTML tags, return plain text
-- parse_tagged_words()            : split text into (word, frozenset_of_tags) tuples
+- parse_tagged_lines()            : split a document into per-line (word, tags) lists
 - normalize_unicode()             : NFC-normalise for consistent comparison
 - normalize_line_text()           : NFC, collapse whitespace, space before punct
-- normalize_line_for_markup()     : tagged line normalisation before word parse
+- normalize_line_for_markup()     : tagged line normalisation before word parsing
 - normalize_word_for_markup_align : word key for fuzzy typography alignment
 """
 
 import re
 import unicodedata
-from typing import List, Tuple, FrozenSet
+from typing import FrozenSet, List, Sequence, Tuple
 
 # Matches opening or closing HTML-style tags: <b>, </i>, <sup>, </sup>, etc.
 _TAG_RE = re.compile(r"</?[a-zA-Z][a-zA-Z0-9]*>")
@@ -61,7 +61,7 @@ def normalize_line_text(text: str) -> str:
 
 
 def normalize_line_for_markup(text: str) -> str:
-    """Prepare a tagged line for ``parse_tagged_words`` (tags preserved)."""
+    """Prepare a tagged line for ``parse_tagged_lines`` (tags preserved)."""
     return normalize_line_text(text)
 
 
@@ -81,47 +81,99 @@ def normalize_word_for_markup_align(word: str) -> str:
 
 # Tokenises into tags and non-tag chunks.
 _TOKEN_RE = re.compile(r"(</?[a-zA-Z][a-zA-Z0-9]*>)")
+_OPEN_RE = re.compile(r"<([a-zA-Z][a-zA-Z0-9]*)>")
+_CLOSE_RE = re.compile(r"</([a-zA-Z][a-zA-Z0-9]*)>")
+
+TaggedWord = Tuple[str, FrozenSet[str]]
 
 
-def parse_tagged_words(text: str) -> List[Tuple[str, FrozenSet[str]]]:
-    """Parse *text* into a list of ``(word, tags)`` tuples.
+def _word_tags(chars: List[Tuple[str, FrozenSet[str]]]) -> FrozenSet[str]:
+    """Tags covering more than half of a word's letters and digits.
 
-    *tags* is a frozenset of active tag names (e.g. ``{"b", "i"}``) at the
-    point where the word appears.  Words are split on whitespace; tags are
-    tracked with a stack so that ``<b>hello world</b>`` yields two words both
-    tagged ``{"b"}``.
-
-    Returns an empty list for blank input.
+    Punctuation is ignored (``<b>DÏM'-E</b>,`` is a bold word), unless the word
+    has no letters or digits, in which case all its characters count.
     """
-    tokens = _TOKEN_RE.split(text)
-    active_tags: dict[str, int] = {}  # tag_name -> nesting depth
-    result: List[Tuple[str, FrozenSet[str]]] = []
+    scored = [tags for ch, tags in chars if ch.isalnum()] or [tags for _, tags in chars]
+    counts: dict[str, int] = {}
+    for tags in scored:
+        for tag in tags:
+            counts[tag] = counts.get(tag, 0) + 1
+    return frozenset(tag for tag, n in counts.items() if 2 * n > len(scored))
 
-    for token in tokens:
-        if not token:
+
+def parse_tagged_lines(lines: Sequence[str]) -> List[List[TaggedWord]]:
+    """Parse a document into per-line lists of ``(word, tags)``.
+
+    Formatting is tracked over the whole document, so a tag opened on one line
+    and closed on a later one (``<i>He makes his`` / ``voice …</i>``) covers
+    both lines. A tag that is never closed is treated as closing at the end of
+    its own line, so a forgotten ``</b>`` does not run to the end of the page;
+    unmatched closing tags are ignored.
+
+    Words are split on whitespace only, never at tag boundaries, so
+    ``<b>DÏ</b><b>M'-E</b>`` is one word. A word carries a tag when the tag
+    covers more than half of its letters and digits (see ``_word_tags``).
+    """
+    tokens: List[Tuple[int, str]] = []  # (line number, token)
+    for line_no, line in enumerate(lines):
+        tokens.extend((line_no, tok) for tok in _TOKEN_RE.split(line) if tok)
+
+    # Pair opening and closing tags across the document; remember the opens
+    # that never close.
+    open_stacks: dict[str, List[int]] = {}
+    matched_close: set[int] = set()
+    for pos, (_, tok) in enumerate(tokens):
+        if m := _OPEN_RE.fullmatch(tok):
+            open_stacks.setdefault(m.group(1).lower(), []).append(pos)
+        elif m := _CLOSE_RE.fullmatch(tok):
+            stack = open_stacks.get(m.group(1).lower())
+            if stack:
+                stack.pop()
+                matched_close.add(pos)
+    unclosed = {pos for stack in open_stacks.values() for pos in stack}
+
+    result: List[List[TaggedWord]] = [[] for _ in lines]
+    active: dict[str, int] = {}
+    closes_at_line_end: dict[int, List[str]] = {}
+    word: List[Tuple[str, FrozenSet[str]]] = []
+    current_line = 0
+
+    def flush() -> None:
+        if word:
+            result[current_line].append(("".join(ch for ch, _ in word), _word_tags(word)))
+            word.clear()
+
+    def end_line(line_no: int) -> None:
+        flush()
+        for tag in closes_at_line_end.pop(line_no, []):
+            active[tag] -= 1
+            if active[tag] <= 0:
+                del active[tag]
+
+    for pos, (line_no, tok) in enumerate(tokens):
+        while current_line < line_no:
+            end_line(current_line)
+            current_line += 1
+        if m := _OPEN_RE.fullmatch(tok):
+            tag = m.group(1).lower()
+            active[tag] = active.get(tag, 0) + 1
+            if pos in unclosed:
+                closes_at_line_end.setdefault(line_no, []).append(tag)
             continue
-
-        # Opening tag
-        m_open = re.fullmatch(r"<([a-zA-Z][a-zA-Z0-9]*)>", token)
-        if m_open:
-            tag = m_open.group(1).lower()
-            active_tags[tag] = active_tags.get(tag, 0) + 1
+        if m := _CLOSE_RE.fullmatch(tok):
+            tag = m.group(1).lower()
+            if pos in matched_close:
+                active[tag] -= 1
+                if active[tag] <= 0:
+                    del active[tag]
             continue
-
-        # Closing tag
-        m_close = re.fullmatch(r"</([a-zA-Z][a-zA-Z0-9]*)>", token)
-        if m_close:
-            tag = m_close.group(1).lower()
-            if tag in active_tags:
-                active_tags[tag] -= 1
-                if active_tags[tag] <= 0:
-                    del active_tags[tag]
-            continue
-
-        # Plain text — split into words
-        current_tags = frozenset(active_tags.keys())
-        for word in token.split():
-            if word:
-                result.append((word, current_tags))
-
+        tags = frozenset(active)
+        for ch in tok:
+            if ch.isspace():
+                flush()
+            else:
+                word.append((ch, tags))
+    while current_line < len(lines):
+        end_line(current_line)
+        current_line += 1
     return result

@@ -1,25 +1,24 @@
 """
 Markup / typography preservation metrics for Stage 1 evaluation.
 
-For each aligned span, aligns words between predicted and gold using fuzzy matching,
-then checks whether bold/italic tags are preserved correctly.
+Each document is parsed once (tags carry across line breaks), then for each
+aligned unit the words of its lines are aligned between predicted and gold with
+fuzzy matching, and bold/italic agreement is counted per word.
 """
 
 from difflib import SequenceMatcher
-from typing import FrozenSet, List, Tuple
+from typing import List, Tuple
 
 import Levenshtein
 
 from st2027.stage1.alignment import AlignmentResult
 from st2027.stage1.metrics import MarkupQualityMetrics, TagMetrics
 from st2027.stage1.tag_parser import (
+    TaggedWord,
     normalize_line_for_markup,
     normalize_word_for_markup_align,
-    parse_tagged_words,
-    strip_tags,
+    parse_tagged_lines,
 )
-
-TaggedWord = Tuple[str, FrozenSet[str]]
 
 # Minimum character-level similarity to accept a word alignment pair.
 _ALIGN_THRESHOLD = 0.5
@@ -41,20 +40,16 @@ def _align_words(
     pred_words: List[TaggedWord],
     gold_words: List[TaggedWord],
 ) -> List[Tuple[TaggedWord | None, TaggedWord | None]]:
-    """Align predicted words to gold words within a single line.
+    """Align predicted words to gold words within one alignment unit.
 
-    Uses SequenceMatcher on stripped word text for alignment, then filters
+    Uses SequenceMatcher on normalized word text for alignment, then filters
     by a minimum character similarity threshold.
 
     Returns a list of (pred_word, gold_word) pairs.  Either element may be
     ``None`` if there is no acceptable match (insertion / deletion).
     """
-    pred_stripped = [
-        normalize_word_for_markup_align(strip_tags(w)) for w, _ in pred_words
-    ]
-    gold_stripped = [
-        normalize_word_for_markup_align(strip_tags(w)) for w, _ in gold_words
-    ]
+    pred_stripped = [normalize_word_for_markup_align(w) for w, _ in pred_words]
+    gold_stripped = [normalize_word_for_markup_align(w) for w, _ in gold_words]
 
     matcher = SequenceMatcher(None, pred_stripped, gold_stripped)
     pairs: List[Tuple[TaggedWord | None, TaggedWord | None]] = []
@@ -112,28 +107,26 @@ def _evaluate_tag(
     return TagMetrics(true_positives=tp, false_positives=fp, false_negatives=fn)
 
 
+def _document_words(rows: List[dict]) -> List[List[TaggedWord]]:
+    return parse_tagged_lines([normalize_line_for_markup(r.get("text", "")) for r in rows])
+
+
 def compute_markup_quality(alignment: AlignmentResult) -> MarkupQualityMetrics:
     """Evaluate markup preservation across semantically aligned spans."""
-    all_pairs: List[Tuple[TaggedWord | None, TaggedWord | None]] = []
+    gold_doc = _document_words(alignment.gold_rows)
+    pred_doc = _document_words(alignment.pred_rows)
 
+    def unit_words(doc: List[List[TaggedWord]], indices: List[int]) -> List[TaggedWord]:
+        return [w for i in indices for w in doc[i]]
+
+    all_pairs: List[Tuple[TaggedWord | None, TaggedWord | None]] = []
     for pair in alignment.pairs:
+        gold_words = unit_words(gold_doc, pair.gold.indices) if pair.gold else []
+        pred_words = unit_words(pred_doc, pair.pred.indices) if pair.pred else []
         if pair.pred and pair.gold:
-            pred_words = parse_tagged_words(
-                normalize_line_for_markup(pair.pred.tagged_text)
-            )
-            gold_words = parse_tagged_words(
-                normalize_line_for_markup(pair.gold.tagged_text)
-            )
             all_pairs.extend(_align_words(pred_words, gold_words))
-        elif pair.gold:
-            gold_words = parse_tagged_words(
-                normalize_line_for_markup(pair.gold.tagged_text)
-            )
+        else:
             all_pairs.extend((None, gw) for gw in gold_words)
-        elif pair.pred:
-            pred_words = parse_tagged_words(
-                normalize_line_for_markup(pair.pred.tagged_text)
-            )
             all_pairs.extend((pw, None) for pw in pred_words)
 
     bold = _evaluate_tag(all_pairs, "b")
