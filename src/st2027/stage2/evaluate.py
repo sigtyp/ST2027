@@ -7,7 +7,7 @@ from pathlib import Path
 from typing import DefaultDict, List, Sequence
 
 from st2027.order import OrderMetrics, order_breaks, pooled
-from st2027.stage2.mdf_align import align_lines, align_records
+from st2027.stage2.mdf_align import align_lines, align_records, markers_equivalent
 from st2027.stage2.mdf_parser import normalize_field_value, parse_mdf
 from st2027.stage2.metrics import MdfPageMetrics, PrfCounts
 from st2027.text_quality import aggregate_text_quality, merge_character_quality
@@ -17,24 +17,6 @@ LINE_THRESHOLD = 0.7
 
 HEADWORD_MARKERS = frozenset({"lx", "lc"})
 GLOSS_MARKERS = frozenset({"gn", "ge", "gr", "de", "ue", "un", "xn", "xr", "xe"})
-
-# Marker pairs that count as the same field (national gloss vs national definition,
-# English gloss vs English definition).
-_MARKER_EQUIVALENCE: dict[str, frozenset[str]] = {
-    "gn": frozenset({"gn", "dn"}),
-    "dn": frozenset({"gn", "dn"}),
-    "de": frozenset({"de", "ge"}),
-    "ge": frozenset({"de", "ge"}),
-}
-
-
-def markers_equivalent(gold: str, pred: str) -> bool:
-    """Return whether two marker codes belong to the same substitution group."""
-    if gold == pred:
-        return True
-    gold_group = _MARKER_EQUIVALENCE.get(gold, frozenset({gold}))
-    pred_group = _MARKER_EQUIVALENCE.get(pred, frozenset({pred}))
-    return bool(gold_group & pred_group)
 
 
 def evaluate_mdf_text(pred_text: str, gold_text: str) -> MdfPageMetrics:

@@ -3,10 +3,28 @@
 from __future__ import annotations
 
 from dataclasses import dataclass
-from typing import List, Sequence, Tuple
+from typing import Callable, List, Sequence, Tuple
 
 from st2027.stage2.mdf_parser import FieldLine, MdfRecord, normalize_field_value
 from st2027.stage2.mdf_similarity import value_similarity
+
+# Marker pairs that count as the same field (national gloss vs national definition,
+# English gloss vs English definition).
+_MARKER_EQUIVALENCE: dict[str, frozenset[str]] = {
+    "gn": frozenset({"gn", "dn"}),
+    "dn": frozenset({"gn", "dn"}),
+    "de": frozenset({"de", "ge"}),
+    "ge": frozenset({"de", "ge"}),
+}
+
+
+def markers_equivalent(gold: str, pred: str) -> bool:
+    """Return whether two marker codes belong to the same substitution group."""
+    if gold == pred:
+        return True
+    gold_group = _MARKER_EQUIVALENCE.get(gold, frozenset({gold}))
+    pred_group = _MARKER_EQUIVALENCE.get(pred, frozenset({pred}))
+    return bool(gold_group & pred_group)
 
 
 @dataclass(frozen=True)
@@ -49,8 +67,17 @@ def _greedy_match(
     candidates: List[Tuple[float, int, int]],
     n_gold: int,
     n_pred: int,
+    tie_break: Callable[[int, int], int] | None = None,
 ) -> Tuple[List[Tuple[int, int, float]], List[int], List[int]]:
-    candidates.sort(key=lambda item: (-item[0], item[1], item[2]))
+    """Pair best-similarity candidates first; ``tie_break`` orders equal similarities."""
+    candidates.sort(
+        key=lambda item: (
+            -item[0],
+            tie_break(item[1], item[2]) if tie_break else 0,
+            item[1],
+            item[2],
+        )
+    )
     used_gold: set[int] = set()
     used_pred: set[int] = set()
     matched: List[Tuple[int, int, float]] = []
@@ -111,7 +138,12 @@ def align_lines(
     *,
     threshold: float = 0.7,
 ) -> LineAlignmentResult:
-    """Greedy line alignment by normalized value within a record pair."""
+    """Greedy line alignment by normalized value within a record pair.
+
+    When several pairs are equally similar (identical values such as ``\\hm 2``
+    and ``\\sn 2``), pairs whose markers match are taken first, so reordered
+    fields keep their markers instead of being paired by position.
+    """
     candidates: List[Tuple[float, int, int]] = []
     for gold_idx, gold_line in enumerate(gold_lines):
         gold_value = normalize_field_value(gold_line.value)
@@ -120,8 +152,11 @@ def align_lines(
             if sim >= threshold:
                 candidates.append((sim, gold_idx, pred_idx))
 
+    def marker_mismatch(gold_idx: int, pred_idx: int) -> int:
+        return 0 if markers_equivalent(gold_lines[gold_idx].marker, pred_lines[pred_idx].marker) else 1
+
     matched_raw, missing_gold, extra_pred = _greedy_match(
-        candidates, len(gold_lines), len(pred_lines)
+        candidates, len(gold_lines), len(pred_lines), tie_break=marker_mismatch
     )
     matched = [
         LineMatch(gold_index=gi, pred_index=pi, similarity=sim)
