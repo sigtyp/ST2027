@@ -26,7 +26,6 @@ def compute_character_quality(alignment: AlignmentResult) -> CharacterQualityMet
     for pair in alignment.pairs:
         g = pair.gold.text if pair.gold else ""
         p = pair.pred.text if pair.pred else ""
-        text_edit_sum += pair.text_edit
 
         if pair.gold and pair.pred:
             matched += 1
@@ -37,7 +36,10 @@ def compute_character_quality(alignment: AlignmentResult) -> CharacterQualityMet
 
         pg = list(grapheme.graphemes(casefold_letters_for_eval(p)))
         gg = list(grapheme.graphemes(casefold_letters_for_eval(g)))
-        total_grapheme_edits += Levenshtein.distance(pg, gg)
+        edits = Levenshtein.distance(pg, gg)
+        total_grapheme_edits += edits
+        # TextEdit from the same final texts as GCER (missing/extra units are 1).
+        text_edit_sum += edits / max(len(pg), len(gg)) if (pg or gg) else 0.0
         total_graphemes_gold += len(gg)
         total_graphemes_pred += len(pg)
         total_words_gold += len(g.split())
