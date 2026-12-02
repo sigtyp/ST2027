@@ -1,0 +1,138 @@
+"""Stage 1 regression tests: layout differences must not cost content scores."""
+
+import textwrap
+
+import pytest
+
+from st2027.stage1.evaluate import evaluate_flat_lines, page_scores
+from st2027.stage1.tag_parser import parse_tagged_lines
+
+HEADER = ["ABA 12 ABU", "Key: Ä as in father; Ñ as ng."]
+
+
+_GLOSSES = [
+    "a basket woven from palm leaves",
+    "to sweep the yard before dawn",
+    "the smoke that rises from wet wood",
+    "a small drum played at weddings",
+    "to borrow salt from a neighbour",
+    "the bend of a river near the market",
+    "a song sung while pounding yams",
+    "to measure cloth with the forearm",
+    "the second rain of the season",
+    "a stool carved from one log",
+    "to call goats home at dusk",
+    "the shadow under a canoe",
+    "a riddle told to children",
+    "to plait a rope from bark",
+    "the first fruit of a young tree",
+    "a lamp that burns palm oil",
+]
+_HEADWORDS = ["ABAK", "BÖÑ", "DÏM", "EKÖM", "FIAK", "IKÄ", "KÖP", "MBÖ",
+              "NDÖ", "ÖDÜ", "SÄK", "TÖÑ", "UBÖK", "USAN", "YÖP", "ÑKÄ"]
+
+
+def _entries(start: int, n: int) -> list[str]:
+    """Synthetic dictionary entries; every printed line is distinct."""
+    return [
+        f"<b>{_HEADWORDS[i]}</b>, <i>n.</i> {_GLOSSES[i].capitalize()}; "
+        f"as in Ebi {_HEADWORDS[i].lower()} ke ufök, <i>{_GLOSSES[(i + 5) % 16]}</i>."
+        for i in range(start, start + n)
+    ]
+
+
+def _wrap(lines: list[str], width: int) -> list[str]:
+    return textwrap.wrap(" ".join(lines), width=width, break_long_words=False, break_on_hyphens=False)
+
+
+LEFT = _wrap(_entries(0, 8), 42)
+RIGHT = _wrap(_entries(8, 8), 42)
+PAGE = HEADER + LEFT + RIGHT
+
+
+def scores(pred: list[str], gold: list[str] = PAGE) -> dict:
+    return page_scores(evaluate_flat_lines(pred, gold))
+
+
+def test_identical_page_is_perfect():
+    s = scores(PAGE)
+    assert (s["GCER"], s["WER"], s["ReadOrderError"], s["Markup_F1"]) == (0, 0, 0, 1)
+
+
+@pytest.mark.parametrize("width", [30, 60, 90])
+def test_rewrapped_page_costs_nothing(width):
+    # Same words in the same order, broken at another width.
+    s = scores(_wrap(PAGE, width))
+    assert s["GCER"] == 0 and s["WER"] == 0
+    assert s["Markup_F1"] == 1
+    assert s["ReadOrderError"] == 0
+
+
+def test_shifted_break_between_two_lines_costs_nothing():
+    pred = list(PAGE)
+    first, second = pred[3].rsplit(" ", 1)
+    pred[3], pred[4] = first, f"{second} {pred[4]}"
+    s = scores(pred)
+    assert (s["GCER"], s["WER"], s["ReadOrderError"]) == (0, 0, 0)
+
+
+def test_swapped_columns_cost_only_order():
+    s = scores(HEADER + RIGHT + LEFT)
+    assert s["GCER"] == 0 and s["WER"] == 0
+    assert 0 < s["ReadOrderError"] < 0.1
+
+
+def test_swapped_and_rewrapped_columns_cost_only_order():
+    s = scores(HEADER + _wrap(RIGHT, 55) + _wrap(LEFT, 55))
+    assert s["GCER"] == 0 and s["WER"] == 0
+    assert 0 < s["ReadOrderError"] < 0.2
+
+
+def test_reversed_page_is_heavily_penalized_for_order():
+    assert scores(PAGE[::-1])["ReadOrderError"] > 0.9
+
+
+def test_real_text_errors_are_still_counted():
+    pred = [line.replace("the", "teh") for line in PAGE]
+    s = scores(pred)
+    assert s["GCER"] > 0.01 and s["WER"] > 0.03
+
+
+@pytest.mark.parametrize("pad", [1, 10, 100])
+def test_appended_junk_lines_are_counted(pad):
+    base = PAGE[:3] + ["XXXXXX"] + PAGE[4:]
+    without = evaluate_flat_lines(base, PAGE).character_quality
+    with_pad = evaluate_flat_lines(base + ["ZZZZZZ"] * pad, PAGE).character_quality
+    # Every junk character is an insertion (plus a separator in whole-page mode).
+    assert with_pad.total_grapheme_edits >= without.total_grapheme_edits + 6 * pad
+    assert with_pad.gcer > without.gcer
+
+
+def test_junk_lines_against_short_gold_are_all_counted():
+    q = evaluate_flat_lines(["ABCDEF"] * 10, HEADER).character_quality
+    assert q.total_graphemes_pred >= 60
+
+
+def test_tag_spanning_a_line_break_equals_closed_and_reopened_tags():
+    gold = ["Odïme uyu ke itöñ, <i>He makes his</i>", "<i>voice big in his throat.</i>"]
+    pred = ["Odïme uyu ke itöñ, <i>He makes his", "voice big in his throat.</i>"]
+    assert scores(pred, gold)["Markup_F1"] == 1
+
+
+def test_adjacent_same_style_fragments_form_one_word():
+    gold = ["<b>DÏM'-E</b>, <i>v.</i>, <b>DUM'-E</b>, <i>v. tr.</i> To make"]
+    pred = ["<b>DÏ</b><b>M'-E</b>, <i>v.</i>, <b>DU</b><b>M'-E</b>, <i>v. tr.</i> To make"]
+    s = scores(pred, gold)
+    assert s["Markup_F1"] == 1 and s["Bold_F1"] == 1
+
+
+def test_unclosed_tag_ends_at_its_own_line():
+    words = parse_tagged_lines(["<b>head", "plain words", "<b>x</b> y"])
+    assert words[0] == [("head", frozenset({"b"}))]
+    assert all(tags == frozenset() for _, tags in words[1])
+
+
+def test_missing_markup_is_penalized():
+    pred = [line.replace("<b>", "").replace("</b>", "") for line in PAGE]
+    s = scores(pred)
+    assert s["Bold_F1"] == 0 and s["GCER"] == 0
