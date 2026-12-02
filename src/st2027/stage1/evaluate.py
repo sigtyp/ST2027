@@ -31,8 +31,8 @@ def evaluate_flat_lines(pred_lines: Sequence[str], gold_lines: Sequence[str]) ->
     Content metrics (TextEdit, GCER, WER, markup) use whichever alignment gives
     the fewest grapheme edits: the line alignment, the whole page in predicted
     order, or the whole page with lines sorted by their position in the gold
-    text (see ``page_alignments``). ReadOrderError comes from the same
-    alignment.
+    text (see ``page_alignments``). Equal edit counts go to the alignment with
+    the lower order error. ReadOrderError comes from the same alignment.
     """
     line_alignment = align_lines_quick_match(_lines_to_rows(pred_lines), _lines_to_rows(gold_lines))
     best_name, best = "lines", line_alignment
@@ -40,7 +40,10 @@ def evaluate_flat_lines(pred_lines: Sequence[str], gold_lines: Sequence[str]) ->
     best_order = compute_read_order(line_alignment)
     for name, alternative, order in page_alignments(line_alignment):
         quality = compute_character_quality(alternative)
-        if quality.total_grapheme_edits < best_quality.total_grapheme_edits:
+        if (quality.total_grapheme_edits, order.error) < (
+            best_quality.total_grapheme_edits,
+            best_order.error,
+        ):
             best_name, best, best_quality, best_order = name, alternative, quality, order
     return Stage1Metrics(
         character_quality=best_quality,
