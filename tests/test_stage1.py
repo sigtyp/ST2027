@@ -92,6 +92,13 @@ def test_reversed_page_is_heavily_penalized_for_order():
     assert scores(PAGE[::-1])["ReadOrderError"] > 0.9
 
 
+@pytest.mark.parametrize("filler", ["", "<sup></sup>"])
+def test_padding_lines_cannot_dilute_order_error(filler):
+    reversed_page = PAGE[::-1]
+    padded = [x for line in reversed_page for x in (line, filler, filler)]
+    assert scores(padded)["ReadOrderError"] > 0.9
+
+
 def test_real_text_errors_are_still_counted():
     pred = [line.replace("the", "teh") for line in PAGE]
     s = scores(pred)

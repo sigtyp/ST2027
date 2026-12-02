@@ -184,23 +184,29 @@ _PLACE_MIN_SCORE = 60.0
 _PLACE_MIN_CHARS = 5
 
 
-def _gold_positions(pred_texts: List[str], gold_text: str) -> List[tuple[int, int]]:
+def _gold_positions(
+    pred_texts: List[str], gold_text: str
+) -> tuple[List[tuple[int, int]], List[bool]]:
     """Position of each predicted line in the gold text, as a sortable key.
 
     The key is the start of the line's best fuzzy match in the gold text. A
     line that is too short or matches too weakly keeps the position of the line
-    before it, so it stays next to its predicted neighbour.
+    before it, so it stays next to its predicted neighbour; the second list
+    marks which lines were placed on their own.
     """
     keys: List[tuple[int, int]] = []
+    placed: List[bool] = []
     last = -1
     gold_folded = casefold_letters_for_eval(gold_text)
     for i, text in enumerate(pred_texts):
+        found = False
         if len(text) >= _PLACE_MIN_CHARS:
             match = fuzz.partial_ratio_alignment(casefold_letters_for_eval(text), gold_folded)
             if match is not None and match.score >= _PLACE_MIN_SCORE:
-                last = match.dest_start
+                last, found = match.dest_start, True
         keys.append((last, i))
-    return keys
+        placed.append(found)
+    return keys, placed
 
 
 def page_alignments(
@@ -227,14 +233,14 @@ def page_alignments(
     page = _single_unit(pred_rows, gold_rows, pred_order)
     alternatives = [("page", page, OrderMetrics())]
 
-    keys = _gold_positions([clean_text(r.get("text", "")) for r in pred_rows], page.pairs[0].gold.text)  # type: ignore[union-attr]
+    keys, placed = _gold_positions(
+        [clean_text(r.get("text", "")) for r in pred_rows],
+        page.pairs[0].gold.text,  # type: ignore[union-attr]
+    )
     reordered = [i for _, i in sorted(keys)]
     if reordered != pred_order:
-        alternatives.append(
-            (
-                "page_reordered",
-                _single_unit(pred_rows, gold_rows, reordered),
-                order_breaks(keys, len(gold_rows)),
-            )
-        )
+        # Only lines placed on their own count for order: empty or unplaceable
+        # lines would otherwise add break-free steps and dilute the error.
+        order = order_breaks([k for k, ok in zip(keys, placed) if ok], len(gold_rows))
+        alternatives.append(("page_reordered", _single_unit(pred_rows, gold_rows, reordered), order))
     return alternatives
