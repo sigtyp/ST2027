@@ -243,6 +243,12 @@ whitespace-collapsed. Commas become semicolons, so `a, b` and `a; b` are equal.
 After lowercasing, three Latin letters are folded to their Cyrillic look-alikes
 (`b`→`в`, `p`→`р`, `ə`→`ә`, covering `B`/`В`, `P`/`Р`, `Ə`/`Ә`), so
 Latin/Cyrillic homoglyph confusions and case differences are not scored.
+Punctuation at the end of a value (`.` `,` `;` `:` and the full-width `。`
+`，` `；` `：`) is removed, so `v. tr` and `v. tr.` are equal: the SIL MDF manual
+leaves it off data fields, because MDF adds it when printing, and keeps it in
+free-form fields such as examples and notes. Punctuation inside a value is
+still compared (`v. tr` and `v tr` differ). The normalized values are used for
+entry fingerprints, field alignment and the field value error rates.
 
 ### Entry alignment and Entry F1
 
@@ -361,6 +367,7 @@ perfectly against themselves under both versions.
 | Every unmatched predicted line is counted | The paper's code dropped predicted lines left over after pairing unmatched lines, so appended junk could cost nothing. |
 | Markup is parsed per document, words split on whitespace only, punctuation-only tokens ignored | Tags spanning a line break, adjacent same-style fragments inside a word (`<b>DÏ</b><b>M'-E</b>`), and a line break before `(` no longer change markup credit. |
 | MDF values are lowercased before homoglyph folding | `APO`/`apo` and `PREP`/`prep` compared unequal in the paper's code. |
+| Punctuation at the end of an MDF value is ignored | `\ps v. tr` and `\ps v. tr.` compared unequal in the paper's code, although the MDF manual leaves final punctuation off data fields and keeps it in free-form fields. |
 | Equal-value MDF fields pair by marker first | Swapping `\hm 2` and `\sn 2` cost MDF Fields F1 in the paper's code; it now costs FieldOrderError. |
 | Precision and recall are 1 when there is nothing to count | A page without bold or italic scored Markup F1 = 0 against a perfect prediction. |
 | Any `\` + non-space characters is an MDF marker; a marker-only line takes its wrapped value | A malformed line such as `\??? text` was silently dropped, and a marker on its own line lost its value. |

@@ -88,6 +88,19 @@ def test_regional_gloss_and_definition_markers_are_equivalent():
     assert scores(pred, gold)["MDF_Fields_F1"] == 1
 
 
+def test_final_punctuation_of_values_is_not_scored():
+    gold = "\\lx DI-ÖK'-HÖ\n\\ps v. tr\n\\ge To irritate\n\\gn 鹅\n\\xv Mö ëdümo adan\n"
+    pred = "\\lx DI-ÖK'-HÖ.\n\\ps v. tr.\n\\ge To irritate;\n\\gn 鹅。\n\\xv Mö ëdümo adan,\n"
+    s = scores(pred, gold)
+    assert s["MDF_Fields_F1"] == 1 and s["Field_Value_GCER"] == 0
+
+
+def test_punctuation_inside_a_value_is_still_scored():
+    gold = "\\lx DI-ÖK'-HÖ\n\\ps v. tr\n\\ge To irritate\n"
+    pred = "\\lx DI-ÖK'-HÖ\n\\ps v tr\n\\ge To irritate\n"
+    assert scores(pred, gold)["Field_Value_GCER"] > 0
+
+
 def test_malformed_marker_lines_are_scored_not_dropped():
     s = scores(GOLD + "\n\\??? fabricated fabricated\n")
     assert s["Entry_F1"] < 1 or s["MDF_Fields_F1"] < 1

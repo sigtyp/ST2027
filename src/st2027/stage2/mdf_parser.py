@@ -64,13 +64,23 @@ class MdfRecord:
         return " ".join(sorted(self._values()))
 
 
+# Punctuation at the end of a value is not compared: the MDF manual leaves it
+# off data fields (MDF adds it when printing) and keeps it in free-form fields.
+FINAL_PUNCTUATION_RE = re.compile(r"[\s.,;:。，；：]+$")
+
+
 def normalize_field_value(value: str) -> str:
-    """Normalize a field value for fingerprinting and line alignment."""
+    """Normalize a field value for fingerprinting, alignment and value scores.
+
+    NFC, lowercase with homoglyph folding, commas as semicolons, no ``<b>``/``<i>``
+    tags, collapsed whitespace, and no punctuation at the end (``.`` ``,`` ``;``
+    ``:`` and their full-width forms), so ``v. tr`` and ``v. tr.`` are equal.
+    """
     text = unicodedata.normalize("NFC", value.strip())
     text = normalize_text(text)
     text = re.sub(r"</?[bi]>", "", text, flags=re.IGNORECASE)
     text = re.sub(r"\s+", " ", text)
-    return text.strip()
+    return FINAL_PUNCTUATION_RE.sub("", text.strip())
 
 
 def parse_mdf(text: str) -> List[MdfRecord]:

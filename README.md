@@ -187,14 +187,18 @@ One UTF-8 plain-text file per page in Toolbox standard format:
 * characters are written as themselves in UTF-8, as in Stage 1 (no entities or
   escaping);
 * a value is copied as printed, abbreviations included (`\ps v. tr`, not
-  `\ps verb transitive`), but without the period that ends it (`v. tr.` →
-  `v. tr`, `etc.` → `etc`);
+  `\ps verb transitive`). As in the SIL MDF manual, data fields (`\ps`, `\ge`,
+  `\gn`, `\hm`, `\sn`, `\cf`, …) leave off the punctuation that ends them, which
+  MDF adds when it prints the dictionary (`v. tr.` → `\ps v. tr`), and free-form
+  fields (examples `\xv` `\xe` `\xn` `\xr`, notes `\nt` `\np`, …) keep it. The
+  evaluator ignores punctuation at the end of a value (`.` `,` `;` `:` and
+  their full-width forms), so both forms score the same;
 * homonym numbers (`\hm`) are Arabic digits, also where the dictionary prints
   Roman numerals (`DI-ÖK'-HÖ, III.` → `\hm 3`);
 * running heads and page numbers are not part of the MDF.
 
 `st2027-check-mdf` (installed with the evaluator, see section 5) checks MDF
-files against these rules: final periods, entities, `\hm` digits, blocks other
+files against these rules: entities, `\hm` digits, blocks other
 than the first that do not start with `\lx`, and, in the dataset layout,
 running heads used as field values. It also warns about non-standard markers,
 empty fields and formatting tags. Run it on new gold pages and on your own
@@ -351,7 +355,7 @@ changes and their measured effect.
 | Joined, split and extra lines | When a line break was at a different word, the evaluator counted the words two times. The evaluator ignored the predicted lines that it did not pair. | The evaluator merges adjacent lines with different line breaks. It counts all the predicted lines that it does not pair. | Line breaks do not change the score. Additional junk text decreases the score. |
 | Markup F1 | The evaluator read the tags line by line. | The evaluator reads the tags on the full page. When the gold and the prediction have no bold text and no italic text, F1 is 1. | A tag across a line break does not decrease the score. A page without bold text or italic text gets 1, not 0. |
 | MDF entries | An empty line starts a new entry. | An empty line or a `\lx` line starts a new entry. The evaluator ignores a byte-order mark at the start of the file. | In the paper, valid MDF without empty lines between the entries got 0. |
-| MDF field matching | Upper case letters and lower case letters were different. The evaluator paired the entries by the written field order. `\ge` = `\de` and `\gn` = `\dn`. | Upper case letters and lower case letters are the same. The evaluator pairs the entries by the written order and by the sorted order, and uses the better result. `\gr` = `\dr` also. | In the paper, `APO` and `apo` were different values. Sometimes the evaluator did not pair an entry because the field order was different. A parsing guide tells some systems to use `\dr`, and these systems lost points. |
+| MDF field matching | Upper case letters and lower case letters were different. Punctuation at the end of a value was part of the value. The evaluator paired the entries by the written field order. `\ge` = `\de` and `\gn` = `\dn`. | Upper case letters and lower case letters are the same. The evaluator ignores punctuation at the end of a value. It pairs the entries by the written order and by the sorted order, and uses the better result. `\gr` = `\dr` also. | In the paper, `APO` and `apo` were different values, and `v. tr` and `v. tr.` were different values. Sometimes the evaluator did not pair an entry because the field order was different. A parsing guide tells some systems to use `\dr`, and these systems lost points. |
 | Field order | The evaluator did not measure the field order. | `FieldOrderError` measures the field order. The evaluator shows it as a separate value. | A different field order does not decrease Entry F1 or MDF Fields F1. |
 | Gold data | MUDIDI v1.0.0. | MUDIDI [v1.1.0](https://huggingface.co/datasets/Davidsamuel101/MUDIDI#changelog). We corrected incorrect tags, text that the scan added, final periods in MDF values, and some Syriac lines. We added the dictionary introductions. | The gold agrees with the format rules in section 3. |
 | Format rules | The paper gives the rules. | Section 3 gives the rules with real examples: tables, mixed scripts, text that the scan added, and MDF values. `st2027-check-mdf` examines the MDF files. | Before, the scores for unclear cases were not consistent. |

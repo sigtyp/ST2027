@@ -4,7 +4,6 @@ Meant for new Stage 2 gold pages (and usable on submissions). Only rules that
 can be checked mechanically are covered:
 
 errors
-  * a field value ends with a period (``\\ps v. tr``, not ``\\ps v. tr.``);
   * a value contains an HTML/XML entity (``&quot;``) instead of the character;
   * a homonym number (``\\hm``) is not written in Arabic digits;
   * a block other than the first does not start with ``\\lx`` (only the first
@@ -48,7 +47,6 @@ KNOWN_MARKERS = frozenset(
 )
 _ENTITY_RE = re.compile(r"&(?:#\d+|#x[0-9a-fA-F]+|[A-Za-z][A-Za-z0-9]*);")
 _TAG_RE = re.compile(r"</?[a-z][a-z0-9]*>")
-_FINAL_PERIODS = (".", "。")
 
 
 @dataclass(frozen=True)
@@ -156,8 +154,6 @@ def check_file(path: Path) -> List[Finding]:
         if not item.value:
             add(item.line, "warning", f"\\{item.marker} has no value")
             continue
-        if item.value.endswith(_FINAL_PERIODS):
-            add(item.line, "error", f"\\{item.marker} value ends with a period: {item.value[-30:]!r}")
         entity = _ENTITY_RE.search(item.value)
         if entity:
             add(item.line, "error", f"\\{item.marker} value contains the entity {entity.group()}; write the character itself")

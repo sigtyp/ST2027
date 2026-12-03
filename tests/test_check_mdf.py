@@ -33,18 +33,6 @@ def test_valid_page_passes(tmp_path):
     assert findings(tmp_path, VALID) == []
 
 
-def test_final_period_is_an_error(tmp_path):
-    assert any("ends with a period" in e for e in errors(tmp_path, VALID.replace("\\ps v. tr", "\\ps v. tr.")))
-
-
-def test_final_chinese_full_stop_is_an_error(tmp_path):
-    assert any("ends with a period" in e for e in errors(tmp_path, VALID.replace("\\gn 鹅", "\\gn 鹅。")))
-
-
-def test_period_inside_a_value_is_allowed(tmp_path):
-    assert errors(tmp_path, VALID.replace("To irritate, incense", "To irritate (see Diök. I.) now")) == []
-
-
 def test_roman_homonym_number_is_an_error(tmp_path):
     assert any("Arabic digits" in e for e in errors(tmp_path, VALID.replace("\\hm 3", "\\hm III")))
 
