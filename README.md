@@ -337,9 +337,9 @@ pages are pooled into dictionary and overall scores.
 ## 6 Changes from the original MUDIDI evaluation
 
 ST2027 uses the tasks, the data and the metrics of the MUDIDI paper as a
-start. The organizers changed the evaluator. Now a different layout does not
-decrease the score when the content is correct. The organizers also made the
-data and the format rules consistent. Thus, you cannot compare ST2027 scores
+start. We changed the evaluator. Now a different layout does not decrease the
+score when the content is correct. We also made the data and the format rules
+consistent. Thus, you cannot compare ST2027 scores
 with the scores in the paper. The table gives the main changes.
 [METRICS.md](METRICS.md#differences-from-the-mudidi-paper) gives all the
 changes and their measured effect.
@@ -353,9 +353,9 @@ changes and their measured effect.
 | MDF entries | An empty line starts a new entry. | An empty line or a `\lx` line starts a new entry. The evaluator ignores a byte-order mark at the start of the file. | In the paper, valid MDF without empty lines between the entries got 0. |
 | MDF field matching | Upper case letters and lower case letters were different. The evaluator paired the entries by the written field order. `\ge` = `\de` and `\gn` = `\dn`. | Upper case letters and lower case letters are the same. The evaluator pairs the entries by the written order and by the sorted order, and uses the better result. `\gr` = `\dr` also. | In the paper, `APO` and `apo` were different values. Sometimes the evaluator did not pair an entry because the field order was different. A parsing guide tells some systems to use `\dr`, and these systems lost points. |
 | Field order | The evaluator did not measure the field order. | `FieldOrderError` measures the field order. The evaluator shows it as a separate value. | A different field order does not decrease Entry F1 or MDF Fields F1. |
-| Gold data | MUDIDI v1.0.0. | MUDIDI [v1.1.0](https://huggingface.co/datasets/Davidsamuel101/MUDIDI#changelog). The organizers corrected incorrect tags, text that the scan added, final periods in MDF values, and some Syriac lines. They added the dictionary introductions. | The gold agrees with the format rules in section 3. |
+| Gold data | MUDIDI v1.0.0. | MUDIDI [v1.1.0](https://huggingface.co/datasets/Davidsamuel101/MUDIDI#changelog). We corrected incorrect tags, text that the scan added, final periods in MDF values, and some Syriac lines. We added the dictionary introductions. | The gold agrees with the format rules in section 3. |
 | Format rules | The paper gives the rules. | Section 3 gives the rules with real examples: tables, mixed scripts, text that the scan added, and MDF values. `st2027-check-mdf` examines the MDF files. | Before, the scores for unclear cases were not consistent. |
-| Test data | The test pages are MUDIDI pages. | The test pages come from new dictionaries. The organizers release them in two phases. Use MUDIDI to develop and train your system. | The evaluation uses dictionaries that the systems did not see before. |
+| Test data | The test pages are MUDIDI pages. | The test pages come from new dictionaries. We release them in two phases. Use MUDIDI to develop and train your system. | The evaluation uses dictionaries that the systems did not see before. |
 
 ## 7 Participation
 
