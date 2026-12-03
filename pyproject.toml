@@ -23,6 +23,7 @@ dev = ["pytest>=8"]
 
 [project.scripts]
 st2027-eval = "st2027.cli:main"
+st2027-check-mdf = "st2027.stage2.check_mdf:main"
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/st2027"]
