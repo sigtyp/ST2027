@@ -336,11 +336,13 @@ pages are pooled into dictionary and overall scores.
 
 ## 6 Changes from the original MUDIDI evaluation
 
-ST2027 starts from the MUDIDI paper's tasks, data and scoring. The evaluator
-was then made tolerant of layout differences that do not change the content,
-and the data and format rules were made consistent. Scores are therefore not
-comparable with the paper's tables. [METRICS.md](METRICS.md#differences-from-the-mudidi-paper)
-lists every change with its measured effect; the main ones are:
+ST2027 uses the tasks, the data and the metrics of the MUDIDI paper as a
+start. The organizers changed the evaluator. Now a different layout does not
+decrease the score when the content is correct. The organizers also made the
+data and the format rules consistent. Thus, you cannot compare ST2027 scores
+with the scores in the paper. The table gives the main changes.
+[METRICS.md](METRICS.md#differences-from-the-mudidi-paper) gives all the
+changes and their measured effect.
 
 | Item | MUDIDI paper | ST2027 | Reason |
 |---|---|---|---|
