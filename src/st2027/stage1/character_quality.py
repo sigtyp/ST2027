@@ -46,7 +46,7 @@ def compute_character_quality(alignment: AlignmentResult) -> CharacterQualityMet
         gold_spans.append(casefold_letters_for_eval(g))
         pred_spans.append(casefold_letters_for_eval(p))
 
-    wer = 0.0
+    total_word_edits = 0
     if gold_spans or pred_spans:
         word_output = jiwer.process_words(
             gold_spans,
@@ -54,14 +54,14 @@ def compute_character_quality(alignment: AlignmentResult) -> CharacterQualityMet
             reference_transform=_JIWER_WORD_TRANSFORM,
             hypothesis_transform=_JIWER_WORD_TRANSFORM,
         )
-        wer = float(word_output.wer)
+        total_word_edits = (
+            word_output.substitutions + word_output.deletions + word_output.insertions
+        )
 
     text_edit = text_edit_sum / len(alignment.pairs) if alignment.pairs else 0.0
-    gcer = (
-        total_grapheme_edits / total_graphemes_gold
-        if total_graphemes_gold else 0.0
-    )
-    total_word_edits = round(wer * total_words_gold)
+    # Denominators of at least 1: text predicted for an empty gold page counts.
+    gcer = total_grapheme_edits / max(total_graphemes_gold, 1)
+    wer = total_word_edits / max(total_words_gold, 1)
 
     return CharacterQualityMetrics(
         text_edit=text_edit,

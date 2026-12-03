@@ -89,14 +89,34 @@ def test_swapped_and_rewrapped_columns_cost_only_order():
 
 
 def test_reversed_page_is_heavily_penalized_for_order():
-    assert scores(PAGE[::-1])["ReadOrderError"] > 0.9
+    assert scores(PAGE[::-1])["ReadOrderError"] > 0.85
+
+
+def test_interleaved_columns_are_penalized_like_a_scrambled_page():
+    interleaved = HEADER + [x for pair in zip(LEFT, RIGHT) for x in pair]
+    interleaved += LEFT[len(RIGHT):] + RIGHT[len(LEFT):]
+    assert scores(interleaved)["ReadOrderError"] > 0.85
 
 
 @pytest.mark.parametrize("filler", ["", "<sup></sup>"])
 def test_padding_lines_cannot_dilute_order_error(filler):
     reversed_page = PAGE[::-1]
     padded = [x for line in reversed_page for x in (line, filler, filler)]
-    assert scores(padded)["ReadOrderError"] > 0.9
+    assert scores(padded)["ReadOrderError"] > 0.85
+
+
+def test_repeated_gold_substring_cannot_dilute_order_error():
+    padded = PAGE[::-1] + [PAGE[5][:6]] * 400
+    assert scores(padded)["ReadOrderError"] > 0.85
+
+
+def test_appended_gold_fragments_in_order_cannot_dilute_order_error():
+    fragments = [line[:6] for line in PAGE] * 10
+    assert scores(PAGE[::-1] + fragments)["ReadOrderError"] > 0.95
+
+
+def test_short_identical_page_has_no_order_error():
+    assert scores(["2 U"], ["2 U"])["ReadOrderError"] == 0
 
 
 def test_real_text_errors_are_still_counted():
@@ -118,6 +138,11 @@ def test_appended_junk_lines_are_counted(pad):
 def test_junk_lines_against_short_gold_are_all_counted():
     q = evaluate_flat_lines(["ABCDEF"] * 10, HEADER).character_quality
     assert q.total_graphemes_pred >= 60
+
+
+def test_text_for_an_empty_gold_page_counts_as_errors():
+    q = evaluate_flat_lines(["DIM 4 DUT"], []).character_quality
+    assert q.gcer == 9 and q.wer == 3 and q.total_word_edits == 3
 
 
 def test_tag_spanning_a_line_break_equals_closed_and_reopened_tags():

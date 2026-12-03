@@ -8,13 +8,15 @@ from typing import Callable, List, Sequence, Tuple
 from st2027.stage2.mdf_parser import FieldLine, MdfRecord, normalize_field_value
 from st2027.stage2.mdf_similarity import value_similarity
 
-# Marker pairs that count as the same field (national gloss vs national definition,
-# English gloss vs English definition).
+# Marker pairs that count as the same field: gloss vs definition in the
+# English (ge/de), national (gn/dn) and regional (gr/dr) language.
 _MARKER_EQUIVALENCE: dict[str, frozenset[str]] = {
     "gn": frozenset({"gn", "dn"}),
     "dn": frozenset({"gn", "dn"}),
     "de": frozenset({"de", "ge"}),
     "ge": frozenset({"de", "ge"}),
+    "gr": frozenset({"gr", "dr"}),
+    "dr": frozenset({"gr", "dr"}),
 }
 
 

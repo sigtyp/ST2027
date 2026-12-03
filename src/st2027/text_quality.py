@@ -44,7 +44,7 @@ def aggregate_text_quality(pairs: Sequence[tuple[str, str]]) -> CharacterQuality
         if gg or pg:
             text_edit_sum += edits / max(len(gg), len(pg), 1)
 
-    wer = 0.0
+    total_word_edits = 0
     if gold_spans or pred_spans:
         word_output = jiwer.process_words(
             gold_spans,
@@ -52,13 +52,14 @@ def aggregate_text_quality(pairs: Sequence[tuple[str, str]]) -> CharacterQuality
             reference_transform=_JIWER_WORD_TRANSFORM,
             hypothesis_transform=_JIWER_WORD_TRANSFORM,
         )
-        wer = float(word_output.wer)
+        total_word_edits = (
+            word_output.substitutions + word_output.deletions + word_output.insertions
+        )
 
     text_edit = text_edit_sum / len(pairs)
-    gcer = (
-        total_grapheme_edits / total_graphemes_gold if total_graphemes_gold else 0.0
-    )
-    total_word_edits = round(wer * total_words_gold)
+    # Denominators of at least 1: text predicted for an empty gold value counts.
+    gcer = total_grapheme_edits / max(total_graphemes_gold, 1)
+    wer = total_word_edits / max(total_words_gold, 1)
 
     return CharacterQualityMetrics(
         text_edit=text_edit,
@@ -85,8 +86,8 @@ def merge_character_quality(metrics: Sequence[CharacterQualityMetrics]) -> Chara
     total_word_edits = sum(m.total_word_edits for m in metrics)
     matched = sum(m.matched_spans for m in metrics)
     text_edit = sum(m.text_edit * m.matched_spans for m in metrics) / matched if matched else 0.0
-    gcer = total_grapheme_edits / total_graphemes_gold if total_graphemes_gold else 0.0
-    wer = total_word_edits / total_words_gold if total_words_gold else 0.0
+    gcer = total_grapheme_edits / max(total_graphemes_gold, 1)
+    wer = total_word_edits / max(total_words_gold, 1)
     return CharacterQualityMetrics(
         text_edit=text_edit,
         gcer=gcer,

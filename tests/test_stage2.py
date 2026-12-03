@@ -34,6 +34,10 @@ def test_identical_page_is_perfect():
     assert (s["Entry_F1"], s["MDF_Fields_F1"], s["ReadOrderError"], s["FieldOrderError"]) == (1, 1, 0, 0)
 
 
+def test_leading_byte_order_mark_is_ignored():
+    assert scores("\ufeff" + GOLD) == scores(GOLD)
+
+
 def test_entries_without_blank_lines_are_separated():
     s = scores(f"{ENTRY_A}\n{ENTRY_B}\n")
     assert s["Entry_F1"] == 1 and s["MDF_Fields_F1"] == 1
@@ -76,6 +80,12 @@ def test_reordered_fields_still_pair_and_cost_only_field_order():
 def test_wrong_marker_is_penalized():
     s = scores(GOLD.replace("\\ps v. n.", "\\ge v. n."))
     assert s["Entry_F1"] == 1 and s["MDF_Fields_F1"] < 1
+
+
+def test_regional_gloss_and_definition_markers_are_equivalent():
+    gold = "\\lx ɑ˩˧\n\\ps NOUN\n\\ge Goose\n\\gn 鹅\n\\gr Oie\n"
+    pred = "\\lx ɑ˩˧\n\\ps NOUN\n\\de Goose\n\\dn 鹅\n\\dr Oie\n"
+    assert scores(pred, gold)["MDF_Fields_F1"] == 1
 
 
 def test_malformed_marker_lines_are_scored_not_dropped():

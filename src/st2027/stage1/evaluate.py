@@ -5,11 +5,15 @@ from __future__ import annotations
 from pathlib import Path
 from typing import Dict, List, Sequence
 
-from st2027.stage1.alignment import align_lines_quick_match, page_alignments
+from st2027.stage1.alignment import (
+    align_lines_quick_match,
+    gold_placements,
+    page_alignments,
+    reading_order,
+)
 from st2027.stage1.character_quality import compute_character_quality
 from st2027.stage1.markup_quality import compute_markup_quality
 from st2027.stage1.metrics import Stage1Metrics, TagMetrics
-from st2027.stage1.read_order import compute_read_order
 
 
 def load_flat_lines(path: Path) -> List[str]:
@@ -31,24 +35,24 @@ def evaluate_flat_lines(pred_lines: Sequence[str], gold_lines: Sequence[str]) ->
     Content metrics (TextEdit, GCER, WER, markup) use whichever alignment gives
     the fewest grapheme edits: the line alignment, the whole page in predicted
     order, or the whole page with lines sorted by their position in the gold
-    text (see ``page_alignments``). Equal edit counts go to the alignment with
-    the lower order error. ReadOrderError comes from the same alignment.
+    text (see ``page_alignments``). ReadOrderError is measured the same way for
+    every page, from where each predicted line occurs in the gold text (see
+    ``reading_order``), so it does not depend on which alignment won.
     """
-    line_alignment = align_lines_quick_match(_lines_to_rows(pred_lines), _lines_to_rows(gold_lines))
+    gold_rows = _lines_to_rows(gold_lines)
+    line_alignment = align_lines_quick_match(_lines_to_rows(pred_lines), gold_rows)
+    placements = gold_placements(line_alignment)
     best_name, best = "lines", line_alignment
     best_quality = compute_character_quality(line_alignment)
-    best_order = compute_read_order(line_alignment)
-    for name, alternative, order in page_alignments(line_alignment):
+    candidates = [placements, gold_placements(line_alignment, local_first=False)]
+    for name, alternative in page_alignments(line_alignment, candidates):
         quality = compute_character_quality(alternative)
-        if (quality.total_grapheme_edits, order.error) < (
-            best_quality.total_grapheme_edits,
-            best_order.error,
-        ):
-            best_name, best, best_quality, best_order = name, alternative, quality, order
+        if quality.total_grapheme_edits < best_quality.total_grapheme_edits:
+            best_name, best, best_quality = name, alternative, quality
     return Stage1Metrics(
         character_quality=best_quality,
         markup_quality=compute_markup_quality(best),
-        read_order=best_order,
+        read_order=reading_order(placements, gold_rows),
         content_alignment=best_name,
     )
 
@@ -102,12 +106,8 @@ def aggregate_scores(results: Sequence[Stage1Metrics]) -> dict:
             if total_spans
             else 0.0
         ),
-        "GCER": (
-            sum(c.total_grapheme_edits for c in cqs) / graphemes_gold
-            if graphemes_gold
-            else 0.0
-        ),
-        "WER": sum(c.total_word_edits for c in cqs) / words_gold if words_gold else 0.0,
+        "GCER": sum(c.total_grapheme_edits for c in cqs) / max(graphemes_gold, 1),
+        "WER": sum(c.total_word_edits for c in cqs) / max(words_gold, 1),
         "Markup_F1": typography.f1,
         "Bold_F1": bold.f1,
         "Italic_F1": italic.f1,

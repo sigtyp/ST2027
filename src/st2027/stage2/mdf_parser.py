@@ -100,7 +100,7 @@ def parse_mdf(text: str) -> List[MdfRecord]:
     block_lines: List[FieldLine] = []
     line_index = 0
 
-    for raw in text.splitlines():
+    for raw in text.removeprefix("\ufeff").splitlines():
         stripped = raw.strip()
         if not stripped:
             if block_lines:
