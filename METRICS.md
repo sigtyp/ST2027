@@ -96,9 +96,9 @@ grapheme edits:
 
 Each is a valid way of matching the predicted text to the gold text, so each
 edit count is an upper bound of the true number of text errors and the
-minimum cannot fall below it. Equal edit counts go to the alignment with the
-lower order error. The JSON report records the alignment used
-(`content_alignment`).
+minimum cannot fall below it. The JSON report records the alignment used
+(`content_alignment`). The reading order is measured separately and does not
+depend on which alignment won.
 
 ### GCER
 
@@ -109,7 +109,9 @@ consonant cluster, counts as one symbol.
 $$\text{GCER} = \frac{\sum_{\text{units}} \text{Levenshtein}(\text{pred graphemes}, \text{gold graphemes})}{\sum_{\text{units}} |\text{gold graphemes}|}$$
 
 A missing gold line costs all of its graphemes; an extra predicted line costs
-all of its graphemes as insertions.
+all of its graphemes as insertions. If the gold has no text, the denominator
+is 1, so every predicted grapheme counts (the same applies to WER and the
+pooled rates).
 
 ### WER
 
@@ -163,31 +165,55 @@ prediction adds none either (the same convention applies to all F1 scores).
 
 Measures whether the text comes out in the reference reading order (see the
 reading-order convention in the [README](README.md#stage-1-flat-transcription)).
-It is taken from the alignment the content metrics used:
 
-* `lines`: matched units are sorted by the position of their first predicted
-  line, and the gold lines each unit contains are read off in that order;
-* `page_reordered`: the order in which the predicted lines occur in the gold
-  text;
-* `page`: 0, because the predicted text was compared in its own order, so any
-  disorder is already counted as text errors.
+Each predicted line is located in the gold text with a fuzzy substring match
+(`rapidfuzz`, at least 60% similar; lines under 5 characters are not
+located). Text that occurs several times on the page goes to the nearest
+near-best occurrence after the previous line, so repeated phrases do not
+create false jumps. A located line counts only if it covers gold characters
+that no earlier line covered: a line split into pieces gives consecutive
+positions, and text that repeats already covered gold is skipped. The counted
+lines, in predicted order, give a sequence of gold positions.
 
-A **break** is a step to a unit that is not the next one in the gold:
+ReadOrderError is **1 − edge accuracy**, as in
+[Reading Order Inference for Complex Document Layouts](https://arxiv.org/abs/2607.01018)
+(2026): edge accuracy is the share of lines followed by their gold successor
+(the next line in the prediction is the next line in the gold), so its
+complement is the rate of **jumps** to a line that is not the next one:
 
-$$\text{ReadOrderError} = \frac{\text{breaks}}{\text{matched units} - 1}$$
+$$\text{ReadOrderError} = 1 - \text{edge accuracy} = \frac{\text{jumps}}{\text{locatable gold lines} - 1}$$
 
-The score counts the places where the reading jumps, not how far it jumps.
-For a page with a 2-line header and two 46-line columns:
+Locatable gold lines are those of at least 5 characters. Unlike that paper, a
+missing gold line does not break an edge: the successor is the next gold line
+found in the prediction, because missing text is already penalized by GCER and
+WER. Jumps are divided by gold lines, not predicted lines, so splitting lines,
+adding empty lines, or repeating gold text cannot dilute the error. For
+comparison, the MUDIDI paper's ReadOrderEdit is OmniDocBench's normalized edit
+distance between the gold and predicted line sequences.
+
+Moving a whole block costs only the jumps at its borders. Every line that is
+not followed by its gold successor costs one jump, however close it is to its
+place: swapping neighbours throughout a page, or reading each row of a
+two-cell layout in the opposite direction, scores like a random order. For a
+page with a 2-line header and two 46-line columns (`Efik-English/page_13`):
 
 | Prediction | ReadOrderError |
 |---|---|
-| right column before the left | 0.022 (2 breaks) |
-| one line moved from the top to the bottom | 0.022 |
+| same text, re-wrapped at another width | 0.000 |
+| first half only (rest missing) | 0.000 |
 | header moved to the end | 0.011 |
-| lines in random order | ≈ 1 |
+| right column before the left | 0.022 |
+| one line moved from the top to the bottom | 0.022 |
+| two neighbouring lines swapped | 0.032 |
+| every pair of neighbouring lines swapped | 1.00 |
+| columns interleaved line by line (left 1, right 1, left 2, …) | 0.98 |
+| lines in random order | 1.00 |
+| lines reversed | 1.00 |
 
-Unmatched gold and predicted lines are skipped; they are penalized by GCER,
-WER, and TextEdit. If nothing is matched, the score is 1.
+Missing gold lines and lines that cannot be located are skipped; they are
+penalized by GCER, WER, and TextEdit. If no line can be located, the score
+is 1. A gold page with fewer than two lines of at least 5 characters has no
+observable order and scores 0.
 
 ## Subtask 2 and Combined task: MDF parsing
 
@@ -255,28 +281,31 @@ taken first, so reordered fields keep their markers. Then:
 | every field of an unmatched gold entry | FN |
 | every field of an unmatched predicted entry | FP |
 
-Equivalent markers: `\gn` ≡ `\dn` and `\ge` ≡ `\de`. All other markers must
-match exactly. `MDF_Fields_F1` is the F1 of these counts.
+Equivalent markers: `\gn` ≡ `\dn`, `\ge` ≡ `\de` and `\gr` ≡ `\dr` (gloss or
+definition in the national, English or regional language). All other markers
+must match exactly. `MDF_Fields_F1` is the F1 of these counts.
 
 ### ReadOrderError (MDF)
 
-The same break rate as in Stage 1, over entries: the paired gold entries are
-listed in the order of their predicted entries, and each step to an entry that
-is not the next paired gold entry is a break. Unpaired entries on either side
-are skipped (Entry F1 penalizes them). If no entry is paired, the score is 1.
+The same measure as in Stage 1 (1 − edge accuracy), over entries: the paired
+gold entries are listed in the order of their predicted entries, and the jumps
+are divided by the number of paired entries minus one. Unpaired entries on
+either side are skipped (Entry F1 penalizes them). If no entry is paired, the
+score is 1.
 
 ### FieldOrderError
 
-The same break rate inside each paired entry: the aligned gold fields are
-listed in the order of their predicted fields. Breaks and steps are summed over
-all paired entries of the page. Unaligned fields are skipped (MDF Fields F1
+The same measure inside each paired entry: the aligned gold fields are listed
+in the order of their predicted fields. Jumps and steps are summed over all
+paired entries of the page. Unaligned fields are skipped (MDF Fields F1
 penalizes them). For the 16-field entry `CENTETIA` (`Nahuatl-French`):
 
-| Prediction | breaks | FieldOrderError |
+| Prediction | jumps | FieldOrderError |
 |---|---|---|
-| fields in printed order | 0 | 0.000 |
-| `\pd` and `\ps` swapped | 3 | 0.200 |
-| examples moved before `\pd`, `\ps`, `\gn` moved last | 4 | 0.267 |
+| fields in printed order | 0 / 15 | 0.000 |
+| `\pd` and `\ps` swapped | 3 / 15 | 0.200 |
+| examples moved before `\pd`, `\ps`, `\gn` moved last | 4 / 15 | 0.267 |
+| all fields after `\lx` reversed | 15 / 15 | 1.000 |
 
 ### Field value error rates
 
@@ -303,7 +332,7 @@ the MUDIDI paper:
 | Markup F1, Bold F1, Italic F1 | F1 of the summed TP/FP/FN |
 | Entry F1, MDF Fields F1 | F1 of the summed TP/FP/FN |
 | ReadOrderError (both stages) | unweighted mean over pages |
-| FieldOrderError | total breaks ÷ total steps over all paired entries |
+| FieldOrderError | jumps ÷ steps, summed over all paired entries |
 
 A gold page without a matching submission file is scored as an empty
 prediction. In Stage 1, GCER, WER, TextEdit, and ReadOrderError are then 1 and
@@ -320,8 +349,8 @@ perfectly against themselves under both versions.
 
 | Change | Effect |
 |---|---|
-| Reading order is a break rate, not a Levenshtein distance | Moving a whole column costs about as much as one misplaced line, not as much as a scrambled page. Applies to Stage 1 lines and Stage 2 entries; Stage 2 no longer counts extra entries in the order score (Entry F1 does). |
-| Stage 1 read order uses the gold lines a unit actually contains | The paper's code counted every line between the first and last gold line of a unit, counting lines twice when a unit held non-adjacent lines. |
+| Reading order is 1 − edge accuracy (the share of jumps), not OmniDocBench's normalized edit distance | Moving a whole column costs only the jumps at its borders (0.022 instead of 0.98, which was about as much as a random order); local disorder, interleaved columns, a scrambled or a reversed order cost about 1. Applies to Stage 1 lines, Stage 2 entries and fields; Stage 2 no longer counts extra entries in the order score (Entry F1 does). |
+| Stage 1 reading order comes from where each predicted line occurs in the gold text, counting only lines that cover gold not yet covered | It no longer depends on how the line alignment grouped lines or which content alignment won, and splitting, padding or repeating lines cannot lower it. |
 | A leftover gold line attaches only to a predicted line with text not yet accounted for, preferring the one holding its neighbour | The paper's code took the first predicted line containing it, so joined lines could pair a repeated short line (`Ef., Böñ.`) or a header fragment with the wrong line, and a truncated page showed order errors. |
 | TextEdit is computed from the same final texts as GCER | The paper's code used a value from before normalization, so identical texts could show TextEdit > 0. |
 | A `\lx` line always starts a new MDF entry; a leading byte-order mark is ignored | Valid MDF without blank lines between entries scored 0 in the paper's code. |
@@ -336,3 +365,5 @@ perfectly against themselves under both versions.
 | Precision and recall are 1 when there is nothing to count | A page without bold or italic scored Markup F1 = 0 against a perfect prediction. |
 | Any `\` + non-space characters is an MDF marker; a marker-only line takes its wrapped value | A malformed line such as `\??? text` was silently dropped, and a marker on its own line lost its value. |
 | Lines that cannot be placed in the gold text do not count for reading order | Padding a reversed page with empty lines could lower its order error. |
+| GCER and WER count insertions against an empty gold text; word edits come from jiwer's counts | Text predicted for a page without gold text scored GCER 0. |
+| quick_match segments each line into graphemes once | The paper's code re-segmented every substring window; degenerate outputs took up to 190 s per page, now under 10 s. |

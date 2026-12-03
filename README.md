@@ -34,14 +34,18 @@ You may submit to Subtask 1, Subtask 2, the Combined task, or any combination.
 
 | Track | Input | Output | Primary metrics |
 |---|---|---|---|
-| Subtask 1: transcription (OCR) | page PDF (+ introductory pages, alphabet) | one flat text file per page | GCER, WER, Markup F1, ReadOrderError |
+| Subtask 1: transcription (OCR) | page scan (+ introductory pages, alphabet) | one flat text file per page | GCER, WER, Markup F1, ReadOrderError |
 | Subtask 2: dictionary parsing | gold Stage 1 transcription of the page | one MDF file per page | Entry F1, MDF Fields F1, ReadOrderError |
-| Combined task | page PDF (+ introductory pages, alphabet) | one MDF file per page | Entry F1, MDF Fields F1, ReadOrderError |
+| Combined task | page scan (+ introductory pages, alphabet) | one MDF file per page | Entry F1, MDF Fields F1, ReadOrderError |
 
-Systems are evaluated per dictionary, on a three-page sample of each. Data
-contributors then vote for the system they want to use to digitize their full
-dictionary. Systems are also compared on estimated cost and token usage
-(for API and subscription models), reproducibility, and ease of use.
+Systems are evaluated per dictionary, on a three-page sample of each. After the
+evaluation, the results are released as a leaderboard for every system and
+dictionary; there is no public leaderboard before the submission deadline. Based
+on these results and the organizers' assessment of usability, data contributors
+then vote for the system they want to use to digitize their full dictionary; the
+organizers assist with the full digitization of public-domain dictionaries.
+Systems are also compared on estimated cost and token usage (for API and
+subscription models), reproducibility, and ease of use.
 
 ## 2 Data
 
@@ -61,19 +65,33 @@ not end up in model training data you publish.
 
 | Path | Content | Role |
 |---|---|---|
-| `Dictionary pages/page_X.pdf` | three scanned pages | **input** |
+| `Dictionary pages/page_X.pdf` | three scanned pages (`page_X.png` in Chukchi-Russian, Circassian-English-Turkish, Evenki-Russian, Nahuatl-French, Yiddish-English) | **input** |
+| `Dictionary pages/Intro.pdf` | the dictionary's introduction: how to use it, entry structure, abbreviations (28 of 30 dictionaries; none for Efik-English and Shilluk-English) | optional input |
 | `Alphabet list/alphabet.txt` | the source-language alphabet | optional input |
 | `dictionary_languages.yaml` | source and target languages, writing systems | optional input |
 | `Stage 1 Gold OCR/page_X/page_X_stage1_GOLD_flat.txt` | gold transcription | **Subtask 1 reference**, Subtask 2 input |
-| `Stage 1 Gold OCR/page_X/page_X_stage1_GOLD.tsv` | the same transcription with explicit columns | not evaluated |
+| `Stage 1 Gold OCR/page_X/page_X_stage1_GOLD.tsv` | the transcription with the printed column of each line (`header`, `left`, `right`, …); for the Circassian-English-Turkish table it lists the cells column by column, while the flat file has one line per table row | not evaluated |
 | `Stage 1 Gold OCR/page_X/page_X_lang.json` | language/script spans of the gold text | not evaluated |
 | `Stage 2 Gold Cheat Sheet/mdf_parsing_guide.json` | the dictionary's MDF markers, parsing rules, and abbreviations, derived from its introduction | optional input |
 | `Stage 2 MDF file/page_X/page_X.mdf.txt` | gold MDF | **Subtask 2 / Combined reference** |
 | `Stage 2 MDF file/page_X/page_X_mdf_lang_projection.json` | auxiliary | not evaluated |
 
 The current release has 30 dictionaries with three Stage 1 gold pages each and
-gold MDF for one page in ten of them. More Stage 2 pages are being added. The
-test data will have the same layout, with MDF gold for all three pages.
+gold MDF for one page in ten of them. More Stage 2 pages are being added. MUDIDI
+is for development, training and fine-tuning only; it is not used for the final
+evaluation.
+
+**Test data.** The test set is new dictionary samples, annotated in the same
+layout, with Stage 1 and MDF gold for all three pages. It is released in two
+phases:
+
+1. the page scans and the dictionary introductions, for Subtask 1 and the
+   Combined task;
+2. after the submissions for Subtask 1 and the Combined task close, the gold
+   Stage 1 transcriptions of the test pages, as input for Subtask 2.
+
+The MDF gold stays with the organizers, who use the gold files to score the
+submissions. The dates of the second phase will be announced.
 
 ## 3 Output format
 
@@ -86,20 +104,50 @@ more reliable the alignment.
 
 * **Reading order.** Header lines (running heads, page numbers) first, then the
   body, then footer lines. In a multi-column layout, the body is column-major:
-  the whole first column top to bottom, then the next column. When the columns
-  form rows of one entry (for example a headword on the left and its gloss on
-  the right), order the lines row by row instead, left to right within a row,
-  as a reader would follow one entry.
+  the whole first column top to bottom, then the next column (Punjabi-English
+  has three such columns). When the columns form rows of one entry (for
+  example a headword on the left and its gloss on the right), order the lines
+  row by row instead, left to right within a row, as a reader would follow one
+  entry.
+* **Tables.** When the page is a table whose columns are parts of one entry
+  (Circassian-English-Turkish: English, Circassian, Turkish), write one line per
+  table row: join the lines of a wrapped cell with a space (a line-end hyphen
+  stays, with no space after it) and separate the cells, left to right, with
+  ` | ` (space, vertical bar, space). The bar is not printed; it marks the cell
+  boundary.
+* **Mixed scripts.** Write the parts of a line in the order they appear on the
+  page from left to right, and each right-to-left word (Hebrew, Arabic or Syriac
+  script) in its normal typed order. Do not move the headword to the front: in
+  Yiddish-English the English gloss is printed left of the Yiddish headword and
+  comes first.
 * **Text.** Transcribe exactly what is printed: keep diacritics, punctuation,
   original spelling, and line-end hyphens (`son-` followed by `orous` on the next
   line). Do not correct, expand, or translate. No blank lines.
+* **Only what the dictionary prints.** Leave out text added when the book was
+  scanned or digitized: library watermarks (`Digitized by Google`,
+  `Original from Harvard University`) and browser print headers and footers
+  (page title, file path, `7 of 256`, date and time). Printer's marks that are
+  part of the printed page, such as signature letters (`D`, `F`) at the foot of
+  a page, are transcribed.
+* **Rules and pictures.** Horizontal or vertical rules, borders, ornaments and
+  illustrations are not text: do not write them as `____` or `----`, and add no
+  placeholder such as `[illustration]`. Dashes that stand for words are text and
+  are kept (Malay-English prints `———` for a repeated headword).
+* **Characters.** Write every character as itself in UTF-8 (`"`, `&`, `<`),
+  never as an HTML/XML entity (`&quot;`, `&#34;`) or with CSV-style escaping
+  (`""`). The evaluator compares the text as written, so an escaped character
+  counts as an error.
 * **Markup.** Mark bold with `<b>…</b>` and italic with `<i>…</i>`; tags may
   nest. Other typographic features (small caps, colour, superscripts) may use
   further tags such as `<sup>`, `<sub>`, `<t1>`, `<t2>`. Document what each
-  custom tag encodes in your system description. Only `<b>` and `<i>` are
-  scored; every tag is removed before the text metrics are computed.
+  custom tag encodes in your system description. In Subtask 1 only `<b>` and
+  `<i>` are scored, and every tag is removed before the text metrics are
+  computed. Keeping the other features can still pay off in the Combined task,
+  where typography often signals the MDF field (a headword in bold, an example
+  in italics).
 
-Example (`Efik-English`, page 13):
+Example (`Efik-English`, page 13): running head, key line, then the first
+column.
 
 ```text
 DIM 4 DUT
@@ -110,6 +158,24 @@ Odïme uyu ke itöñ, <i>He makes his</i>
 <i>voice big in his throat.</i>
 ```
 
+Example of a table (`Circassian-English-Turkish`, page 1, lines 1–3 and 10). The
+English cell of the last row is printed on three lines
+(`Accommodate, v.a.` / `(one's self to cir-` / `cumstances)`):
+
+```text
+<b>ENGLISH.</b> | <b>CIRCASSIAN.</b> | <b>TURKISH.</b>
+<b>Able</b>, <i>a.</i> (apt, fit) | <b>وِشْطِه</b> wéshté | الملو
+<b>Able</b>, <i>v.n.</i> to be able | <b>پْسِی شوُنِه</b> psee shooney | ایده بلمك
+<b>Accommodate</b>, <i>v.a.</i> (one's self to cir-cumstances) | <b>یِه زِگِه</b> yeyzeyghey | یقشمق
+```
+
+Example of a mixed-script line (`Yiddish-English`, page 41, line 4), printed as
+`to shove.   va. אונטעררוקען` with the headword on the right:
+
+```text
+to shove. <i>va.</i> <b>אונטעררוקען</b>
+```
+
 ### Stage 2: MDF
 
 One UTF-8 plain-text file per page in Toolbox standard format:
@@ -117,14 +183,45 @@ One UTF-8 plain-text file per page in Toolbox standard format:
 * one field per line, `\marker value`;
 * one entry per block, entries separated by a blank line; an entry normally
   starts with `\lx`;
-* a line without a leading `\marker` continues the field above it.
+* a line without a leading `\marker` continues the field above it;
+* characters are written as themselves in UTF-8, as in Stage 1 (no entities or
+  escaping);
+* a value is copied as printed, abbreviations included (`\ps v. tr`, not
+  `\ps verb transitive`), but without the period that ends it (`v. tr.` →
+  `v. tr`, `etc.` → `etc`);
+* homonym numbers (`\hm`) are Arabic digits, also where the dictionary prints
+  Roman numerals (`DI-ÖK'-HÖ, III.` → `\hm 3`);
+* running heads and page numbers are not part of the MDF.
+
+`st2027-check-mdf` (installed with the evaluator, see section 5) checks MDF
+files against these rules: final periods, entities, `\hm` digits, blocks other
+than the first that do not start with `\lx`, and, in the dataset layout,
+running heads used as field values. It also warns about non-standard markers,
+empty fields and formatting tags. Run it on new gold pages and on your own
+output (`st2027-check-mdf my_submission`); it exits with status 1 if it finds
+an error.
 
 Use the standard MDF markers (`\lx` headword, `\ps` part of speech, `\ge`
 English gloss, `\gn` national-language gloss, `\de` definition, `\sn` sense
-number, `\xv`/`\xe` example and translation, `\cf` cross-reference, …). The
-dictionary's `mdf_parsing_guide.json` lists the markers its gold uses and how
-to recognize them. Formatting tags are not needed in MDF values; `<b>` and `<i>`
-are ignored when scoring.
+number, `\hm` homonym number, `\xv`/`\xe` example and translation, `\cf`
+cross-reference, …). In a dictionary with glosses in several languages, `\ge`,
+`\gn` and `\gr` hold the English, national-language and further-language
+glosses, and `\xe`, `\xn` and `\xr` the matching example translations (see the
+Na example below). A definition marker counts as the gloss marker of the same
+language (`\de` = `\ge`, `\dn` = `\gn`, `\dr` = `\gr`). The dictionary's
+`mdf_parsing_guide.json` describes its markers and how to recognize them; it is
+a guide, not a complete list, and the gold may use further standard markers
+(for example `\sn`, `\se`, `\ue`). Formatting tags are not needed in MDF values;
+`<b>` and `<i>` are ignored when scoring.
+
+The SIL
+[MDF reference manual](https://s3.amazonaws.com/downloads.sil.org/legacy/shoebox/MDF_2000.pdf)
+defines every standard marker and how markers group within an entry (parts of
+speech, senses, subentries, examples). The MUDIDI pipeline adds the relevant
+part of it to its parsing prompt
+([extracted text](https://github.com/naarm-nlp/mudidi/blob/main/src/mudidi/assets/prompts/stage_2/pass_1/mdf_reference_manual.txt)),
+and in the MUDIDI paper it improved MDF field assignment for some models.
+LLM-based systems for Subtask 2 and the Combined task may find it useful too.
 
 **Page boundaries.** Each page is parsed on its own and contains exactly the
 text printed on that page. An entry cut by the page break appears on both
@@ -151,10 +248,27 @@ Example (`Efik-English`, page 13):
 \ge To resound, be sonorous, noisy
 ```
 
+Example with glosses in three languages (`Na-English-Chinese-French`, page 19):
+
+```text
+\lx ɑ˩˧
+\ph ɑ˩˥
+\lc oq
+\ps NOUN
+\np Tone: LM
+\ge Goose
+\gn 鹅
+\gr Oie
+\xv (Phonological elicitation)ɑ˩ dzɯ˥-ze˩ …
+\xe has eaten (a/the) goose
+\xn 吃了鹅
+\xr …a mangé (une) oie
+```
+
 ## 4 Submission layout
 
 Name each dictionary folder exactly as in the dataset and each file after its
-input PDF (`page_13.pdf` → `page_13`):
+input page (`page_13.pdf` or `page_13.png` → `page_13`):
 
 ```text
 <team>_<system>/
@@ -165,7 +279,7 @@ input PDF (`page_13.pdf` → `page_13`):
 │   │   └── page_32.txt
 │   ├── stage2/            # Subtask 2: parsed from the gold Stage 1 text
 │   │   └── page_13.mdf.txt
-│   └── combined/          # Combined task: produced from the PDF
+│   └── combined/          # Combined task: produced from the page scan
 │       └── page_13.mdf.txt
 └── Chukchi-Russian/
     └── …
@@ -174,7 +288,11 @@ input PDF (`page_13.pdf` → `page_13`):
 Include only the tracks you participate in. Within a track, a page that has
 gold but no file is scored as an empty prediction (the worst score), and files
 that match no gold page are reported and ignored. Run `st2027-eval` on your
-submission folder before sending it to check names and coverage.
+submission folder before submitting to check names and coverage.
+
+Submissions are made through a Google form, which also asks for further
+information about your system. The form is not open yet; its link will be added
+here when it opens.
 
 ## 5 Evaluation
 
@@ -213,19 +331,31 @@ st2027-eval stage1 \
   --pred my_submission/Efik-English/stage1/page_13.txt
 ```
 
-The evaluator builds on the MUDIDI paper's scoring and is more tolerant of
-layout differences that do not change the content: joined, split or re-wrapped
-lines, columns or entries in a different order, formatting tags that span line
-breaks, fields in a different order within an entry, letter case in MDF values,
-and MDF entries without blank lines between them. Reading order is
-scored as the share of places where the reading jumps (`ReadOrderError`), and
-Stage 2 adds a separate `FieldOrderError` for field order within entries. Scores
-therefore differ somewhat from the paper's tables; the changes are listed in
-[METRICS.md](METRICS.md#differences-from-the-mudidi-paper).
 [METRICS.md](METRICS.md) defines each metric, its normalization, and how
 pages are pooled into dictionary and overall scores.
 
-## 6 Participation
+## 6 Changes from the original MUDIDI evaluation
+
+ST2027 starts from the MUDIDI paper's tasks, data and scoring. The evaluator
+was then made tolerant of layout differences that do not change the content,
+and the data and format rules were made consistent. Scores are therefore not
+comparable with the paper's tables. [METRICS.md](METRICS.md#differences-from-the-mudidi-paper)
+lists every change with its measured effect; the main ones are:
+
+| | MUDIDI paper | ST2027 | Why |
+|---|---|---|---|
+| Reading order | `ReadOrderEdit`: OmniDocBench's normalized edit distance between gold and predicted line sequences | `ReadOrderError`: 1 − edge accuracy, the share of lines not followed by their gold successor, over the lines found in the gold | A swapped column scored 0.98, like a random page (0.99); a correctly ordered but re-wrapped page 0.31; a half-missing page 0.41. Now 0.02, 0 and 0, while random and reversed pages score 1 |
+| Stage 1 text alignment | line by line | the best of line, whole-page and reordered whole-page alignment | A page re-wrapped at another width scored GCER 0.41–0.75; now 0 |
+| Joined, split and extra lines | a shifted line break cost the words twice; predicted lines left over after pairing were dropped | neighbouring lines with shifted breaks are merged; every unmatched predicted line counts | Line breaks cost nothing, and appended junk is no longer free |
+| Markup F1 | tags parsed line by line | tags parsed over the whole page; F1 = 1 when neither side has markup | A tag spanning a line break, or a page without bold/italic, no longer loses credit |
+| MDF entries | split at blank lines only | also split at every `\lx`; a leading byte-order mark is ignored | Valid MDF without blank lines between entries scored 0 |
+| MDF field matching | case-sensitive; entries paired in written field order; `\ge`/`\de` and `\gn`/`\dn` equivalent | values compared case-insensitively; entries paired on the better of written and sorted order; `\gr`/`\dr` also equivalent | `APO`/`apo` were different fields; reordered fields could break entry pairing; following a parsing guide's `\dr` lost credit |
+| Field order | not measured | `FieldOrderError`, reported separately | A different field order no longer costs Entry F1 or MDF Fields F1 |
+| Gold data | MUDIDI v1.0.0 | MUDIDI [v1.1.0](https://huggingface.co/datasets/Davidsamuel101/MUDIDI#changelog): malformed tags, scan watermarks, MDF final periods and some Syriac lines corrected; dictionary introductions added | The gold follows the format rules in section 3 |
+| Format rules | described in the paper | stated in section 3 with real examples (tables, mixed scripts, scan additions, MDF values), checked by `st2027-check-mdf` | Ambiguous cases were scored inconsistently |
+| Test data | the MUDIDI pages | new dictionary samples, released in two phases; MUDIDI is for training | Systems are evaluated on unseen dictionaries |
+
+## 7 Participation
 
 Besides predictions, submit your system (for example as a GitHub repository)
 with all dependencies listed and instructions to run it, so that data
