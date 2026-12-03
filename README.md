@@ -41,9 +41,9 @@ You may submit to Subtask 1, Subtask 2, the Combined task, or any combination.
 Systems are evaluated per dictionary, on a three-page sample of each. After the
 evaluation, the results are released as a leaderboard for every system and
 dictionary; there is no public leaderboard before the submission deadline. Based
-on these results and the organizers' assessment of usability, data contributors
-then vote for the system they want to use to digitize their full dictionary; the
-organizers assist with the full digitization of public-domain dictionaries.
+on these results and our assessment of usability, data contributors then vote
+for the system they want to use to digitize their full dictionary; we assist
+with the full digitization of public-domain dictionaries.
 Systems are also compared on estimated cost and token usage (for API and
 subscription models), reproducibility, and ease of use.
 
@@ -90,8 +90,8 @@ phases:
 2. after the submissions for Subtask 1 and the Combined task close, the gold
    Stage 1 transcriptions of the test pages, as input for Subtask 2.
 
-The MDF gold stays with the organizers, who use the gold files to score the
-submissions. The dates of the second phase will be announced.
+We keep the MDF gold and use the gold files to score the submissions. The
+dates of the second phase will be announced.
 
 ## 3 Output format
 
