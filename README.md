@@ -361,7 +361,30 @@ changes and their measured effect.
 | Format rules | The paper gives the rules. | Section 3 gives the rules with real examples: tables, mixed scripts, text that the scan added, and MDF values. `st2027-check-mdf` examines the MDF files. | Before, the scores for unclear cases were not consistent. |
 | Test data | The test pages are MUDIDI pages. | The test pages come from new dictionaries. We release them in two phases. Use MUDIDI to develop and train your system. | The evaluation uses dictionaries that the systems did not see before. |
 
-## 7 Participation
+## 7 Baselines
+
+We provide reference baselines for both subtasks:
+
+* **Subtask 1 (OCR):** [baseline/README.md](baseline/README.md) contains
+  predictions, per-dictionary breakdowns, and `st2027-eval stage1` outputs on
+  MUDIDI v1.1.0 (30 dictionaries, 90 pages) for two open-source OCR systems:
+  **Tesseract 5.5.1** (`tessdata_best`) and **PaddleOCR-VL-1.8**
+  (`paddleocr 3.8.0`).
+
+  | System | Pages | GCER ↓ | WER ↓ | TextEdit ↓ | Markup F1 ↑ | ReadOrderError ↓ |
+  |---|---:|---:|---:|---:|---:|---:|
+  | Tesseract 5.5.1 (`tessdata_best`) | 90/90 | 0.1593 | 0.3851 | 0.1803 | 0.0000 | 0.0988 |
+  | PaddleOCR-VL-1.8 (`paddleocr 3.8.0`) | 90/90 | 0.1588 | 0.2802 | 0.1570 | 0.0002 | 0.0479 |
+
+* **Subtask 2 (dictionary parsing):**
+  [src/st2027/stage2/baseline/txt2mdf/](src/st2027/stage2/baseline/txt2mdf/README.md)
+  provides `txt2mdf`, a supervised span-classification baseline using a
+  pre-trained BERT encoder with cross-attention between the dictionary text and
+  JSON parsing rules (`python3 -m mdf_tagger`). See its
+  [README](src/st2027/stage2/baseline/txt2mdf/README.md) for training and
+  prediction commands.
+
+## 8 Participation
 
 Besides predictions, submit your system (for example as a GitHub repository)
 with all dependencies listed and instructions to run it, so that data

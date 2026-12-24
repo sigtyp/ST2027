@@ -1,0 +1,4010 @@
+{
+  "track": "stage1",
+  "gold": "../dataset/MUDIDI",
+  "submission": "baseline/paddleocr_vl_1_8",
+  "dictionaries": {
+    "Assyrian-English": {
+      "scores": {
+        "TextEdit": 0.668588,
+        "GCER": 0.395896,
+        "WER": 0.491369,
+        "Markup_F1": 0.0,
+        "Bold_F1": 0.0,
+        "Italic_F1": 0.0,
+        "ReadOrderError": 0.0
+      },
+      "pages": {
+        "page_352": {
+          "submitted": true,
+          "scores": {
+            "TextEdit": 0.641824,
+            "GCER": 0.353337,
+            "WER": 0.4375,
+            "Markup_F1": 0.0,
+            "Bold_F1": 0.0,
+            "Italic_F1": 0.0,
+            "ReadOrderError": 0.0
+          },
+          "details": {
+            "gold_graphemes": 1783,
+            "grapheme_edits": 630,
+            "gold_words": 336,
+            "word_edits": 147,
+            "lines": {
+              "matched": 13,
+              "missing": 16,
+              "extra": 0
+            },
+            "markup_counts": {
+              "bold": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 56
+              },
+              "italic": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 84
+              }
+            },
+            "read_order": {
+              "breaks": 0,
+              "steps": 34
+            },
+            "content_alignment": "lines"
+          }
+        },
+        "page_39": {
+          "submitted": true,
+          "scores": {
+            "TextEdit": 0.246263,
+            "GCER": 0.269828,
+            "WER": 0.403846,
+            "Markup_F1": 0.0,
+            "Bold_F1": 0.0,
+            "Italic_F1": 0.0,
+            "ReadOrderError": 0.0
+          },
+          "details": {
+            "gold_graphemes": 1160,
+            "grapheme_edits": 313,
+            "gold_words": 208,
+            "word_edits": 84,
+            "lines": {
+              "matched": 1,
+              "missing": 0,
+              "extra": 0
+            },
+            "markup_counts": {
+              "bold": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 45
+              },
+              "italic": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 40
+              }
+            },
+            "read_order": {
+              "breaks": 0,
+              "steps": 30
+            },
+            "content_alignment": "page"
+          }
+        },
+        "page_842": {
+          "submitted": true,
+          "scores": {
+            "TextEdit": 0.707249,
+            "GCER": 0.523919,
+            "WER": 0.603077,
+            "Markup_F1": 0.0,
+            "Bold_F1": 0.0,
+            "Italic_F1": 0.0,
+            "ReadOrderError": 0.0
+          },
+          "details": {
+            "gold_graphemes": 1735,
+            "grapheme_edits": 909,
+            "gold_words": 325,
+            "word_edits": 196,
+            "lines": {
+              "matched": 13,
+              "missing": 18,
+              "extra": 0
+            },
+            "markup_counts": {
+              "bold": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 56
+              },
+              "italic": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 88
+              }
+            },
+            "read_order": {
+              "breaks": 0,
+              "steps": 35
+            },
+            "content_alignment": "lines"
+          }
+        }
+      }
+    },
+    "Bengalese-English": {
+      "scores": {
+        "TextEdit": 0.095197,
+        "GCER": 0.1003,
+        "WER": 0.165973,
+        "Markup_F1": 0.0,
+        "Bold_F1": 0.0,
+        "Italic_F1": 0.0,
+        "ReadOrderError": 0.0
+      },
+      "pages": {
+        "page_105": {
+          "submitted": true,
+          "scores": {
+            "TextEdit": 0.094911,
+            "GCER": 0.083976,
+            "WER": 0.159555,
+            "Markup_F1": 0.0,
+            "Bold_F1": 0.0,
+            "Italic_F1": 0.0,
+            "ReadOrderError": 0.0
+          },
+          "details": {
+            "gold_graphemes": 3370,
+            "grapheme_edits": 283,
+            "gold_words": 539,
+            "word_edits": 86,
+            "lines": {
+              "matched": 89,
+              "missing": 0,
+              "extra": 0
+            },
+            "markup_counts": {
+              "bold": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 95
+              },
+              "italic": {
+                "tp": 0,
+                "fp": 1,
+                "fn": 96
+              }
+            },
+            "read_order": {
+              "breaks": 0,
+              "steps": 98
+            },
+            "content_alignment": "lines"
+          }
+        },
+        "page_217": {
+          "submitted": true,
+          "scores": {
+            "TextEdit": 0.085458,
+            "GCER": 0.085458,
+            "WER": 0.145215,
+            "Markup_F1": 0.0,
+            "Bold_F1": 0.0,
+            "Italic_F1": 0.0,
+            "ReadOrderError": 0.0
+          },
+          "details": {
+            "gold_graphemes": 3452,
+            "grapheme_edits": 295,
+            "gold_words": 606,
+            "word_edits": 88,
+            "lines": {
+              "matched": 1,
+              "missing": 0,
+              "extra": 0
+            },
+            "markup_counts": {
+              "bold": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 64
+              },
+              "italic": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 67
+              }
+            },
+            "read_order": {
+              "breaks": 0,
+              "steps": 98
+            },
+            "content_alignment": "page"
+          }
+        },
+        "page_54": {
+          "submitted": true,
+          "scores": {
+            "TextEdit": 0.130422,
+            "GCER": 0.130422,
+            "WER": 0.195896,
+            "Markup_F1": 0.0,
+            "Bold_F1": 0.0,
+            "Italic_F1": 0.0,
+            "ReadOrderError": 0.0
+          },
+          "details": {
+            "gold_graphemes": 3527,
+            "grapheme_edits": 460,
+            "gold_words": 536,
+            "word_edits": 105,
+            "lines": {
+              "matched": 1,
+              "missing": 0,
+              "extra": 0
+            },
+            "markup_counts": {
+              "bold": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 91
+              },
+              "italic": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 89
+              }
+            },
+            "read_order": {
+              "breaks": 0,
+              "steps": 98
+            },
+            "content_alignment": "page"
+          }
+        }
+      }
+    },
+    "Canala-English": {
+      "scores": {
+        "TextEdit": 0.050941,
+        "GCER": 0.036574,
+        "WER": 0.137001,
+        "Markup_F1": 1.0,
+        "Bold_F1": 1.0,
+        "Italic_F1": 1.0,
+        "ReadOrderError": 0.0
+      },
+      "pages": {
+        "page_12": {
+          "submitted": true,
+          "scores": {
+            "TextEdit": 0.048333,
+            "GCER": 0.031568,
+            "WER": 0.139683,
+            "Markup_F1": 1.0,
+            "Bold_F1": 1.0,
+            "Italic_F1": 1.0,
+            "ReadOrderError": 0.0
+          },
+          "details": {
+            "gold_graphemes": 1869,
+            "grapheme_edits": 59,
+            "gold_words": 315,
+            "word_edits": 44,
+            "lines": {
+              "matched": 77,
+              "missing": 1,
+              "extra": 0
+            },
+            "markup_counts": {
+              "bold": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 0
+              },
+              "italic": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 0
+              }
+            },
+            "read_order": {
+              "breaks": 0,
+              "steps": 81
+            },
+            "content_alignment": "lines"
+          }
+        },
+        "page_30": {
+          "submitted": true,
+          "scores": {
+            "TextEdit": 0.050296,
+            "GCER": 0.03633,
+            "WER": 0.112245,
+            "Markup_F1": 1.0,
+            "Bold_F1": 1.0,
+            "Italic_F1": 1.0,
+            "ReadOrderError": 0.0
+          },
+          "details": {
+            "gold_graphemes": 1624,
+            "grapheme_edits": 59,
+            "gold_words": 294,
+            "word_edits": 33,
+            "lines": {
+              "matched": 84,
+              "missing": 1,
+              "extra": 0
+            },
+            "markup_counts": {
+              "bold": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 0
+              },
+              "italic": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 0
+              }
+            },
+            "read_order": {
+              "breaks": 0,
+              "steps": 79
+            },
+            "content_alignment": "lines"
+          }
+        },
+        "page_64": {
+          "submitted": true,
+          "scores": {
+            "TextEdit": 0.053943,
+            "GCER": 0.041801,
+            "WER": 0.157233,
+            "Markup_F1": 1.0,
+            "Bold_F1": 1.0,
+            "Italic_F1": 1.0,
+            "ReadOrderError": 0.0
+          },
+          "details": {
+            "gold_graphemes": 1866,
+            "grapheme_edits": 78,
+            "gold_words": 318,
+            "word_edits": 50,
+            "lines": {
+              "matched": 85,
+              "missing": 1,
+              "extra": 0
+            },
+            "markup_counts": {
+              "bold": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 0
+              },
+              "italic": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 0
+              }
+            },
+            "read_order": {
+              "breaks": 0,
+              "steps": 81
+            },
+            "content_alignment": "lines"
+          }
+        }
+      }
+    },
+    "Chepang-English": {
+      "scores": {
+        "TextEdit": 0.068387,
+        "GCER": 0.048537,
+        "WER": 0.186251,
+        "Markup_F1": 0.0,
+        "Bold_F1": 0.0,
+        "Italic_F1": 0.0,
+        "ReadOrderError": 0.0
+      },
+      "pages": {
+        "page_103": {
+          "submitted": true,
+          "scores": {
+            "TextEdit": 0.065567,
+            "GCER": 0.042812,
+            "WER": 0.183824,
+            "Markup_F1": 0.0,
+            "Bold_F1": 0.0,
+            "Italic_F1": 0.0,
+            "ReadOrderError": 0.0
+          },
+          "details": {
+            "gold_graphemes": 2546,
+            "grapheme_edits": 109,
+            "gold_words": 408,
+            "word_edits": 75,
+            "lines": {
+              "matched": 67,
+              "missing": 1,
+              "extra": 0
+            },
+            "markup_counts": {
+              "bold": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 114
+              },
+              "italic": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 60
+              }
+            },
+            "read_order": {
+              "breaks": 0,
+              "steps": 82
+            },
+            "content_alignment": "lines"
+          }
+        },
+        "page_304": {
+          "submitted": true,
+          "scores": {
+            "TextEdit": 0.04782,
+            "GCER": 0.024047,
+            "WER": 0.102975,
+            "Markup_F1": 0.0,
+            "Bold_F1": 0.0,
+            "Italic_F1": 0.0,
+            "ReadOrderError": 0.0
+          },
+          "details": {
+            "gold_graphemes": 2703,
+            "grapheme_edits": 65,
+            "gold_words": 437,
+            "word_edits": 45,
+            "lines": {
+              "matched": 44,
+              "missing": 1,
+              "extra": 0
+            },
+            "markup_counts": {
+              "bold": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 109
+              },
+              "italic": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 60
+              }
+            },
+            "read_order": {
+              "breaks": 0,
+              "steps": 83
+            },
+            "content_alignment": "lines"
+          }
+        },
+        "page_37": {
+          "submitted": true,
+          "scores": {
+            "TextEdit": 0.088702,
+            "GCER": 0.079845,
+            "WER": 0.278325,
+            "Markup_F1": 0.0,
+            "Bold_F1": 0.0,
+            "Italic_F1": 0.0,
+            "ReadOrderError": 0.0
+          },
+          "details": {
+            "gold_graphemes": 2580,
+            "grapheme_edits": 206,
+            "gold_words": 406,
+            "word_edits": 113,
+            "lines": {
+              "matched": 55,
+              "missing": 0,
+              "extra": 0
+            },
+            "markup_counts": {
+              "bold": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 115
+              },
+              "italic": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 42
+              }
+            },
+            "read_order": {
+              "breaks": 0,
+              "steps": 84
+            },
+            "content_alignment": "lines"
+          }
+        }
+      }
+    },
+    "Chukchi-Russian": {
+      "scores": {
+        "TextEdit": 0.111438,
+        "GCER": 0.113496,
+        "WER": 0.664021,
+        "Markup_F1": 0.0,
+        "Bold_F1": 0.0,
+        "Italic_F1": 0.0,
+        "ReadOrderError": 0.0
+      },
+      "pages": {
+        "page_26": {
+          "submitted": true,
+          "scores": {
+            "TextEdit": 0.106711,
+            "GCER": 0.102389,
+            "WER": 0.587302,
+            "Markup_F1": 0.0,
+            "Bold_F1": 0.0,
+            "Italic_F1": 0.0,
+            "ReadOrderError": 0.0
+          },
+          "details": {
+            "gold_graphemes": 879,
+            "grapheme_edits": 90,
+            "gold_words": 126,
+            "word_edits": 74,
+            "lines": {
+              "matched": 33,
+              "missing": 0,
+              "extra": 0
+            },
+            "markup_counts": {
+              "bold": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 29
+              },
+              "italic": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 12
+              }
+            },
+            "read_order": {
+              "breaks": 0,
+              "steps": 32
+            },
+            "content_alignment": "lines"
+          }
+        },
+        "page_3": {
+          "submitted": true,
+          "scores": {
+            "TextEdit": 0.101206,
+            "GCER": 0.102684,
+            "WER": 0.681416,
+            "Markup_F1": 0.0,
+            "Bold_F1": 0.0,
+            "Italic_F1": 0.0,
+            "ReadOrderError": 0.0
+          },
+          "details": {
+            "gold_graphemes": 857,
+            "grapheme_edits": 88,
+            "gold_words": 113,
+            "word_edits": 77,
+            "lines": {
+              "matched": 28,
+              "missing": 0,
+              "extra": 0
+            },
+            "markup_counts": {
+              "bold": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 39
+              },
+              "italic": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 17
+              }
+            },
+            "read_order": {
+              "breaks": 0,
+              "steps": 32
+            },
+            "content_alignment": "lines"
+          }
+        },
+        "page_48": {
+          "submitted": true,
+          "scores": {
+            "TextEdit": 0.124453,
+            "GCER": 0.13228,
+            "WER": 0.719424,
+            "Markup_F1": 0.0,
+            "Bold_F1": 0.0,
+            "Italic_F1": 0.0,
+            "ReadOrderError": 0.0
+          },
+          "details": {
+            "gold_graphemes": 1013,
+            "grapheme_edits": 134,
+            "gold_words": 139,
+            "word_edits": 100,
+            "lines": {
+              "matched": 34,
+              "missing": 0,
+              "extra": 0
+            },
+            "markup_counts": {
+              "bold": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 38
+              },
+              "italic": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 20
+              }
+            },
+            "read_order": {
+              "breaks": 0,
+              "steps": 33
+            },
+            "content_alignment": "lines"
+          }
+        }
+      }
+    },
+    "Circassian-English-Turkish": {
+      "scores": {
+        "TextEdit": 0.264348,
+        "GCER": 0.267476,
+        "WER": 0.605954,
+        "Markup_F1": 0.0,
+        "Bold_F1": 0.0,
+        "Italic_F1": 0.0,
+        "ReadOrderError": 0.0
+      },
+      "pages": {
+        "page_1": {
+          "submitted": true,
+          "scores": {
+            "TextEdit": 0.310494,
+            "GCER": 0.310494,
+            "WER": 0.640394,
+            "Markup_F1": 0.0,
+            "Bold_F1": 0.0,
+            "Italic_F1": 0.0,
+            "ReadOrderError": 0.0
+          },
+          "details": {
+            "gold_graphemes": 1153,
+            "grapheme_edits": 358,
+            "gold_words": 203,
+            "word_edits": 130,
+            "lines": {
+              "matched": 1,
+              "missing": 0,
+              "extra": 0
+            },
+            "markup_counts": {
+              "bold": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 62
+              },
+              "italic": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 21
+              }
+            },
+            "read_order": {
+              "breaks": 0,
+              "steps": 21
+            },
+            "content_alignment": "page"
+          }
+        },
+        "page_2": {
+          "submitted": true,
+          "scores": {
+            "TextEdit": 0.239617,
+            "GCER": 0.239617,
+            "WER": 0.642857,
+            "Markup_F1": 0.0,
+            "Bold_F1": 0.0,
+            "Italic_F1": 0.0,
+            "ReadOrderError": 0.0
+          },
+          "details": {
+            "gold_graphemes": 939,
+            "grapheme_edits": 225,
+            "gold_words": 182,
+            "word_edits": 117,
+            "lines": {
+              "matched": 1,
+              "missing": 0,
+              "extra": 0
+            },
+            "markup_counts": {
+              "bold": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 3
+              },
+              "italic": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 17
+              }
+            },
+            "read_order": {
+              "breaks": 0,
+              "steps": 20
+            },
+            "content_alignment": "page"
+          }
+        },
+        "page_3": {
+          "submitted": true,
+          "scores": {
+            "TextEdit": 0.242932,
+            "GCER": 0.242932,
+            "WER": 0.532258,
+            "Markup_F1": 0.0,
+            "Bold_F1": 0.0,
+            "Italic_F1": 0.0,
+            "ReadOrderError": 0.0
+          },
+          "details": {
+            "gold_graphemes": 955,
+            "grapheme_edits": 232,
+            "gold_words": 186,
+            "word_edits": 99,
+            "lines": {
+              "matched": 1,
+              "missing": 0,
+              "extra": 0
+            },
+            "markup_counts": {
+              "bold": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 3
+              },
+              "italic": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 17
+              }
+            },
+            "read_order": {
+              "breaks": 0,
+              "steps": 17
+            },
+            "content_alignment": "page"
+          }
+        }
+      }
+    },
+    "Efik-English": {
+      "scores": {
+        "TextEdit": 0.0704,
+        "GCER": 0.037806,
+        "WER": 0.112606,
+        "Markup_F1": 0.0,
+        "Bold_F1": 0.0,
+        "Italic_F1": 0.0,
+        "ReadOrderError": 0.0
+      },
+      "pages": {
+        "page_13": {
+          "submitted": true,
+          "scores": {
+            "TextEdit": 0.0721,
+            "GCER": 0.037166,
+            "WER": 0.096311,
+            "Markup_F1": 0.0,
+            "Bold_F1": 0.0,
+            "Italic_F1": 0.0,
+            "ReadOrderError": 0.0
+          },
+          "details": {
+            "gold_graphemes": 2583,
+            "grapheme_edits": 96,
+            "gold_words": 488,
+            "word_edits": 47,
+            "lines": {
+              "matched": 36,
+              "missing": 2,
+              "extra": 0
+            },
+            "markup_counts": {
+              "bold": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 26
+              },
+              "italic": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 179
+              }
+            },
+            "read_order": {
+              "breaks": 0,
+              "steps": 93
+            },
+            "content_alignment": "lines"
+          }
+        },
+        "page_25": {
+          "submitted": true,
+          "scores": {
+            "TextEdit": 0.036539,
+            "GCER": 0.036539,
+            "WER": 0.121593,
+            "Markup_F1": 0.0,
+            "Bold_F1": 0.0,
+            "Italic_F1": 0.0,
+            "ReadOrderError": 0.0
+          },
+          "details": {
+            "gold_graphemes": 2901,
+            "grapheme_edits": 106,
+            "gold_words": 477,
+            "word_edits": 58,
+            "lines": {
+              "matched": 1,
+              "missing": 0,
+              "extra": 0
+            },
+            "markup_counts": {
+              "bold": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 53
+              },
+              "italic": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 167
+              }
+            },
+            "read_order": {
+              "breaks": 0,
+              "steps": 100
+            },
+            "content_alignment": "page"
+          }
+        },
+        "page_32": {
+          "submitted": true,
+          "scores": {
+            "TextEdit": 0.039677,
+            "GCER": 0.039677,
+            "WER": 0.120805,
+            "Markup_F1": 0.0,
+            "Bold_F1": 0.0,
+            "Italic_F1": 0.0,
+            "ReadOrderError": 0.0
+          },
+          "details": {
+            "gold_graphemes": 2848,
+            "grapheme_edits": 113,
+            "gold_words": 447,
+            "word_edits": 54,
+            "lines": {
+              "matched": 1,
+              "missing": 0,
+              "extra": 0
+            },
+            "markup_counts": {
+              "bold": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 32
+              },
+              "italic": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 121
+              }
+            },
+            "read_order": {
+              "breaks": 0,
+              "steps": 102
+            },
+            "content_alignment": "page"
+          }
+        }
+      }
+    },
+    "Evenki-Russian": {
+      "scores": {
+        "TextEdit": 0.130422,
+        "GCER": 0.134145,
+        "WER": 0.475239,
+        "Markup_F1": 0.0,
+        "Bold_F1": 0.0,
+        "Italic_F1": 0.0,
+        "ReadOrderError": 0.021904
+      },
+      "pages": {
+        "page_1": {
+          "submitted": true,
+          "scores": {
+            "TextEdit": 0.080106,
+            "GCER": 0.080106,
+            "WER": 0.412301,
+            "Markup_F1": 0.0,
+            "Bold_F1": 0.0,
+            "Italic_F1": 0.0,
+            "ReadOrderError": 0.0
+          },
+          "details": {
+            "gold_graphemes": 2634,
+            "grapheme_edits": 211,
+            "gold_words": 439,
+            "word_edits": 181,
+            "lines": {
+              "matched": 1,
+              "missing": 0,
+              "extra": 0
+            },
+            "markup_counts": {
+              "bold": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 107
+              },
+              "italic": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 211
+              }
+            },
+            "read_order": {
+              "breaks": 0,
+              "steps": 101
+            },
+            "content_alignment": "page"
+          }
+        },
+        "page_2": {
+          "submitted": true,
+          "scores": {
+            "TextEdit": 0.195761,
+            "GCER": 0.223117,
+            "WER": 0.544554,
+            "Markup_F1": 0.0,
+            "Bold_F1": 0.0,
+            "Italic_F1": 0.0,
+            "ReadOrderError": 0.036585
+          },
+          "details": {
+            "gold_graphemes": 2111,
+            "grapheme_edits": 471,
+            "gold_words": 303,
+            "word_edits": 165,
+            "lines": {
+              "matched": 1,
+              "missing": 0,
+              "extra": 0
+            },
+            "markup_counts": {
+              "bold": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 107
+              },
+              "italic": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 114
+              }
+            },
+            "read_order": {
+              "breaks": 3,
+              "steps": 82
+            },
+            "content_alignment": "page"
+          }
+        },
+        "page_3": {
+          "submitted": true,
+          "scores": {
+            "TextEdit": 0.115399,
+            "GCER": 0.116433,
+            "WER": 0.491443,
+            "Markup_F1": 0.0,
+            "Bold_F1": 0.0,
+            "Italic_F1": 0.0,
+            "ReadOrderError": 0.029126
+          },
+          "details": {
+            "gold_graphemes": 2568,
+            "grapheme_edits": 299,
+            "gold_words": 409,
+            "word_edits": 201,
+            "lines": {
+              "matched": 1,
+              "missing": 0,
+              "extra": 0
+            },
+            "markup_counts": {
+              "bold": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 83
+              },
+              "italic": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 207
+              }
+            },
+            "read_order": {
+              "breaks": 3,
+              "steps": 103
+            },
+            "content_alignment": "page"
+          }
+        }
+      }
+    },
+    "Georgian-Russian": {
+      "scores": {
+        "TextEdit": 0.412783,
+        "GCER": 0.412753,
+        "WER": 0.751304,
+        "Markup_F1": 0.0,
+        "Bold_F1": 0.0,
+        "Italic_F1": 0.0,
+        "ReadOrderError": 0.045382
+      },
+      "pages": {
+        "page_116": {
+          "submitted": true,
+          "scores": {
+            "TextEdit": 0.410304,
+            "GCER": 0.410304,
+            "WER": 0.746032,
+            "Markup_F1": 0.0,
+            "Bold_F1": 0.0,
+            "Italic_F1": 0.0,
+            "ReadOrderError": 0.0625
+          },
+          "details": {
+            "gold_graphemes": 1611,
+            "grapheme_edits": 661,
+            "gold_words": 189,
+            "word_edits": 141,
+            "lines": {
+              "matched": 1,
+              "missing": 0,
+              "extra": 0
+            },
+            "markup_counts": {
+              "bold": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 56
+              },
+              "italic": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 15
+              }
+            },
+            "read_order": {
+              "breaks": 5,
+              "steps": 80
+            },
+            "content_alignment": "page"
+          }
+        },
+        "page_303": {
+          "submitted": true,
+          "scores": {
+            "TextEdit": 0.439421,
+            "GCER": 0.439421,
+            "WER": 0.781609,
+            "Markup_F1": 0.0,
+            "Bold_F1": 0.0,
+            "Italic_F1": 1.0,
+            "ReadOrderError": 0.0375
+          },
+          "details": {
+            "gold_graphemes": 1659,
+            "grapheme_edits": 729,
+            "gold_words": 174,
+            "word_edits": 136,
+            "lines": {
+              "matched": 1,
+              "missing": 0,
+              "extra": 0
+            },
+            "markup_counts": {
+              "bold": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 48
+              },
+              "italic": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 0
+              }
+            },
+            "read_order": {
+              "breaks": 3,
+              "steps": 80
+            },
+            "content_alignment": "page"
+          }
+        },
+        "page_37": {
+          "submitted": true,
+          "scores": {
+            "TextEdit": 0.388623,
+            "GCER": 0.388623,
+            "WER": 0.731132,
+            "Markup_F1": 0.0,
+            "Bold_F1": 0.0,
+            "Italic_F1": 0.0,
+            "ReadOrderError": 0.036145
+          },
+          "details": {
+            "gold_graphemes": 1670,
+            "grapheme_edits": 649,
+            "gold_words": 212,
+            "word_edits": 155,
+            "lines": {
+              "matched": 1,
+              "missing": 0,
+              "extra": 0
+            },
+            "markup_counts": {
+              "bold": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 60
+              },
+              "italic": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 15
+              }
+            },
+            "read_order": {
+              "breaks": 3,
+              "steps": 83
+            },
+            "content_alignment": "page"
+          }
+        }
+      }
+    },
+    "Gojri-English-Hindi": {
+      "scores": {
+        "TextEdit": 0.037317,
+        "GCER": 0.018037,
+        "WER": 0.05277,
+        "Markup_F1": 0.0,
+        "Bold_F1": 0.0,
+        "Italic_F1": 1.0,
+        "ReadOrderError": 0.0
+      },
+      "pages": {
+        "page_275": {
+          "submitted": true,
+          "scores": {
+            "TextEdit": 0.035809,
+            "GCER": 0.036893,
+            "WER": 0.052632,
+            "Markup_F1": 0.0,
+            "Bold_F1": 0.0,
+            "Italic_F1": 1.0,
+            "ReadOrderError": 0.0
+          },
+          "details": {
+            "gold_graphemes": 1545,
+            "grapheme_edits": 57,
+            "gold_words": 133,
+            "word_edits": 7,
+            "lines": {
+              "matched": 29,
+              "missing": 0,
+              "extra": 0
+            },
+            "markup_counts": {
+              "bold": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 10
+              },
+              "italic": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 0
+              }
+            },
+            "read_order": {
+              "breaks": 0,
+              "steps": 30
+            },
+            "content_alignment": "lines"
+          }
+        },
+        "page_32": {
+          "submitted": true,
+          "scores": {
+            "TextEdit": 0.037453,
+            "GCER": 0.007128,
+            "WER": 0.056604,
+            "Markup_F1": 0.0,
+            "Bold_F1": 0.0,
+            "Italic_F1": 1.0,
+            "ReadOrderError": 0.0
+          },
+          "details": {
+            "gold_graphemes": 1403,
+            "grapheme_edits": 10,
+            "gold_words": 106,
+            "word_edits": 6,
+            "lines": {
+              "matched": 29,
+              "missing": 1,
+              "extra": 0
+            },
+            "markup_counts": {
+              "bold": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 1
+              },
+              "italic": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 0
+              }
+            },
+            "read_order": {
+              "breaks": 0,
+              "steps": 28
+            },
+            "content_alignment": "lines"
+          }
+        },
+        "page_76": {
+          "submitted": true,
+          "scores": {
+            "TextEdit": 0.038637,
+            "GCER": 0.00838,
+            "WER": 0.05,
+            "Markup_F1": 1.0,
+            "Bold_F1": 1.0,
+            "Italic_F1": 1.0,
+            "ReadOrderError": 0.0
+          },
+          "details": {
+            "gold_graphemes": 1432,
+            "grapheme_edits": 12,
+            "gold_words": 140,
+            "word_edits": 7,
+            "lines": {
+              "matched": 29,
+              "missing": 1,
+              "extra": 0
+            },
+            "markup_counts": {
+              "bold": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 0
+              },
+              "italic": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 0
+              }
+            },
+            "read_order": {
+              "breaks": 0,
+              "steps": 28
+            },
+            "content_alignment": "lines"
+          }
+        }
+      }
+    },
+    "Greek-English": {
+      "scores": {
+        "TextEdit": 0.036952,
+        "GCER": 0.045783,
+        "WER": 0.207456,
+        "Markup_F1": 0.0,
+        "Bold_F1": 0.0,
+        "Italic_F1": 0.0,
+        "ReadOrderError": 0.0
+      },
+      "pages": {
+        "page_302": {
+          "submitted": true,
+          "scores": {
+            "TextEdit": 0.036403,
+            "GCER": 0.027027,
+            "WER": 0.13289,
+            "Markup_F1": 0.0,
+            "Bold_F1": 0.0,
+            "Italic_F1": 0.0,
+            "ReadOrderError": 0.0
+          },
+          "details": {
+            "gold_graphemes": 3478,
+            "grapheme_edits": 94,
+            "gold_words": 602,
+            "word_edits": 80,
+            "lines": {
+              "matched": 62,
+              "missing": 1,
+              "extra": 0
+            },
+            "markup_counts": {
+              "bold": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 96
+              },
+              "italic": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 74
+              }
+            },
+            "read_order": {
+              "breaks": 0,
+              "steps": 110
+            },
+            "content_alignment": "lines"
+          }
+        },
+        "page_38": {
+          "submitted": true,
+          "scores": {
+            "TextEdit": 0.073569,
+            "GCER": 0.073569,
+            "WER": 0.303142,
+            "Markup_F1": 0.0,
+            "Bold_F1": 0.0,
+            "Italic_F1": 0.0,
+            "ReadOrderError": 0.0
+          },
+          "details": {
+            "gold_graphemes": 3670,
+            "grapheme_edits": 270,
+            "gold_words": 541,
+            "word_edits": 164,
+            "lines": {
+              "matched": 1,
+              "missing": 0,
+              "extra": 0
+            },
+            "markup_counts": {
+              "bold": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 84
+              },
+              "italic": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 15
+              }
+            },
+            "read_order": {
+              "breaks": 0,
+              "steps": 109
+            },
+            "content_alignment": "page"
+          }
+        },
+        "page_451": {
+          "submitted": true,
+          "scores": {
+            "TextEdit": 0.034911,
+            "GCER": 0.034911,
+            "WER": 0.194231,
+            "Markup_F1": 0.0,
+            "Bold_F1": 0.0,
+            "Italic_F1": 0.0,
+            "ReadOrderError": 0.0
+          },
+          "details": {
+            "gold_graphemes": 3380,
+            "grapheme_edits": 118,
+            "gold_words": 520,
+            "word_edits": 101,
+            "lines": {
+              "matched": 1,
+              "missing": 0,
+              "extra": 0
+            },
+            "markup_counts": {
+              "bold": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 50
+              },
+              "italic": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 15
+              }
+            },
+            "read_order": {
+              "breaks": 0,
+              "steps": 108
+            },
+            "content_alignment": "page"
+          }
+        }
+      }
+    },
+    "Gujarati-English": {
+      "scores": {
+        "TextEdit": 0.182061,
+        "GCER": 0.1302,
+        "WER": 0.298475,
+        "Markup_F1": 0.0,
+        "Bold_F1": 0.0,
+        "Italic_F1": 0.0,
+        "ReadOrderError": 0.0
+      },
+      "pages": {
+        "page_50": {
+          "submitted": true,
+          "scores": {
+            "TextEdit": 0.184856,
+            "GCER": 0.149972,
+            "WER": 0.381098,
+            "Markup_F1": 0.0,
+            "Bold_F1": 0.0,
+            "Italic_F1": 0.0,
+            "ReadOrderError": 0.0
+          },
+          "details": {
+            "gold_graphemes": 1787,
+            "grapheme_edits": 268,
+            "gold_words": 328,
+            "word_edits": 125,
+            "lines": {
+              "matched": 43,
+              "missing": 1,
+              "extra": 0
+            },
+            "markup_counts": {
+              "bold": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 47
+              },
+              "italic": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 66
+              }
+            },
+            "read_order": {
+              "breaks": 0,
+              "steps": 70
+            },
+            "content_alignment": "lines"
+          }
+        },
+        "page_500": {
+          "submitted": true,
+          "scores": {
+            "TextEdit": 0.110687,
+            "GCER": 0.110687,
+            "WER": 0.25256,
+            "Markup_F1": 0.0,
+            "Bold_F1": 0.0,
+            "Italic_F1": 0.0,
+            "ReadOrderError": 0.0
+          },
+          "details": {
+            "gold_graphemes": 1834,
+            "grapheme_edits": 203,
+            "gold_words": 293,
+            "word_edits": 74,
+            "lines": {
+              "matched": 1,
+              "missing": 0,
+              "extra": 0
+            },
+            "markup_counts": {
+              "bold": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 38
+              },
+              "italic": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 45
+              }
+            },
+            "read_order": {
+              "breaks": 0,
+              "steps": 70
+            },
+            "content_alignment": "page"
+          }
+        },
+        "page_866": {
+          "submitted": true,
+          "scores": {
+            "TextEdit": 0.13046,
+            "GCER": 0.13046,
+            "WER": 0.252525,
+            "Markup_F1": 0.0,
+            "Bold_F1": 0.0,
+            "Italic_F1": 0.0,
+            "ReadOrderError": 0.0
+          },
+          "details": {
+            "gold_graphemes": 1740,
+            "grapheme_edits": 227,
+            "gold_words": 297,
+            "word_edits": 75,
+            "lines": {
+              "matched": 1,
+              "missing": 0,
+              "extra": 0
+            },
+            "markup_counts": {
+              "bold": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 48
+              },
+              "italic": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 40
+              }
+            },
+            "read_order": {
+              "breaks": 0,
+              "steps": 70
+            },
+            "content_alignment": "page"
+          }
+        }
+      }
+    },
+    "Iñupiatun Eskimo-English": {
+      "scores": {
+        "TextEdit": 0.06134,
+        "GCER": 0.026038,
+        "WER": 0.079268,
+        "Markup_F1": 0.0,
+        "Bold_F1": 0.0,
+        "Italic_F1": 0.0,
+        "ReadOrderError": 0.0
+      },
+      "pages": {
+        "page_201": {
+          "submitted": true,
+          "scores": {
+            "TextEdit": 0.065738,
+            "GCER": 0.032087,
+            "WER": 0.081862,
+            "Markup_F1": 0.0,
+            "Bold_F1": 0.0,
+            "Italic_F1": 0.0,
+            "ReadOrderError": 0.0
+          },
+          "details": {
+            "gold_graphemes": 3958,
+            "grapheme_edits": 127,
+            "gold_words": 623,
+            "word_edits": 51,
+            "lines": {
+              "matched": 71,
+              "missing": 4,
+              "extra": 0
+            },
+            "markup_counts": {
+              "bold": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 118
+              },
+              "italic": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 93
+              }
+            },
+            "read_order": {
+              "breaks": 0,
+              "steps": 109
+            },
+            "content_alignment": "lines"
+          }
+        },
+        "page_206": {
+          "submitted": true,
+          "scores": {
+            "TextEdit": 0.073727,
+            "GCER": 0.027506,
+            "WER": 0.072333,
+            "Markup_F1": 0.0,
+            "Bold_F1": 0.0,
+            "Italic_F1": 0.0,
+            "ReadOrderError": 0.0
+          },
+          "details": {
+            "gold_graphemes": 3890,
+            "grapheme_edits": 107,
+            "gold_words": 553,
+            "word_edits": 40,
+            "lines": {
+              "matched": 64,
+              "missing": 4,
+              "extra": 0
+            },
+            "markup_counts": {
+              "bold": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 96
+              },
+              "italic": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 77
+              }
+            },
+            "read_order": {
+              "breaks": 0,
+              "steps": 109
+            },
+            "content_alignment": "lines"
+          }
+        },
+        "page_42": {
+          "submitted": true,
+          "scores": {
+            "TextEdit": 0.04483,
+            "GCER": 0.018931,
+            "WER": 0.082803,
+            "Markup_F1": 0.0,
+            "Bold_F1": 0.0,
+            "Italic_F1": 0.0,
+            "ReadOrderError": 0.0
+          },
+          "details": {
+            "gold_graphemes": 4173,
+            "grapheme_edits": 79,
+            "gold_words": 628,
+            "word_edits": 52,
+            "lines": {
+              "matched": 69,
+              "missing": 2,
+              "extra": 0
+            },
+            "markup_counts": {
+              "bold": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 146
+              },
+              "italic": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 117
+              }
+            },
+            "read_order": {
+              "breaks": 0,
+              "steps": 109
+            },
+            "content_alignment": "lines"
+          }
+        }
+      }
+    },
+    "Japanese-English": {
+      "scores": {
+        "TextEdit": 0.051984,
+        "GCER": 0.033678,
+        "WER": 0.135918,
+        "Markup_F1": 0.0,
+        "Bold_F1": 0.0,
+        "Italic_F1": 0.0,
+        "ReadOrderError": 0.0
+      },
+      "pages": {
+        "page_137": {
+          "submitted": true,
+          "scores": {
+            "TextEdit": 0.035228,
+            "GCER": 0.035228,
+            "WER": 0.115723,
+            "Markup_F1": 0.0,
+            "Bold_F1": 0.0,
+            "Italic_F1": 0.0,
+            "ReadOrderError": 0.0
+          },
+          "details": {
+            "gold_graphemes": 4116,
+            "grapheme_edits": 145,
+            "gold_words": 795,
+            "word_edits": 92,
+            "lines": {
+              "matched": 1,
+              "missing": 0,
+              "extra": 0
+            },
+            "markup_counts": {
+              "bold": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 140
+              },
+              "italic": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 97
+              }
+            },
+            "read_order": {
+              "breaks": 0,
+              "steps": 129
+            },
+            "content_alignment": "page"
+          }
+        },
+        "page_351": {
+          "submitted": true,
+          "scores": {
+            "TextEdit": 0.046887,
+            "GCER": 0.026429,
+            "WER": 0.13875,
+            "Markup_F1": 0.0,
+            "Bold_F1": 0.0,
+            "Italic_F1": 0.0,
+            "ReadOrderError": 0.0
+          },
+          "details": {
+            "gold_graphemes": 4427,
+            "grapheme_edits": 117,
+            "gold_words": 800,
+            "word_edits": 111,
+            "lines": {
+              "matched": 60,
+              "missing": 1,
+              "extra": 0
+            },
+            "markup_counts": {
+              "bold": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 134
+              },
+              "italic": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 107
+              }
+            },
+            "read_order": {
+              "breaks": 0,
+              "steps": 129
+            },
+            "content_alignment": "lines"
+          }
+        },
+        "page_419": {
+          "submitted": true,
+          "scores": {
+            "TextEdit": 0.057104,
+            "GCER": 0.039638,
+            "WER": 0.154255,
+            "Markup_F1": 0.0,
+            "Bold_F1": 0.0,
+            "Italic_F1": 0.0,
+            "ReadOrderError": 0.0
+          },
+          "details": {
+            "gold_graphemes": 4314,
+            "grapheme_edits": 171,
+            "gold_words": 752,
+            "word_edits": 116,
+            "lines": {
+              "matched": 63,
+              "missing": 1,
+              "extra": 0
+            },
+            "markup_counts": {
+              "bold": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 50
+              },
+              "italic": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 111
+              }
+            },
+            "read_order": {
+              "breaks": 0,
+              "steps": 128
+            },
+            "content_alignment": "lines"
+          }
+        }
+      }
+    },
+    "Kashmiri-English": {
+      "scores": {
+        "TextEdit": 0.430263,
+        "GCER": 0.429756,
+        "WER": 0.571678,
+        "Markup_F1": 0.0,
+        "Bold_F1": 0.0,
+        "Italic_F1": 0.0,
+        "ReadOrderError": 0.625
+      },
+      "pages": {
+        "page_14": {
+          "submitted": true,
+          "scores": {
+            "TextEdit": 0.706001,
+            "GCER": 0.706001,
+            "WER": 0.861111,
+            "Markup_F1": 1.0,
+            "Bold_F1": 1.0,
+            "Italic_F1": 1.0,
+            "ReadOrderError": 0.0
+          },
+          "details": {
+            "gold_graphemes": 1483,
+            "grapheme_edits": 1047,
+            "gold_words": 216,
+            "word_edits": 186,
+            "lines": {
+              "matched": 1,
+              "missing": 0,
+              "extra": 0
+            },
+            "markup_counts": {
+              "bold": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 0
+              },
+              "italic": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 0
+              }
+            },
+            "read_order": {
+              "breaks": 0,
+              "steps": 58
+            },
+            "content_alignment": "page"
+          }
+        },
+        "page_39": {
+          "submitted": true,
+          "scores": {
+            "TextEdit": 0.286842,
+            "GCER": 0.286842,
+            "WER": 0.373626,
+            "Markup_F1": 0.0,
+            "Bold_F1": 0.0,
+            "Italic_F1": 0.0,
+            "ReadOrderError": 0.875
+          },
+          "details": {
+            "gold_graphemes": 1520,
+            "grapheme_edits": 436,
+            "gold_words": 182,
+            "word_edits": 68,
+            "lines": {
+              "matched": 1,
+              "missing": 0,
+              "extra": 0
+            },
+            "markup_counts": {
+              "bold": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 71
+              },
+              "italic": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 20
+              }
+            },
+            "read_order": {
+              "breaks": 56,
+              "steps": 64
+            },
+            "content_alignment": "page_reordered"
+          }
+        },
+        "page_71": {
+          "submitted": true,
+          "scores": {
+            "TextEdit": 0.297945,
+            "GCER": 0.297945,
+            "WER": 0.41954,
+            "Markup_F1": 0.0,
+            "Bold_F1": 0.0,
+            "Italic_F1": 0.0,
+            "ReadOrderError": 1.0
+          },
+          "details": {
+            "gold_graphemes": 1460,
+            "grapheme_edits": 435,
+            "gold_words": 174,
+            "word_edits": 73,
+            "lines": {
+              "matched": 1,
+              "missing": 0,
+              "extra": 0
+            },
+            "markup_counts": {
+              "bold": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 47
+              },
+              "italic": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 30
+              }
+            },
+            "read_order": {
+              "breaks": 80,
+              "steps": 60
+            },
+            "content_alignment": "page_reordered"
+          }
+        }
+      }
+    },
+    "Khmer-English": {
+      "scores": {
+        "TextEdit": 0.982238,
+        "GCER": 0.471383,
+        "WER": 0.493771,
+        "Markup_F1": 0.0,
+        "Bold_F1": 0.0,
+        "Italic_F1": 1.0,
+        "ReadOrderError": 0.333333
+      },
+      "pages": {
+        "page_116": {
+          "submitted": true,
+          "scores": {
+            "TextEdit": 1.0,
+            "GCER": 1.0,
+            "WER": 1.0,
+            "Markup_F1": 0.0,
+            "Bold_F1": 0.0,
+            "Italic_F1": 1.0,
+            "ReadOrderError": 1.0
+          },
+          "details": {
+            "gold_graphemes": 1785,
+            "grapheme_edits": 1785,
+            "gold_words": 310,
+            "word_edits": 310,
+            "lines": {
+              "matched": 0,
+              "missing": 91,
+              "extra": 0
+            },
+            "markup_counts": {
+              "bold": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 62
+              },
+              "italic": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 0
+              }
+            },
+            "read_order": {
+              "breaks": 1,
+              "steps": 1
+            },
+            "content_alignment": "lines"
+          }
+        },
+        "page_143": {
+          "submitted": true,
+          "scores": {
+            "TextEdit": 0.17618,
+            "GCER": 0.17618,
+            "WER": 0.21875,
+            "Markup_F1": 0.0,
+            "Bold_F1": 0.0,
+            "Italic_F1": 1.0,
+            "ReadOrderError": 0.0
+          },
+          "details": {
+            "gold_graphemes": 1822,
+            "grapheme_edits": 321,
+            "gold_words": 320,
+            "word_edits": 70,
+            "lines": {
+              "matched": 1,
+              "missing": 0,
+              "extra": 0
+            },
+            "markup_counts": {
+              "bold": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 57
+              },
+              "italic": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 0
+              }
+            },
+            "read_order": {
+              "breaks": 0,
+              "steps": 85
+            },
+            "content_alignment": "page"
+          }
+        },
+        "page_8": {
+          "submitted": true,
+          "scores": {
+            "TextEdit": 0.171956,
+            "GCER": 0.171956,
+            "WER": 0.221344,
+            "Markup_F1": 1.0,
+            "Bold_F1": 1.0,
+            "Italic_F1": 1.0,
+            "ReadOrderError": 0.0
+          },
+          "details": {
+            "gold_graphemes": 1355,
+            "grapheme_edits": 233,
+            "gold_words": 253,
+            "word_edits": 56,
+            "lines": {
+              "matched": 1,
+              "missing": 0,
+              "extra": 0
+            },
+            "markup_counts": {
+              "bold": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 0
+              },
+              "italic": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 0
+              }
+            },
+            "read_order": {
+              "breaks": 0,
+              "steps": 67
+            },
+            "content_alignment": "page"
+          }
+        }
+      }
+    },
+    "Malay-English": {
+      "scores": {
+        "TextEdit": 0.074909,
+        "GCER": 0.090862,
+        "WER": 0.270531,
+        "Markup_F1": 0.0,
+        "Bold_F1": 0.0,
+        "Italic_F1": 1.0,
+        "ReadOrderError": 0.0
+      },
+      "pages": {
+        "page_250": {
+          "submitted": true,
+          "scores": {
+            "TextEdit": 0.098708,
+            "GCER": 0.098708,
+            "WER": 0.273239,
+            "Markup_F1": 0.0,
+            "Bold_F1": 0.0,
+            "Italic_F1": 1.0,
+            "ReadOrderError": 0.0
+          },
+          "details": {
+            "gold_graphemes": 1935,
+            "grapheme_edits": 191,
+            "gold_words": 355,
+            "word_edits": 97,
+            "lines": {
+              "matched": 1,
+              "missing": 0,
+              "extra": 0
+            },
+            "markup_counts": {
+              "bold": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 73
+              },
+              "italic": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 0
+              }
+            },
+            "read_order": {
+              "breaks": 0,
+              "steps": 68
+            },
+            "content_alignment": "page"
+          }
+        },
+        "page_315": {
+          "submitted": true,
+          "scores": {
+            "TextEdit": 0.110577,
+            "GCER": 0.110577,
+            "WER": 0.310241,
+            "Markup_F1": 0.0,
+            "Bold_F1": 0.0,
+            "Italic_F1": 1.0,
+            "ReadOrderError": 0.0
+          },
+          "details": {
+            "gold_graphemes": 1872,
+            "grapheme_edits": 207,
+            "gold_words": 332,
+            "word_edits": 103,
+            "lines": {
+              "matched": 1,
+              "missing": 0,
+              "extra": 0
+            },
+            "markup_counts": {
+              "bold": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 61
+              },
+              "italic": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 0
+              }
+            },
+            "read_order": {
+              "breaks": 0,
+              "steps": 69
+            },
+            "content_alignment": "page"
+          }
+        },
+        "page_404": {
+          "submitted": true,
+          "scores": {
+            "TextEdit": 0.073918,
+            "GCER": 0.064286,
+            "WER": 0.229885,
+            "Markup_F1": 0.0,
+            "Bold_F1": 0.0,
+            "Italic_F1": 1.0,
+            "ReadOrderError": 0.0
+          },
+          "details": {
+            "gold_graphemes": 1960,
+            "grapheme_edits": 126,
+            "gold_words": 348,
+            "word_edits": 80,
+            "lines": {
+              "matched": 60,
+              "missing": 0,
+              "extra": 0
+            },
+            "markup_counts": {
+              "bold": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 47
+              },
+              "italic": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 0
+              }
+            },
+            "read_order": {
+              "breaks": 0,
+              "steps": 70
+            },
+            "content_alignment": "lines"
+          }
+        }
+      }
+    },
+    "Na-English-Chinese-French": {
+      "scores": {
+        "TextEdit": 0.290509,
+        "GCER": 0.469534,
+        "WER": 0.323651,
+        "Markup_F1": 0.0,
+        "Bold_F1": 0.0,
+        "Italic_F1": 0.0,
+        "ReadOrderError": 0.0
+      },
+      "pages": {
+        "page_186": {
+          "submitted": true,
+          "scores": {
+            "TextEdit": 0.183977,
+            "GCER": 0.187297,
+            "WER": 0.403433,
+            "Markup_F1": 0.0,
+            "Bold_F1": 0.0,
+            "Italic_F1": 0.0,
+            "ReadOrderError": 0.0
+          },
+          "details": {
+            "gold_graphemes": 2771,
+            "grapheme_edits": 519,
+            "gold_words": 466,
+            "word_edits": 188,
+            "lines": {
+              "matched": 1,
+              "missing": 0,
+              "extra": 0
+            },
+            "markup_counts": {
+              "bold": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 22
+              },
+              "italic": {
+                "tp": 0,
+                "fp": 3,
+                "fn": 0
+              }
+            },
+            "read_order": {
+              "breaks": 0,
+              "steps": 84
+            },
+            "content_alignment": "page"
+          }
+        },
+        "page_19": {
+          "submitted": true,
+          "scores": {
+            "TextEdit": 0.096633,
+            "GCER": 0.096633,
+            "WER": 0.264414,
+            "Markup_F1": 0.0,
+            "Bold_F1": 0.0,
+            "Italic_F1": 1.0,
+            "ReadOrderError": 0.0
+          },
+          "details": {
+            "gold_graphemes": 2970,
+            "grapheme_edits": 287,
+            "gold_words": 503,
+            "word_edits": 133,
+            "lines": {
+              "matched": 1,
+              "missing": 0,
+              "extra": 0
+            },
+            "markup_counts": {
+              "bold": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 8
+              },
+              "italic": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 0
+              }
+            },
+            "read_order": {
+              "breaks": 0,
+              "steps": 85
+            },
+            "content_alignment": "page"
+          }
+        },
+        "page_321": {
+          "submitted": true,
+          "scores": {
+            "TextEdit": 0.590917,
+            "GCER": 1.146079,
+            "WER": 0.308176,
+            "Markup_F1": 0.0,
+            "Bold_F1": 0.0,
+            "Italic_F1": 0.0,
+            "ReadOrderError": 0.0
+          },
+          "details": {
+            "gold_graphemes": 2793,
+            "grapheme_edits": 3201,
+            "gold_words": 477,
+            "word_edits": 147,
+            "lines": {
+              "matched": 1,
+              "missing": 0,
+              "extra": 0
+            },
+            "markup_counts": {
+              "bold": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 14
+              },
+              "italic": {
+                "tp": 0,
+                "fp": 5,
+                "fn": 0
+              }
+            },
+            "read_order": {
+              "breaks": 0,
+              "steps": 83
+            },
+            "content_alignment": "page"
+          }
+        }
+      }
+    },
+    "Nahuatl-French": {
+      "scores": {
+        "TextEdit": 0.024867,
+        "GCER": 0.02486,
+        "WER": 0.109812,
+        "Markup_F1": 0.0,
+        "Bold_F1": 0.0,
+        "Italic_F1": 0.0,
+        "ReadOrderError": 0.0
+      },
+      "pages": {
+        "page_244": {
+          "submitted": true,
+          "scores": {
+            "TextEdit": 0.026002,
+            "GCER": 0.026002,
+            "WER": 0.110448,
+            "Markup_F1": 0.0,
+            "Bold_F1": 0.0,
+            "Italic_F1": 0.0,
+            "ReadOrderError": 0.0
+          },
+          "details": {
+            "gold_graphemes": 4615,
+            "grapheme_edits": 120,
+            "gold_words": 670,
+            "word_edits": 74,
+            "lines": {
+              "matched": 1,
+              "missing": 0,
+              "extra": 0
+            },
+            "markup_counts": {
+              "bold": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 32
+              },
+              "italic": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 159
+              }
+            },
+            "read_order": {
+              "breaks": 0,
+              "steps": 100
+            },
+            "content_alignment": "page"
+          }
+        },
+        "page_74": {
+          "submitted": true,
+          "scores": {
+            "TextEdit": 0.023102,
+            "GCER": 0.023102,
+            "WER": 0.102418,
+            "Markup_F1": 0.0,
+            "Bold_F1": 0.0,
+            "Italic_F1": 0.0,
+            "ReadOrderError": 0.0
+          },
+          "details": {
+            "gold_graphemes": 4545,
+            "grapheme_edits": 105,
+            "gold_words": 703,
+            "word_edits": 72,
+            "lines": {
+              "matched": 1,
+              "missing": 0,
+              "extra": 0
+            },
+            "markup_counts": {
+              "bold": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 32
+              },
+              "italic": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 128
+              }
+            },
+            "read_order": {
+              "breaks": 0,
+              "steps": 100
+            },
+            "content_alignment": "page"
+          }
+        },
+        "page_75": {
+          "submitted": true,
+          "scores": {
+            "TextEdit": 0.025497,
+            "GCER": 0.025497,
+            "WER": 0.117845,
+            "Markup_F1": 0.0,
+            "Bold_F1": 0.0,
+            "Italic_F1": 0.0,
+            "ReadOrderError": 0.0
+          },
+          "details": {
+            "gold_graphemes": 4275,
+            "grapheme_edits": 109,
+            "gold_words": 594,
+            "word_edits": 70,
+            "lines": {
+              "matched": 1,
+              "missing": 0,
+              "extra": 0
+            },
+            "markup_counts": {
+              "bold": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 39
+              },
+              "italic": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 123
+              }
+            },
+            "read_order": {
+              "breaks": 0,
+              "steps": 100
+            },
+            "content_alignment": "page"
+          }
+        }
+      }
+    },
+    "Punjabi-English": {
+      "scores": {
+        "TextEdit": 0.142594,
+        "GCER": 0.142779,
+        "WER": 0.3191,
+        "Markup_F1": 0.0,
+        "Bold_F1": 0.0,
+        "Italic_F1": 0.0,
+        "ReadOrderError": 0.019031
+      },
+      "pages": {
+        "page_114": {
+          "submitted": true,
+          "scores": {
+            "TextEdit": 0.154361,
+            "GCER": 0.154361,
+            "WER": 0.338562,
+            "Markup_F1": 0.0,
+            "Bold_F1": 0.0,
+            "Italic_F1": 0.0,
+            "ReadOrderError": 0.021277
+          },
+          "details": {
+            "gold_graphemes": 3738,
+            "grapheme_edits": 577,
+            "gold_words": 765,
+            "word_edits": 259,
+            "lines": {
+              "matched": 1,
+              "missing": 0,
+              "extra": 0
+            },
+            "markup_counts": {
+              "bold": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 107
+              },
+              "italic": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 128
+              }
+            },
+            "read_order": {
+              "breaks": 3,
+              "steps": 141
+            },
+            "content_alignment": "page"
+          }
+        },
+        "page_28": {
+          "submitted": true,
+          "scores": {
+            "TextEdit": 0.15496,
+            "GCER": 0.15496,
+            "WER": 0.335655,
+            "Markup_F1": 0.0,
+            "Bold_F1": 0.0,
+            "Italic_F1": 0.0,
+            "ReadOrderError": 0.021429
+          },
+          "details": {
+            "gold_graphemes": 3659,
+            "grapheme_edits": 567,
+            "gold_words": 718,
+            "word_edits": 241,
+            "lines": {
+              "matched": 1,
+              "missing": 0,
+              "extra": 0
+            },
+            "markup_counts": {
+              "bold": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 111
+              },
+              "italic": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 101
+              }
+            },
+            "read_order": {
+              "breaks": 3,
+              "steps": 140
+            },
+            "content_alignment": "page"
+          }
+        },
+        "page_300": {
+          "submitted": true,
+          "scores": {
+            "TextEdit": 0.118461,
+            "GCER": 0.118461,
+            "WER": 0.280576,
+            "Markup_F1": 0.0,
+            "Bold_F1": 0.0,
+            "Italic_F1": 0.0,
+            "ReadOrderError": 0.014388
+          },
+          "details": {
+            "gold_graphemes": 3613,
+            "grapheme_edits": 428,
+            "gold_words": 695,
+            "word_edits": 195,
+            "lines": {
+              "matched": 1,
+              "missing": 0,
+              "extra": 0
+            },
+            "markup_counts": {
+              "bold": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 72
+              },
+              "italic": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 114
+              }
+            },
+            "read_order": {
+              "breaks": 2,
+              "steps": 139
+            },
+            "content_alignment": "page_reordered"
+          }
+        }
+      }
+    },
+    "Reel-English": {
+      "scores": {
+        "TextEdit": 0.15623,
+        "GCER": 0.133712,
+        "WER": 0.335155,
+        "Markup_F1": 0.007663,
+        "Bold_F1": 0.008969,
+        "Italic_F1": 0.0,
+        "ReadOrderError": 0.0
+      },
+      "pages": {
+        "page_17": {
+          "submitted": true,
+          "scores": {
+            "TextEdit": 0.141781,
+            "GCER": 0.118012,
+            "WER": 0.301205,
+            "Markup_F1": 0.0,
+            "Bold_F1": 0.0,
+            "Italic_F1": 0.0,
+            "ReadOrderError": 0.0
+          },
+          "details": {
+            "gold_graphemes": 966,
+            "grapheme_edits": 114,
+            "gold_words": 166,
+            "word_edits": 50,
+            "lines": {
+              "matched": 40,
+              "missing": 2,
+              "extra": 0
+            },
+            "markup_counts": {
+              "bold": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 63
+              },
+              "italic": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 15
+              }
+            },
+            "read_order": {
+              "breaks": 0,
+              "steps": 44
+            },
+            "content_alignment": "lines"
+          }
+        },
+        "page_47": {
+          "submitted": true,
+          "scores": {
+            "TextEdit": 0.142425,
+            "GCER": 0.1099,
+            "WER": 0.307317,
+            "Markup_F1": 0.0,
+            "Bold_F1": 0.0,
+            "Italic_F1": 0.0,
+            "ReadOrderError": 0.0
+          },
+          "details": {
+            "gold_graphemes": 1101,
+            "grapheme_edits": 121,
+            "gold_words": 205,
+            "word_edits": 63,
+            "lines": {
+              "matched": 40,
+              "missing": 1,
+              "extra": 0
+            },
+            "markup_counts": {
+              "bold": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 92
+              },
+              "italic": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 10
+              }
+            },
+            "read_order": {
+              "breaks": 0,
+              "steps": 44
+            },
+            "content_alignment": "lines"
+          }
+        },
+        "page_89": {
+          "submitted": true,
+          "scores": {
+            "TextEdit": 0.18974,
+            "GCER": 0.171196,
+            "WER": 0.398876,
+            "Markup_F1": 0.024691,
+            "Bold_F1": 0.029412,
+            "Italic_F1": 0.0,
+            "ReadOrderError": 0.0
+          },
+          "details": {
+            "gold_graphemes": 1104,
+            "grapheme_edits": 189,
+            "gold_words": 178,
+            "word_edits": 71,
+            "lines": {
+              "matched": 34,
+              "missing": 1,
+              "extra": 0
+            },
+            "markup_counts": {
+              "bold": {
+                "tp": 1,
+                "fp": 0,
+                "fn": 66
+              },
+              "italic": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 13
+              }
+            },
+            "read_order": {
+              "breaks": 0,
+              "steps": 44
+            },
+            "content_alignment": "lines"
+          }
+        }
+      }
+    },
+    "Ritharngu-English": {
+      "scores": {
+        "TextEdit": 0.039461,
+        "GCER": 0.026273,
+        "WER": 0.128074,
+        "Markup_F1": 0.0,
+        "Bold_F1": 0.0,
+        "Italic_F1": 0.0,
+        "ReadOrderError": 0.0
+      },
+      "pages": {
+        "page_185": {
+          "submitted": true,
+          "scores": {
+            "TextEdit": 0.035347,
+            "GCER": 0.020576,
+            "WER": 0.102564,
+            "Markup_F1": 0.0,
+            "Bold_F1": 0.0,
+            "Italic_F1": 0.0,
+            "ReadOrderError": 0.0
+          },
+          "details": {
+            "gold_graphemes": 1944,
+            "grapheme_edits": 40,
+            "gold_words": 312,
+            "word_edits": 32,
+            "lines": {
+              "matched": 74,
+              "missing": 1,
+              "extra": 0
+            },
+            "markup_counts": {
+              "bold": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 65
+              },
+              "italic": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 67
+              }
+            },
+            "read_order": {
+              "breaks": 0,
+              "steps": 78
+            },
+            "content_alignment": "lines"
+          }
+        },
+        "page_205": {
+          "submitted": true,
+          "scores": {
+            "TextEdit": 0.042083,
+            "GCER": 0.030068,
+            "WER": 0.153605,
+            "Markup_F1": 0.0,
+            "Bold_F1": 0.0,
+            "Italic_F1": 0.0,
+            "ReadOrderError": 0.0
+          },
+          "details": {
+            "gold_graphemes": 2062,
+            "grapheme_edits": 62,
+            "gold_words": 319,
+            "word_edits": 49,
+            "lines": {
+              "matched": 69,
+              "missing": 1,
+              "extra": 0
+            },
+            "markup_counts": {
+              "bold": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 87
+              },
+              "italic": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 69
+              }
+            },
+            "read_order": {
+              "breaks": 0,
+              "steps": 82
+            },
+            "content_alignment": "lines"
+          }
+        },
+        "page_232": {
+          "submitted": true,
+          "scores": {
+            "TextEdit": 0.040898,
+            "GCER": 0.027778,
+            "WER": 0.127536,
+            "Markup_F1": 0.0,
+            "Bold_F1": 0.0,
+            "Italic_F1": 0.0,
+            "ReadOrderError": 0.0
+          },
+          "details": {
+            "gold_graphemes": 2160,
+            "grapheme_edits": 60,
+            "gold_words": 345,
+            "word_edits": 44,
+            "lines": {
+              "matched": 86,
+              "missing": 1,
+              "extra": 0
+            },
+            "markup_counts": {
+              "bold": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 69
+              },
+              "italic": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 50
+              }
+            },
+            "read_order": {
+              "breaks": 0,
+              "steps": 85
+            },
+            "content_alignment": "lines"
+          }
+        }
+      }
+    },
+    "Sanskrit-English": {
+      "scores": {
+        "TextEdit": 0.127006,
+        "GCER": 0.097264,
+        "WER": 0.249766,
+        "Markup_F1": 0.0,
+        "Bold_F1": 0.0,
+        "Italic_F1": 0.0,
+        "ReadOrderError": 0.0
+      },
+      "pages": {
+        "page_559": {
+          "submitted": true,
+          "scores": {
+            "TextEdit": 0.093473,
+            "GCER": 0.066096,
+            "WER": 0.223058,
+            "Markup_F1": 0.0,
+            "Bold_F1": 0.0,
+            "Italic_F1": 0.0,
+            "ReadOrderError": 0.0
+          },
+          "details": {
+            "gold_graphemes": 2103,
+            "grapheme_edits": 139,
+            "gold_words": 399,
+            "word_edits": 89,
+            "lines": {
+              "matched": 48,
+              "missing": 1,
+              "extra": 0
+            },
+            "markup_counts": {
+              "bold": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 93
+              },
+              "italic": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 68
+              }
+            },
+            "read_order": {
+              "breaks": 0,
+              "steps": 76
+            },
+            "content_alignment": "lines"
+          }
+        },
+        "page_880": {
+          "submitted": true,
+          "scores": {
+            "TextEdit": 0.099277,
+            "GCER": 0.099277,
+            "WER": 0.25,
+            "Markup_F1": 0.0,
+            "Bold_F1": 0.0,
+            "Italic_F1": 0.0,
+            "ReadOrderError": 0.0
+          },
+          "details": {
+            "gold_graphemes": 2075,
+            "grapheme_edits": 206,
+            "gold_words": 376,
+            "word_edits": 94,
+            "lines": {
+              "matched": 1,
+              "missing": 0,
+              "extra": 0
+            },
+            "markup_counts": {
+              "bold": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 117
+              },
+              "italic": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 67
+              }
+            },
+            "read_order": {
+              "breaks": 0,
+              "steps": 74
+            },
+            "content_alignment": "page"
+          }
+        },
+        "page_9": {
+          "submitted": true,
+          "scores": {
+            "TextEdit": 0.158531,
+            "GCER": 0.131057,
+            "WER": 0.285714,
+            "Markup_F1": 0.0,
+            "Bold_F1": 0.0,
+            "Italic_F1": 0.0,
+            "ReadOrderError": 0.0
+          },
+          "details": {
+            "gold_graphemes": 1816,
+            "grapheme_edits": 238,
+            "gold_words": 294,
+            "word_edits": 84,
+            "lines": {
+              "matched": 52,
+              "missing": 1,
+              "extra": 0
+            },
+            "markup_counts": {
+              "bold": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 104
+              },
+              "italic": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 56
+              }
+            },
+            "read_order": {
+              "breaks": 0,
+              "steps": 74
+            },
+            "content_alignment": "lines"
+          }
+        }
+      }
+    },
+    "Shilluk-English": {
+      "scores": {
+        "TextEdit": 0.019082,
+        "GCER": 0.008631,
+        "WER": 0.039568,
+        "Markup_F1": 0.0,
+        "Bold_F1": 0.0,
+        "Italic_F1": 0.0,
+        "ReadOrderError": 0.0
+      },
+      "pages": {
+        "page_28": {
+          "submitted": true,
+          "scores": {
+            "TextEdit": 0.004834,
+            "GCER": 0.003559,
+            "WER": 0.028195,
+            "Markup_F1": 0.0,
+            "Bold_F1": 0.0,
+            "Italic_F1": 0.0,
+            "ReadOrderError": 0.0
+          },
+          "details": {
+            "gold_graphemes": 3653,
+            "grapheme_edits": 13,
+            "gold_words": 532,
+            "word_edits": 15,
+            "lines": {
+              "matched": 35,
+              "missing": 0,
+              "extra": 0
+            },
+            "markup_counts": {
+              "bold": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 59
+              },
+              "italic": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 26
+              }
+            },
+            "read_order": {
+              "breaks": 0,
+              "steps": 51
+            },
+            "content_alignment": "lines"
+          }
+        },
+        "page_3": {
+          "submitted": true,
+          "scores": {
+            "TextEdit": 0.0084,
+            "GCER": 0.0084,
+            "WER": 0.055416,
+            "Markup_F1": 0.0,
+            "Bold_F1": 0.0,
+            "Italic_F1": 0.0,
+            "ReadOrderError": 0.0
+          },
+          "details": {
+            "gold_graphemes": 2857,
+            "grapheme_edits": 24,
+            "gold_words": 397,
+            "word_edits": 22,
+            "lines": {
+              "matched": 1,
+              "missing": 0,
+              "extra": 0
+            },
+            "markup_counts": {
+              "bold": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 66
+              },
+              "italic": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 9
+              }
+            },
+            "read_order": {
+              "breaks": 0,
+              "steps": 45
+            },
+            "content_alignment": "page"
+          }
+        },
+        "page_7": {
+          "submitted": true,
+          "scores": {
+            "TextEdit": 0.03323,
+            "GCER": 0.01438,
+            "WER": 0.039046,
+            "Markup_F1": 0.0,
+            "Bold_F1": 0.0,
+            "Italic_F1": 0.0,
+            "ReadOrderError": 0.0
+          },
+          "details": {
+            "gold_graphemes": 3338,
+            "grapheme_edits": 48,
+            "gold_words": 461,
+            "word_edits": 18,
+            "lines": {
+              "matched": 35,
+              "missing": 0,
+              "extra": 1
+            },
+            "markup_counts": {
+              "bold": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 56
+              },
+              "italic": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 42
+              }
+            },
+            "read_order": {
+              "breaks": 0,
+              "steps": 50
+            },
+            "content_alignment": "lines"
+          }
+        }
+      }
+    },
+    "Syriac-English": {
+      "scores": {
+        "TextEdit": 0.216564,
+        "GCER": 0.244208,
+        "WER": 0.324675,
+        "Markup_F1": 0.0,
+        "Bold_F1": 0.0,
+        "Italic_F1": 0.0,
+        "ReadOrderError": 0.0
+      },
+      "pages": {
+        "page_33": {
+          "submitted": true,
+          "scores": {
+            "TextEdit": 0.214745,
+            "GCER": 0.210948,
+            "WER": 0.3,
+            "Markup_F1": 0.0,
+            "Bold_F1": 0.0,
+            "Italic_F1": 0.0,
+            "ReadOrderError": 0.0
+          },
+          "details": {
+            "gold_graphemes": 1498,
+            "grapheme_edits": 316,
+            "gold_words": 250,
+            "word_edits": 75,
+            "lines": {
+              "matched": 46,
+              "missing": 1,
+              "extra": 0
+            },
+            "markup_counts": {
+              "bold": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 37
+              },
+              "italic": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 23
+              }
+            },
+            "read_order": {
+              "breaks": 0,
+              "steps": 56
+            },
+            "content_alignment": "lines"
+          }
+        },
+        "page_55": {
+          "submitted": true,
+          "scores": {
+            "TextEdit": 0.247249,
+            "GCER": 0.247249,
+            "WER": 0.34749,
+            "Markup_F1": 0.0,
+            "Bold_F1": 0.0,
+            "Italic_F1": 0.0,
+            "ReadOrderError": 0.0
+          },
+          "details": {
+            "gold_graphemes": 1545,
+            "grapheme_edits": 382,
+            "gold_words": 259,
+            "word_edits": 90,
+            "lines": {
+              "matched": 1,
+              "missing": 0,
+              "extra": 0
+            },
+            "markup_counts": {
+              "bold": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 66
+              },
+              "italic": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 32
+              }
+            },
+            "read_order": {
+              "breaks": 0,
+              "steps": 55
+            },
+            "content_alignment": "page"
+          }
+        },
+        "page_75": {
+          "submitted": true,
+          "scores": {
+            "TextEdit": 0.27136,
+            "GCER": 0.27136,
+            "WER": 0.32567,
+            "Markup_F1": 0.0,
+            "Bold_F1": 0.0,
+            "Italic_F1": 0.0,
+            "ReadOrderError": 0.0
+          },
+          "details": {
+            "gold_graphemes": 1662,
+            "grapheme_edits": 451,
+            "gold_words": 261,
+            "word_edits": 85,
+            "lines": {
+              "matched": 1,
+              "missing": 0,
+              "extra": 0
+            },
+            "markup_counts": {
+              "bold": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 65
+              },
+              "italic": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 32
+              }
+            },
+            "read_order": {
+              "breaks": 0,
+              "steps": 56
+            },
+            "content_alignment": "page"
+          }
+        }
+      }
+    },
+    "Telugu-English": {
+      "scores": {
+        "TextEdit": 0.134797,
+        "GCER": 0.095696,
+        "WER": 0.230361,
+        "Markup_F1": 0.0,
+        "Bold_F1": 0.0,
+        "Italic_F1": 0.0,
+        "ReadOrderError": 0.0
+      },
+      "pages": {
+        "page_151": {
+          "submitted": true,
+          "scores": {
+            "TextEdit": 0.089711,
+            "GCER": 0.065512,
+            "WER": 0.251908,
+            "Markup_F1": 0.0,
+            "Bold_F1": 0.0,
+            "Italic_F1": 0.0,
+            "ReadOrderError": 0.0
+          },
+          "details": {
+            "gold_graphemes": 1847,
+            "grapheme_edits": 121,
+            "gold_words": 262,
+            "word_edits": 66,
+            "lines": {
+              "matched": 39,
+              "missing": 1,
+              "extra": 0
+            },
+            "markup_counts": {
+              "bold": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 43
+              },
+              "italic": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 38
+              }
+            },
+            "read_order": {
+              "breaks": 0,
+              "steps": 70
+            },
+            "content_alignment": "lines"
+          }
+        },
+        "page_646": {
+          "submitted": true,
+          "scores": {
+            "TextEdit": 0.180447,
+            "GCER": 0.109529,
+            "WER": 0.229885,
+            "Markup_F1": 0.0,
+            "Bold_F1": 0.0,
+            "Italic_F1": 0.0,
+            "ReadOrderError": 0.0
+          },
+          "details": {
+            "gold_graphemes": 1826,
+            "grapheme_edits": 200,
+            "gold_words": 348,
+            "word_edits": 80,
+            "lines": {
+              "matched": 38,
+              "missing": 2,
+              "extra": 0
+            },
+            "markup_counts": {
+              "bold": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 45
+              },
+              "italic": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 46
+              }
+            },
+            "read_order": {
+              "breaks": 0,
+              "steps": 70
+            },
+            "content_alignment": "lines"
+          }
+        },
+        "page_80": {
+          "submitted": true,
+          "scores": {
+            "TextEdit": 0.112187,
+            "GCER": 0.113218,
+            "WER": 0.213855,
+            "Markup_F1": 0.0,
+            "Bold_F1": 0.0,
+            "Italic_F1": 0.0,
+            "ReadOrderError": 0.0
+          },
+          "details": {
+            "gold_graphemes": 1740,
+            "grapheme_edits": 197,
+            "gold_words": 332,
+            "word_edits": 71,
+            "lines": {
+              "matched": 1,
+              "missing": 0,
+              "extra": 0
+            },
+            "markup_counts": {
+              "bold": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 42
+              },
+              "italic": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 46
+              }
+            },
+            "read_order": {
+              "breaks": 0,
+              "steps": 66
+            },
+            "content_alignment": "page"
+          }
+        }
+      }
+    },
+    "Thai-Russian": {
+      "scores": {
+        "TextEdit": 0.272433,
+        "GCER": 0.462038,
+        "WER": 0.735032,
+        "Markup_F1": 0.0,
+        "Bold_F1": 0.0,
+        "Italic_F1": 0.0,
+        "ReadOrderError": 0.0
+      },
+      "pages": {
+        "page_591": {
+          "submitted": true,
+          "scores": {
+            "TextEdit": 0.588935,
+            "GCER": 0.588935,
+            "WER": 0.865613,
+            "Markup_F1": 0.0,
+            "Bold_F1": 0.0,
+            "Italic_F1": 0.0,
+            "ReadOrderError": 0.0
+          },
+          "details": {
+            "gold_graphemes": 1934,
+            "grapheme_edits": 1139,
+            "gold_words": 253,
+            "word_edits": 219,
+            "lines": {
+              "matched": 1,
+              "missing": 0,
+              "extra": 0
+            },
+            "markup_counts": {
+              "bold": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 77
+              },
+              "italic": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 64
+              }
+            },
+            "read_order": {
+              "breaks": 0,
+              "steps": 63
+            },
+            "content_alignment": "page"
+          }
+        },
+        "page_67": {
+          "submitted": true,
+          "scores": {
+            "TextEdit": 0.504869,
+            "GCER": 0.504869,
+            "WER": 0.713755,
+            "Markup_F1": 0.0,
+            "Bold_F1": 0.0,
+            "Italic_F1": 0.0,
+            "ReadOrderError": 0.0
+          },
+          "details": {
+            "gold_graphemes": 2054,
+            "grapheme_edits": 1037,
+            "gold_words": 269,
+            "word_edits": 192,
+            "lines": {
+              "matched": 1,
+              "missing": 0,
+              "extra": 0
+            },
+            "markup_counts": {
+              "bold": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 77
+              },
+              "italic": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 42
+              }
+            },
+            "read_order": {
+              "breaks": 0,
+              "steps": 63
+            },
+            "content_alignment": "page"
+          }
+        },
+        "page_756": {
+          "submitted": true,
+          "scores": {
+            "TextEdit": 0.262969,
+            "GCER": 0.296829,
+            "WER": 0.631179,
+            "Markup_F1": 0.0,
+            "Bold_F1": 0.0,
+            "Italic_F1": 0.0,
+            "ReadOrderError": 0.0
+          },
+          "details": {
+            "gold_graphemes": 2018,
+            "grapheme_edits": 599,
+            "gold_words": 263,
+            "word_edits": 166,
+            "lines": {
+              "matched": 57,
+              "missing": 1,
+              "extra": 0
+            },
+            "markup_counts": {
+              "bold": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 90
+              },
+              "italic": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 30
+              }
+            },
+            "read_order": {
+              "breaks": 0,
+              "steps": 62
+            },
+            "content_alignment": "lines"
+          }
+        }
+      }
+    },
+    "Tiri-English": {
+      "scores": {
+        "TextEdit": 0.057791,
+        "GCER": 0.045735,
+        "WER": 0.164004,
+        "Markup_F1": 0.0,
+        "Bold_F1": 0.0,
+        "Italic_F1": 1.0,
+        "ReadOrderError": 0.011905
+      },
+      "pages": {
+        "page_15": {
+          "submitted": true,
+          "scores": {
+            "TextEdit": 0.064935,
+            "GCER": 0.064935,
+            "WER": 0.215686,
+            "Markup_F1": 0.0,
+            "Bold_F1": 0.0,
+            "Italic_F1": 1.0,
+            "ReadOrderError": 0.0
+          },
+          "details": {
+            "gold_graphemes": 1540,
+            "grapheme_edits": 100,
+            "gold_words": 255,
+            "word_edits": 55,
+            "lines": {
+              "matched": 1,
+              "missing": 0,
+              "extra": 0
+            },
+            "markup_counts": {
+              "bold": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 46
+              },
+              "italic": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 0
+              }
+            },
+            "read_order": {
+              "breaks": 0,
+              "steps": 70
+            },
+            "content_alignment": "page"
+          }
+        },
+        "page_56": {
+          "submitted": true,
+          "scores": {
+            "TextEdit": 0.075207,
+            "GCER": 0.044258,
+            "WER": 0.182635,
+            "Markup_F1": 0.0,
+            "Bold_F1": 0.0,
+            "Italic_F1": 1.0,
+            "ReadOrderError": 0.035714
+          },
+          "details": {
+            "gold_graphemes": 1785,
+            "grapheme_edits": 79,
+            "gold_words": 334,
+            "word_edits": 61,
+            "lines": {
+              "matched": 86,
+              "missing": 1,
+              "extra": 0
+            },
+            "markup_counts": {
+              "bold": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 54
+              },
+              "italic": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 0
+              }
+            },
+            "read_order": {
+              "breaks": 3,
+              "steps": 84
+            },
+            "content_alignment": "lines"
+          }
+        },
+        "page_66": {
+          "submitted": true,
+          "scores": {
+            "TextEdit": 0.03945,
+            "GCER": 0.031233,
+            "WER": 0.108571,
+            "Markup_F1": 0.0,
+            "Bold_F1": 0.0,
+            "Italic_F1": 1.0,
+            "ReadOrderError": 0.0
+          },
+          "details": {
+            "gold_graphemes": 1857,
+            "grapheme_edits": 58,
+            "gold_words": 350,
+            "word_edits": 38,
+            "lines": {
+              "matched": 82,
+              "missing": 1,
+              "extra": 0
+            },
+            "markup_counts": {
+              "bold": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 68
+              },
+              "italic": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 0
+              }
+            },
+            "read_order": {
+              "breaks": 0,
+              "steps": 81
+            },
+            "content_alignment": "lines"
+          }
+        }
+      }
+    },
+    "Vernacular Syriac-Kurdish_Turkish-English": {
+      "scores": {
+        "TextEdit": 0.309688,
+        "GCER": 0.319991,
+        "WER": 0.43942,
+        "Markup_F1": 0.0,
+        "Bold_F1": 0.0,
+        "Italic_F1": 0.0,
+        "ReadOrderError": 0.011494
+      },
+      "pages": {
+        "page_228": {
+          "submitted": true,
+          "scores": {
+            "TextEdit": 0.206114,
+            "GCER": 0.206114,
+            "WER": 0.298722,
+            "Markup_F1": 0.0,
+            "Bold_F1": 0.0,
+            "Italic_F1": 0.0,
+            "ReadOrderError": 0.0
+          },
+          "details": {
+            "gold_graphemes": 3304,
+            "grapheme_edits": 681,
+            "gold_words": 626,
+            "word_edits": 187,
+            "lines": {
+              "matched": 1,
+              "missing": 0,
+              "extra": 0
+            },
+            "markup_counts": {
+              "bold": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 153
+              },
+              "italic": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 223
+              }
+            },
+            "read_order": {
+              "breaks": 0,
+              "steps": 89
+            },
+            "content_alignment": "page"
+          }
+        },
+        "page_26": {
+          "submitted": true,
+          "scores": {
+            "TextEdit": 0.368121,
+            "GCER": 0.381639,
+            "WER": 0.520499,
+            "Markup_F1": 0.0,
+            "Bold_F1": 0.0,
+            "Italic_F1": 0.0,
+            "ReadOrderError": 0.034483
+          },
+          "details": {
+            "gold_graphemes": 3050,
+            "grapheme_edits": 1164,
+            "gold_words": 561,
+            "word_edits": 292,
+            "lines": {
+              "matched": 1,
+              "missing": 0,
+              "extra": 0
+            },
+            "markup_counts": {
+              "bold": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 101
+              },
+              "italic": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 99
+              }
+            },
+            "read_order": {
+              "breaks": 3,
+              "steps": 87
+            },
+            "content_alignment": "page_reordered"
+          }
+        },
+        "page_41": {
+          "submitted": true,
+          "scores": {
+            "TextEdit": 0.354829,
+            "GCER": 0.381908,
+            "WER": 0.518587,
+            "Markup_F1": 0.0,
+            "Bold_F1": 0.0,
+            "Italic_F1": 0.0,
+            "ReadOrderError": 0.0
+          },
+          "details": {
+            "gold_graphemes": 3040,
+            "grapheme_edits": 1161,
+            "gold_words": 538,
+            "word_edits": 279,
+            "lines": {
+              "matched": 1,
+              "missing": 0,
+              "extra": 0
+            },
+            "markup_counts": {
+              "bold": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 104
+              },
+              "italic": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 93
+              }
+            },
+            "read_order": {
+              "breaks": 0,
+              "steps": 87
+            },
+            "content_alignment": "page"
+          }
+        }
+      }
+    },
+    "Yiddish-English": {
+      "scores": {
+        "TextEdit": 0.645963,
+        "GCER": 0.512999,
+        "WER": 0.553145,
+        "Markup_F1": 0.0,
+        "Bold_F1": 0.0,
+        "Italic_F1": 0.0,
+        "ReadOrderError": 0.37037
+      },
+      "pages": {
+        "page_1": {
+          "submitted": true,
+          "scores": {
+            "TextEdit": 0.099871,
+            "GCER": 0.099871,
+            "WER": 0.221477,
+            "Markup_F1": 0.0,
+            "Bold_F1": 0.0,
+            "Italic_F1": 0.0,
+            "ReadOrderError": 0.0
+          },
+          "details": {
+            "gold_graphemes": 2323,
+            "grapheme_edits": 232,
+            "gold_words": 447,
+            "word_edits": 99,
+            "lines": {
+              "matched": 1,
+              "missing": 0,
+              "extra": 0
+            },
+            "markup_counts": {
+              "bold": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 88
+              },
+              "italic": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 76
+              }
+            },
+            "read_order": {
+              "breaks": 0,
+              "steps": 79
+            },
+            "content_alignment": "page"
+          }
+        },
+        "page_2": {
+          "submitted": true,
+          "scores": {
+            "TextEdit": 0.650718,
+            "GCER": 0.654565,
+            "WER": 0.634051,
+            "Markup_F1": 0.0,
+            "Bold_F1": 0.0,
+            "Italic_F1": 0.0,
+            "ReadOrderError": 0.111111
+          },
+          "details": {
+            "gold_graphemes": 2782,
+            "grapheme_edits": 1821,
+            "gold_words": 511,
+            "word_edits": 324,
+            "lines": {
+              "matched": 57,
+              "missing": 43,
+              "extra": 0
+            },
+            "markup_counts": {
+              "bold": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 111
+              },
+              "italic": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 58
+              }
+            },
+            "read_order": {
+              "breaks": 11,
+              "steps": 99
+            },
+            "content_alignment": "lines"
+          }
+        },
+        "page_41": {
+          "submitted": true,
+          "scores": {
+            "TextEdit": 0.716547,
+            "GCER": 0.716547,
+            "WER": 0.804706,
+            "Markup_F1": 0.0,
+            "Bold_F1": 0.0,
+            "Italic_F1": 0.0,
+            "ReadOrderError": 1.0
+          },
+          "details": {
+            "gold_graphemes": 2780,
+            "grapheme_edits": 1992,
+            "gold_words": 425,
+            "word_edits": 342,
+            "lines": {
+              "matched": 1,
+              "missing": 0,
+              "extra": 0
+            },
+            "markup_counts": {
+              "bold": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 73
+              },
+              "italic": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 68
+              }
+            },
+            "read_order": {
+              "breaks": 1,
+              "steps": 1
+            },
+            "content_alignment": "page"
+          }
+        }
+      }
+    }
+  },
+  "overall": {
+    "pages": 90,
+    "submitted_pages": 90,
+    "scores": {
+      "TextEdit": 0.156988,
+      "GCER": 0.158784,
+      "WER": 0.28018,
+      "Markup_F1": 0.000189,
+      "Bold_F1": 0.000352,
+      "Italic_F1": 0.0,
+      "ReadOrderError": 0.047947
+    }
+  }
+}

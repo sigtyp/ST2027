@@ -1,0 +1,48 @@
+strain, check; - τὴν γλῶσσαν μου, to hold one's tongue.
+Συμμαθητεύω, v. n. to be a schoolfellow, be a fellow-student.
+Συμμαθητὴς, οὖ, s. m. a schoolfellow, fellow-scholar.
+Συμμαχία, ας, s. f. alliance.
+Συμμαχικός, η, ὃν, a. of alliance; allied, confederate.
+Σύμμαχος, άχον, s. m. an ally, an auxiliary.
+Συμμαχῶ, έω, v. n. to be an ally, be allied, to make an alliance.
+Συμμέθεξις, εως, s. f. σεθ Συμμετοχὴ.
+Συμμερίζομαι, v. n. to partake of, share in, participate in, take a part in.
+Συμμετέχω, v. n. to partake of, participate in; to be concerned in, be interested in.
+Συμμετοχὴ, ης, s. f. participation.
+Συμμέτοχος, ον, a. participating; s. m. a participant.
+Συμμετρία, ας, s. f, symmetry, proportion.
+Συμμετρικός, η, ὃν, a. symmetrical.
+Σύμμετρος, ον, a. well-proportioned, in symmetry, symmetrical; appropriate.
+Συμμέτρως, adv. in proportion, in symmetry, symmetrically.
+Συμμιγής, ἐς, - Σύμμικτος, ον, a. intermixed, intermingled; συμμιγεῖς ἀριθμοὶ, complex numbers; s. n. plu. σύμμικτα, miscellany, miscellaneous works or news.
+Σύμμιξις, εως, s. f. mixture, intermixture.
+Συμμορία, ας, s. f. a band, a gang.
+Συμμορφοῦμαι, έομαι, v. n. to conform, comply with, accommodate one's self to, put up with.
+Συμμόρφωσις, εως, s. f. conformity; conforming to.
+Συμπαγὴς, ἐς, a. strongly joined together, compact, coherent.
+Συμπάθεια, είας, s. f. sympathy, compassion, commiseration.
+Συμπάθειον, ου, s. n. vul. pardon, forgiveness, excuse; με - (φρ.), with due deference, saving your presence; with reverence be it spoken; with your permission.
+Συμπαθὴς, ἐς, - Συμπαθητικὸς, ἡ, ὃν, a. compassionate, tender, sympathetic, congenial.
+Συμπαθῶ, έω, v. n. to sympathize with, feel with; be compassionate; v. a. to pardon, forgive, excuse.
+Συμπαθῶς, adv. with sympathy, compassionately.
+Συμπαιγνία, ας, s. f. collusion; κατὰ -αν, collusively.
+Συμπαίζω, v. n. to play together.
+Συμπαίκτωρ, ορος, s. m. a playfellow, playmate, a partner at play.
+Σύμπαν, αντος, s. n. see Σύμπας.
+Συμπανηγυρίζω, v. n. to celebrate a festival together.
+Συμπαραλαμβάνω, v. a. to take along with, to take away.
+Σύμπας, ασα, αν, a. all together, all in a body; s. n. τὸ -αν, the universe.
+Συμπάσχω, v. a. to suffer along with, share in pain, sorrow, affliction; to compassionate, sympathize with.
+Συμπατριώτης, ου, s. m. a fellow-countryman, a compatriot.
+Συμπεθερειὸν, s. n. vul. relationship by marriage, affinity, alliance.
+Συμπεθερεύω, - Συμπεθεριάζω, v. n. vul. to ally one's self by marriage, become a kin to, marry into a family.
+Συμπεθεριαστὴς, οὗ, s. m. vul. a matchmaker (of marriages).
+Συμπέθερος, έρου, s. m. vul. an ally by marriage.
+Συμπεραίνω, v. n. to conclude, infer, conjecture, presume, surmise, deduce.
+Συμπέρασμα, ατος, s. n. conclusion, inference, conjecture, surmise; consequence; argument; induction, deduction.
+Συμπερασματικὸς, η, ὃν, a. conclusive; conjectural.
+Συμπερασμὸς, οὗ, s. m. conclusion, inference, conjecture; κατὰ -ὃν, conjecturally, constructively; (διδακτ.) inductively.
+Συμπεριλαμβάνω, v. a. to comprise, comprehend, contain, include.
+Συμπεριφέρω, v. a. to lead about, carry about; (συνήθως) v. m. -ομαι, to behave, demean, deport, bear one's self.
+Συμπεριφορὰ, ᾔς, s. f. behaviour, deportment, gait, demeanour, conduct; καλη -, good breeding, polite manners.
+Συμπηγνύω, v. a. to make solid, fasten together.
